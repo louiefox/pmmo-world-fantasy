@@ -1,6 +1,5 @@
 {
   "name": "Skeleton",
-  "homes": [[0, -14]],
   "xp": 25,
   "respawn_seconds": 10,
   "leash": 7,

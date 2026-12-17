@@ -1,7 +1,4 @@
 {
   "base": "helicopter",
-  "name": "Utility helicopter",
-  "spawns": [
-    { "id": "camp_01", "x": -4.8, "z": 1.65, "yaw": 1.35 }
-  ]
+  "name": "Utility helicopter"
 }
