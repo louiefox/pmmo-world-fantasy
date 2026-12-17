@@ -1,4 +1,26 @@
 {
+  "layout": {
+    "slots": [
+      "helmet",
+      "chestplate",
+      "leggings",
+      "boots",
+      "shoulders",
+      "cloak",
+      "backpack",
+      "gloves",
+      "main"
+    ],
+    "pockets": [
+      4,
+      1
+    ],
+    "pack_width": 6,
+    "loot": [
+      4,
+      3
+    ]
+  },
   "retired": ["m4"],
   "starter": [
     { "kind": "sword", "slot": "main" },

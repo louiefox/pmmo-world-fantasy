@@ -1,5 +1,6 @@
 {
   "giver": "rowan",
+  "objective": "kill",
   "target": "boar",
   "goal": 3,
   "reward": { "xp": 50, "coins": 200 },

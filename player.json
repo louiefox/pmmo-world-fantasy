@@ -1,0 +1,9 @@
+{
+  "speed": 6,
+  "jump_speed": 7.9,
+  "gravity": 24,
+  "max_hp": 100,
+  "regen_delay": 4,
+  "regen_per_second": 5,
+  "respawn_seconds": 1.5
+}

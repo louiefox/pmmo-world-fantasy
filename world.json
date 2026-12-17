@@ -8,6 +8,8 @@
     "audio/boar.wav",
     "audio/swing.wav",
     "inventory.json",
+    "player.json",
+    "hud.json",
     "items/axe.json",
     "items/boots.json",
     "items/chestplate.json",

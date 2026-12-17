@@ -1,0 +1,26 @@
+{
+  "progress": {
+    "label": "HP",
+    "color": "55ebbd"
+  },
+  "quests": {
+    "color": "ffce67",
+    "offset": [
+      0,
+      0
+    ]
+  },
+  "pack": {
+    "label": "Inventory   [Tab]"
+  },
+  "flight": {
+    "hidden": true
+  },
+  "arena": {
+    "hidden": true
+  },
+  "custom": {
+    "label": "Camp hunts   ",
+    "color": "ffce67"
+  }
+}

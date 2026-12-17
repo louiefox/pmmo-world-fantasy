@@ -8,6 +8,9 @@
     "skeleton": ["swing"],
     "axe": ["axe"]
   },
+  "generator": "meadow",
+  "grass_density": 68,
+  "scatter_count": 84,
   "meadow_seed": 18241,
   "landscape": {
     "grass": ["3c512d", "b4a259"],
@@ -19,6 +22,7 @@
   "portals": [
     { "name": "Shooter", "url": "https://github.com/louiefox/pmmo-world-shooter", "x": 5, "z": 1.1 }
   ],
+  "zones": { "camp": [-7, -6, 7, 6] },
   "talk_range": 3,
   "objects": [
     { "prefab": "campfire", "x": 0, "z": 0 },

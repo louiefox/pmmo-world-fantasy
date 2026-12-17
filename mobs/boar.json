@@ -4,6 +4,7 @@
   "xp": 25,
   "respawn_seconds": 10,
   "leash": 9,
+  "temperament": "retaliate",
   "behavior": {
     "type": "quadruped",
     "max_hp": 60,

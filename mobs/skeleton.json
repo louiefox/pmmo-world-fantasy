@@ -4,6 +4,7 @@
   "xp": 25,
   "respawn_seconds": 10,
   "leash": 7,
+  "temperament": "aggressive",
   "behavior": {
     "type": "biped",
     "aggro_radius": 5,
