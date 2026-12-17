@@ -1,5 +1,6 @@
 {
   "name": "Wild boar",
+  "model": "boar",
   "xp": 25,
   "respawn_seconds": 10,
   "leash": 9,

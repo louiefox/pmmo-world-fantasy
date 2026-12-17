@@ -3,6 +3,7 @@
   "size": [3, 1],
   "slot": "main",
   "model": "sword",
+  "trail": [0.88,1.002],
   "tint": "62d8ff",
   "melee": {
     "damage": 20,

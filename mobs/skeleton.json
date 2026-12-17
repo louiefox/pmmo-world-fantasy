@@ -1,10 +1,11 @@
 {
   "name": "Skeleton",
+  "model": "skeleton",
   "xp": 25,
   "respawn_seconds": 10,
   "leash": 7,
   "behavior": {
-    "type": "skeleton",
+    "type": "biped",
     "aggro_radius": 5,
     "restore_seconds": 8,
     "chase_speed": 3.35,

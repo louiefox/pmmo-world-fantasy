@@ -1,16 +1,38 @@
 {
   "field_limit": 100,
+  "sky_color": "293b47",
+  "horizon_color": "d4b88c",
+  "sound_sets": {
+    "boar": ["boar"],
+    "rifle": ["rifle_1", "rifle_2"],
+    "sword": ["swing"],
+    "skeleton": ["swing"],
+    "axe": ["axe"]
+  },
   "meadow_seed": 18241,
-  "landing_pads": true,
+  "landscape": {
+    "grass": ["3c512d", "b4a259"],
+    "flowers": ["caba8d", "c28a36", "a36142"],
+    "trees": ["243b32", "53623e"],
+    "fence": ["85654a", "544333"],
+    "hills": ["424d4d", "817d70"]
+  },
+  "decorations": [
+    {"visual":"landing_pad","x":0,"z":76},
+    {"visual":"landing_pad","x":76,"z":0},
+    {"visual":"landing_pad","x":0,"z":-76},
+    {"visual":"landing_pad","x":-76,"z":0}
+  ],
   "talk_range": 3,
   "objects": [
     { "prefab": "campfire", "x": 0, "z": 0 },
-    { "prefab": "tent", "x": -5, "z": -3.5, "yaw": 0.96007036, "color": "138c97" },
-    { "prefab": "tent", "x": 5, "z": -3.5, "yaw": -0.96007036, "color": "e65238" }
+    { "prefab": "tent", "x": -5, "z": -3.5, "yaw": 0.96007036 },
+    { "prefab": "orange_tent", "x": 5, "z": -3.5, "yaw": -0.96007036 }
   ],
   "npcs": [
     {
-      "id": "mira", "x": -4.356903, "z": -1.890209, "color": "138c97",
+      "id": "mira", "x": -4.356903, "z": -1.890209, "color": "aa6343",
+      "outfit": "mira", "hair": "3e2430", "jaw": 1, "style": 2,
       "title": "Mira  ·  Merchant", "shop": true,
       "greeting": "Warm your hands by the fire. What can I do for you?",
       "replies": {
@@ -18,7 +40,8 @@
       }
     },
     {
-      "id": "rowan", "x": 4.356903, "z": -1.890209, "color": "e65238",
+      "id": "rowan", "x": 4.356903, "z": -1.890209, "color": "e4a47b",
+      "outfit": "rowan", "hair": "874025", "jaw": 2, "style": 0, "beard": true,
       "title": "Rowan  ·  Scout", "hood": true,
       "greeting": "See those tracks? A herd of boars came through here at dawn.",
       "replies": {

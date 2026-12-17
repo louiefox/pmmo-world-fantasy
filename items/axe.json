@@ -3,6 +3,7 @@
   "size": [3, 1],
   "slot": "main",
   "model": "axe",
+  "trail": [0.69,0.82],
   "tint": "62d8ff",
   "melee": {
     "damage": 20,

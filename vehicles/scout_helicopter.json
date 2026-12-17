@@ -7,6 +7,7 @@
     "glass": "164b68",
     "tilt_seconds": 0.35,
     "pedal_rate": 2.15,
-    "rotor_speed": 28
+    "rotor_speed": 28,
+    "model": "scout_helicopter"
   }
 }
