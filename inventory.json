@@ -1,4 +1,5 @@
 {
+  "retired": ["m4"],
   "starter": [
     { "kind": "sword", "slot": "main" },
     { "kind": "field_pack", "slot": "backpack" },
@@ -10,8 +11,7 @@
     { "kind": "gloves", "slot": "pack", "x": 4, "y": 1 },
     { "kind": "axe", "slot": "pack", "x": 0, "y": 2 },
     { "kind": "boots", "slot": "pack", "x": 4, "y": 3 },
-    { "kind": "trail_pack", "slot": "pack", "x": 0, "y": 3 },
-    { "kind": "m4", "slot": "pack", "x": 3, "y": 2 }
+    { "kind": "trail_pack", "slot": "pack", "x": 0, "y": 3 }
   ],
   "offers": [
     { "kind": "sword", "buy": 350, "sell": 175, "keep_last": true },

@@ -1,7 +1,0 @@
-{
-  "base": "helicopter",
-  "name": "Utility helicopter",
-  "overrides": {
-    "model": "utility_helicopter"
-  }
-}

@@ -4,7 +4,6 @@
   "horizon_color": "d4b88c",
   "sound_sets": {
     "boar": ["boar"],
-    "rifle": ["rifle_1", "rifle_2"],
     "sword": ["swing"],
     "skeleton": ["swing"],
     "axe": ["axe"]
@@ -17,11 +16,8 @@
     "fence": ["85654a", "544333"],
     "hills": ["424d4d", "817d70"]
   },
-  "decorations": [
-    {"visual":"landing_pad","x":0,"z":76},
-    {"visual":"landing_pad","x":76,"z":0},
-    {"visual":"landing_pad","x":0,"z":-76},
-    {"visual":"landing_pad","x":-76,"z":0}
+  "portals": [
+    { "name": "Shooter", "url": "https://github.com/louiefox/pmmo-world-shooter", "x": 5, "z": 1.1 }
   ],
   "talk_range": 3,
   "objects": [
@@ -55,10 +51,6 @@
     [-3.3, 0.2], [3.3, 0.2], [-5.5, 0.2], [5.5, 0.2],
     [-1.1, -2], [1.1, -2], [-3.3, -2], [3.3, -2],
     [-1.1, -4.2], [1.1, -4.2]
-  ],
-  "vehicles": [
-    { "id": "camp_01", "kind": "utility_helicopter", "x": -4.8, "z": 1.65, "yaw": 1.35 },
-    { "id": "camp_02", "kind": "scout_helicopter", "x": 4.8, "z": 1.65, "yaw": -1.35 }
   ],
   "mobs": {
     "boar": [[-9, -16], [9, -16], [-17, -1], [17, 1], [-9, 14], [6, 16]],
