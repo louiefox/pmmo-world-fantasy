@@ -4,6 +4,7 @@
   "horizon_color": "d4b88c",
   "sound_sets": {
     "boar": ["boar"],
+    "bow": ["bow"],
     "sword": ["swing"],
     "skeleton": ["swing"],
     "axe": ["axe"]

@@ -32,11 +32,12 @@
     { "kind": "shoulders", "slot": "pack", "x": 4, "y": 0 },
     { "kind": "gloves", "slot": "pack", "x": 4, "y": 1 },
     { "kind": "axe", "slot": "pack", "x": 0, "y": 2 },
+    { "kind": "bow", "slot": "pack", "x": 3, "y": 2 },
     { "kind": "boots", "slot": "pack", "x": 4, "y": 3 },
     { "kind": "trail_pack", "slot": "pack", "x": 0, "y": 3 }
   ],
   "offers": [
-    { "kind": "sword", "buy": 350, "sell": 175, "keep_last": true },
+    { "kind": "bow", "buy": 350, "sell": 175, "keep_last": true },
     { "kind": "hide", "buy": 150, "sell": 75 },
     { "kind": "meat", "buy": 60, "sell": 30 }
   ]
