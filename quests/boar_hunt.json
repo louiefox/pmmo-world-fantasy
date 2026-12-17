@@ -1,0 +1,13 @@
+{
+  "giver": "rowan",
+  "target": "boar",
+  "goal": 3,
+  "reward": { "xp": 50, "silver": 2 },
+  "story": {
+    "title": "Trouble on the Trail",
+    "offer": "Boars tore up the trail by the meadow's edge. Kill %d of them so our supply cart can get through.",
+    "reminder": "Look for the boars along the tree line. Come back to the orange tent when the trail is clear.",
+    "objective": "Boars slain",
+    "thanks": "The trail is clear. I'll wave the cart through before dusk. Here's your share."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Skeleton",
+  "homes": [[0, -14]],
+  "xp": 25,
+  "respawn_seconds": 10,
+  "leash": 7,
+  "behavior": {
+    "type": "skeleton",
+    "aggro_radius": 5,
+    "restore_seconds": 8,
+    "chase_speed": 3.35,
+    "limp_speed": 2.25,
+    "hop_speed": 1.45,
+    "stop_fraction": 0.86,
+    "windup_seconds": 0.25,
+    "punch_reach": 1.0,
+    "punch_damage": 12,
+    "punch_cooldown_ticks": 75,
+    "one_hand_cooldown_ticks": 90,
+    "bite_reach": 0.65,
+    "bite_damage": 7,
+    "bite_cooldown_ticks": 100,
+    "hit_tolerance": 0.12,
+    "max_target_height": 1.2,
+    "default_swing_height": 1.25
+  }
+}
