@@ -14,7 +14,7 @@
   "hull_front": 1.6,
   "hull_back": 1.2,
   "boundary_margin": 3.5,
-  "ceiling": 15,
+  "ceiling": 50,
   "landing_clearance": 2.6,
   "obstacle_height": 2.5,
   "max_pitch": 0.48,
