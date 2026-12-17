@@ -2,20 +2,14 @@
   "field_limit": 22,
   "meadow_seed": 18241,
   "talk_range": 3,
-  "campfires": [
-    { "x": 0, "z": 0, "player_radius": 1.75, "cover_radius": 0.74 }
+  "objects": [
+    { "prefab": "campfire", "x": 0, "z": 0 },
+    { "prefab": "tent", "x": -5, "z": -3.5, "yaw": 0.96007036, "color": "138c97" },
+    { "prefab": "tent", "x": 5, "z": -3.5, "yaw": -0.96007036, "color": "e65238" }
   ],
-  "tents": [
-    {
-      "x": -5, "z": -3.5, "yaw": 0.96007036,
-      "player_radius": 2.1, "size": [2.6, 2, 2.45], "color": "138c97",
-      "resident": { "id": "mira", "offset": [-0.95, 1.45] }
-    },
-    {
-      "x": 5, "z": -3.5, "yaw": -0.96007036,
-      "player_radius": 2.1, "size": [2.6, 2, 2.45], "color": "e65238",
-      "resident": { "id": "rowan", "offset": [0.95, 1.45] }
-    }
+  "npcs": [
+    { "id": "mira", "x": -4.356903, "z": -1.890209, "color": "138c97" },
+    { "id": "rowan", "x": 4.356903, "z": -1.890209, "color": "e65238" }
   ],
   "player_spawns": [
     [-1.1, 4.6], [1.1, 4.6], [-3.3, 4.6], [3.3, 4.6], [-5.5, 4.6], [5.5, 4.6],
