@@ -1,0 +1,15 @@
+{
+  "base": "helicopter",
+  "name": "Scout helicopter",
+  "overrides": {
+    "paint": "3389ef",
+    "trim": "d9f7ff",
+    "glass": "164b68",
+    "tilt_seconds": 0.35,
+    "pedal_rate": 2.15,
+    "rotor_speed": 28
+  },
+  "spawns": [
+    { "id": "camp_02", "x": 4.8, "z": 1.65, "yaw": -1.35 }
+  ]
+}
