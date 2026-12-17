@@ -27,6 +27,7 @@
   "talk_range": 3,
   "objects": [
     { "prefab": "campfire", "x": 0, "z": 0 },
+    { "prefab": "football", "x": 0, "z": 2.65 },
     { "prefab": "tent", "x": -5, "z": -3.5, "yaw": 0.96007036 },
     { "prefab": "orange_tent", "x": 5, "z": -3.5, "yaw": -0.96007036 }
   ],
