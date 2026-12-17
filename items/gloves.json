@@ -1,0 +1,8 @@
+{
+  "name": "Steel gauntlets",
+  "size": [2, 1],
+  "slot": "gloves",
+  "model": "gloves",
+  "tint": "a4bddc",
+  "armor": 1
+}

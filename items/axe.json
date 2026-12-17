@@ -1,0 +1,14 @@
+{
+  "name": "Battle axe",
+  "size": [3, 1],
+  "slot": "main",
+  "model": "axe",
+  "tint": "62d8ff",
+  "melee": {
+    "damage": 20,
+    "reach": 2.2,
+    "half_angle_degrees": 70,
+    "interval_ticks": 30,
+    "impact_ticks": 12
+  }
+}

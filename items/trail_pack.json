@@ -1,0 +1,8 @@
+{
+  "name": "Trail pack",
+  "size": [2, 1],
+  "slot": "backpack",
+  "model": "large_pack",
+  "tint": "55ebbd",
+  "pack_rows": 6
+}

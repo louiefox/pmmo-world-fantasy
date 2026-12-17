@@ -1,0 +1,8 @@
+{
+  "name": "Field pack",
+  "size": [2, 1],
+  "slot": "backpack",
+  "model": "small_pack",
+  "tint": "ffcb58",
+  "pack_rows": 5
+}

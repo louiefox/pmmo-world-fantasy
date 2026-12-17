@@ -1,0 +1,22 @@
+{
+  "starting_copper": 500,
+  "starter": [
+    { "kind": "sword", "slot": "main" },
+    { "kind": "field_pack", "slot": "backpack" },
+    { "kind": "cloak", "slot": "cloak" },
+    { "kind": "chestplate", "slot": "chestplate" },
+    { "kind": "helmet", "slot": "pack", "x": 0, "y": 0 },
+    { "kind": "leggings", "slot": "pack", "x": 2, "y": 0 },
+    { "kind": "shoulders", "slot": "pack", "x": 4, "y": 0 },
+    { "kind": "gloves", "slot": "pack", "x": 4, "y": 1 },
+    { "kind": "axe", "slot": "pack", "x": 0, "y": 2 },
+    { "kind": "boots", "slot": "pack", "x": 4, "y": 3 },
+    { "kind": "trail_pack", "slot": "pack", "x": 0, "y": 3 },
+    { "kind": "m4", "slot": "pack", "x": 3, "y": 2 }
+  ],
+  "mira": [
+    { "kind": "sword", "buy": 350, "sell": 175, "keep_last": true },
+    { "kind": "hide", "buy": 150, "sell": 75 },
+    { "kind": "meat", "buy": 60, "sell": 30 }
+  ]
+}

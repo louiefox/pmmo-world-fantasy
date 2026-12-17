@@ -1,0 +1,8 @@
+{
+  "name": "Steel chestplate",
+  "size": [2, 2],
+  "slot": "chestplate",
+  "model": "chestplate",
+  "tint": "a4bddc",
+  "armor": 1
+}

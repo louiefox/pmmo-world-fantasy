@@ -1,0 +1,8 @@
+{
+  "name": "Steel pauldrons",
+  "size": [2, 1],
+  "slot": "shoulders",
+  "model": "shoulders",
+  "tint": "a4bddc",
+  "armor": 1
+}
