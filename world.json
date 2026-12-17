@@ -1,0 +1,32 @@
+{
+  "name": "Campsite",
+  "engine_version": 1,
+  "entry_map": "campsite",
+  "max_players": 16,
+  "files": [
+    "inventory.json",
+    "items/axe.json",
+    "items/boots.json",
+    "items/chestplate.json",
+    "items/cloak.json",
+    "items/field_pack.json",
+    "items/gloves.json",
+    "items/helmet.json",
+    "items/hide.json",
+    "items/leggings.json",
+    "items/m4.json",
+    "items/meat.json",
+    "items/shoulders.json",
+    "items/sword.json",
+    "items/trail_pack.json",
+    "mobs/boar.json",
+    "mobs/skeleton.json",
+    "prefabs/campfire.json",
+    "prefabs/tent.json",
+    "quests/boar_hunt.json",
+    "scripts/server.luau",
+    "vehicle_bases/helicopter.json",
+    "vehicles/scout_helicopter.json",
+    "vehicles/utility_helicopter.json"
+  ]
+}

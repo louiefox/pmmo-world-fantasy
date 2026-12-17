@@ -1,6 +1,7 @@
 {
   "field_limit": 100,
   "meadow_seed": 18241,
+  "landing_pads": true,
   "talk_range": 3,
   "objects": [
     { "prefab": "campfire", "x": 0, "z": 0 },
@@ -8,8 +9,22 @@
     { "prefab": "tent", "x": 5, "z": -3.5, "yaw": -0.96007036, "color": "e65238" }
   ],
   "npcs": [
-    { "id": "mira", "x": -4.356903, "z": -1.890209, "color": "138c97" },
-    { "id": "rowan", "x": 4.356903, "z": -1.890209, "color": "e65238" }
+    {
+      "id": "mira", "x": -4.356903, "z": -1.890209, "color": "138c97",
+      "title": "Mira  ·  Merchant", "shop": true,
+      "greeting": "Warm your hands by the fire. What can I do for you?",
+      "replies": {
+        "Who else is here?": "Rowan keeps watch by the orange tent. Ask about the tracks in the meadow."
+      }
+    },
+    {
+      "id": "rowan", "x": 4.356903, "z": -1.890209, "color": "e65238",
+      "title": "Rowan  ·  Scout", "hood": true,
+      "greeting": "See those tracks? A herd of boars came through here at dawn.",
+      "replies": {
+        "Where are the boars?": "Look about fifteen metres from the fire. The boars won't follow you all the way back to camp."
+      }
+    }
   ],
   "player_spawns": [
     [-1.1, 4.6], [1.1, 4.6], [-3.3, 4.6], [3.3, 4.6], [-5.5, 4.6], [5.5, 4.6],

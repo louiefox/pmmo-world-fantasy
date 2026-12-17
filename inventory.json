@@ -1,5 +1,4 @@
 {
-  "starting_copper": 500,
   "starter": [
     { "kind": "sword", "slot": "main" },
     { "kind": "field_pack", "slot": "backpack" },
@@ -14,7 +13,7 @@
     { "kind": "trail_pack", "slot": "pack", "x": 0, "y": 3 },
     { "kind": "m4", "slot": "pack", "x": 3, "y": 2 }
   ],
-  "mira": [
+  "offers": [
     { "kind": "sword", "buy": 350, "sell": 175, "keep_last": true },
     { "kind": "hide", "buy": 150, "sell": 75 },
     { "kind": "meat", "buy": 60, "sell": 30 }
