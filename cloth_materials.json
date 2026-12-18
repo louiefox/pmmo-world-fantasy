@@ -1,0 +1,10 @@
+{
+  "wool": {
+    "density": 0.6, "stretch": 0.018, "bending": 0.36, "damping": 0.085,
+    "wind_response": 0.72, "friction": 0.25, "memory": 0.08
+  },
+  "reinforced_leather": {
+    "density": 1.2, "stretch": 0.004, "bending": 0.94, "damping": 0.15,
+    "wind_response": 0.16, "friction": 0.18, "memory": 0.52
+  }
+}
