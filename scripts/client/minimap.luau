@@ -29,11 +29,10 @@ hook.Add("Draw", "Camp.minimap", function()
         north = math.min(north, camp.north)
         south = math.max(south, camp.south)
     end
-    local markerCalls = 0
+    local markers = 0
     for _, entity in ipairs(ecs.query({"Position"})) do
         if entity.NPC or entity.Tent or entity.Campfire or entity.Portal or entity.MobSpawn then
-            markerCalls += 1
-            if entity.Tent or entity.Campfire or entity.Portal then markerCalls += 1 end
+            markers += 1
             west = math.min(west, entity.Position.x)
             east = math.max(east, entity.Position.x)
             north = math.min(north, entity.Position.z)
@@ -53,9 +52,8 @@ hook.Add("Draw", "Camp.minimap", function()
     draw.rect(x1, y1, x2 - x1, y2 - y1, "344c39")
 
     -- Keep the player and legend visible. The grid, compass and camp use up to 15 calls.
-    local reserve = 14
-    local crowded = markerCalls + reserve + 15 > view.draw_remaining
-    if not crowded then
+    local reserve = 12
+    if markers + reserve + 15 <= view.draw_remaining then
         local metres = 10
         if scale < 1.9 then
             metres = 40
@@ -89,62 +87,50 @@ hook.Add("Draw", "Camp.minimap", function()
         draw.circle(mx, my, radius * 1.15, "8f865c66")
         draw.circle(mx, my, radius, "796345")
     end
-    if crowded then reserve -= 1 end
+    local size = math.clamp(scale * 3, 7, 12)
     for _, tent in ipairs(ecs.query({"Tent", "Position"})) do
-        if view.draw_remaining >= reserve + 2 then
+        if view.draw_remaining > reserve then
             local tx = cx + tent.Position.x * scale
             local ty = cy + tent.Position.z * scale
-            local size = math.clamp(scale * 1.25, 2, 5)
-            local color = tent.Tent.color or text
-            draw.line(tx - size, ty + 1, tx, ty - size, color)
-            draw.line(tx, ty - size, tx + size, ty + 1, color)
+            draw.icon(tx, ty - size * 0.4, "tent", size * 1.25, tent.Tent.color or text)
         end
     end
     for _, fire in ipairs(ecs.query({"Campfire", "Position"})) do
-        if view.draw_remaining >= reserve + 2 then
-            local fx = cx + fire.Position.x * scale
-            local fy = cy + fire.Position.z * scale
-            draw.circle(fx, fy, 6, ink)
-            draw.circle(fx, fy, 4, gold)
+        if view.draw_remaining > reserve then
+            draw.icon(cx + fire.Position.x * scale, cy + fire.Position.z * scale, "campfire", size, gold)
         end
     end
     for _, person in ipairs(ecs.query({"NPC", "Position"})) do
         if view.draw_remaining > reserve then
-            draw.circle(cx + person.Position.x * scale, cy + person.Position.z * scale, 2.5, npc)
+            draw.icon(cx + person.Position.x * scale, cy + person.Position.z * scale, "npc", size * 0.8, npc)
         end
     end
     for _, gate in ipairs(ecs.query({"Portal", "Position"})) do
         if view.draw_remaining > reserve then
-            local gateX = cx + gate.Position.x * scale
-            local gateY = cy + gate.Position.z * scale
-            draw.circle(gateX, gateY, 4, portal)
-            if not crowded and view.draw_remaining > reserve then
-                draw.circle(gateX, gateY, 2, ink)
-            end
+            draw.icon(cx + gate.Position.x * scale, cy + gate.Position.z * scale, "portal", size, portal)
         end
     end
     for _, spawn in ipairs(ecs.query({"MobSpawn", "Position"})) do
         if view.draw_remaining > reserve then
-            draw.circle(cx + spawn.Position.x * scale, cy + spawn.Position.z * scale, 3, tracks)
+            draw.icon(cx + spawn.Position.x * scale, cy + spawn.Position.z * scale, "paw", 9, tracks)
         end
     end
 
     local px = cx + x * scale
     local py = cy + z * scale
-    draw.circle(px, py, 9, "55ebbd44")
-    draw.circle(px, py, 6, ink)
-    draw.circle(px, py, 4, mint)
+    draw.circle(px, py, 10, "55ebbd44")
+    -- Positive world yaw turns west, while positive canvas rotation turns east.
+    draw.icon(px, py, "player_arrow", 19, mint, -view.yaw)
 
     local key = top + 173
-    draw.circle(left + 10, key, 4, mint)
-    draw.text(left + 17, key + 4, "You", 12, text)
-    draw.circle(left + 48, key, 4, gold)
+    draw.icon(left + 10, key, "player_arrow", 14, mint)
+    draw.text(left + 18, key + 4, "You", 12, text)
+    draw.icon(left + 48, key, "campfire", 13, gold)
     draw.text(left + 55, key + 4, "Camp", 12, text)
-    draw.circle(left + 96, key, 2.5, npc)
+    draw.icon(left + 96, key, "npc", 12, npc)
     draw.text(left + 102, key + 4, "NPC", 12, text)
-    draw.circle(left + 136, key, 4, portal)
-    if not crowded then draw.circle(left + 136, key, 2, ink) end
+    draw.icon(left + 136, key, "portal", 12, portal)
     draw.text(left + 143, key + 4, "Portal", 12, text)
-    draw.circle(left + 185, key, 3, tracks)
+    draw.icon(left + 185, key, "paw", 10, tracks)
     draw.text(left + 191, key + 4, "Spawn", 12, text)
 end)
