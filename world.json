@@ -4,6 +4,13 @@
   "entry_map": "campsite",
   "max_players": 16,
   "files": [
+    "models/tussock.json",
+    "models/wildflowers.json",
+    "models/fir.json",
+    "models/ridge.json",
+    "models/rail.json",
+    "models/pebble.json",
+    "scripts/server/landscape.luau",
     "audio/axe.wav",
     "audio/boar.wav",
     "audio/bow.wav",
