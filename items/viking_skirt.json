@@ -1,9 +1,0 @@
-{
-  "name": "Viking skirt",
-  "size": [2, 2],
-  "slot": "waist",
-  "arm_clearance": 0.2,
-  "model": "viking_skirt",
-  "tint": "c5dbea",
-  "armor": 1
-}
