@@ -9,8 +9,9 @@ end)
 
 hook.Add("Step", "Camp.visitors", function(tick, players, world)
     for _, player in ipairs(players) do
+        player.view = {x = player.x, z = player.z}
         if player.hp > 0 and player.zones.camp then
-            player.view = {hunts = world.hunted or 0}
+            player.view.hunts = world.hunted or 0
         end
     end
 end)

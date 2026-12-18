@@ -53,6 +53,7 @@
     "prefabs/tent.json",
     "quests/boar_hunt.json",
     "scripts/server/hunts.luau",
-    "scripts/client/camp.luau"
+    "scripts/client/camp.luau",
+    "scripts/client/minimap.luau"
   ]
 }
