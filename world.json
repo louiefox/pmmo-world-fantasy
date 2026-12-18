@@ -15,6 +15,7 @@
     "icons/portal.svg",
     "icons/tent.svg",
     "inventory.json",
+    "materials.json",
     "player.json",
     "hud.json",
     "items/axe.json",

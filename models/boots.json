@@ -1,16 +1,16 @@
 [
   {"anchor":"shins0","color":"493429","ink":false,"position":[0,0,0],"profile":[[-0.5,0.093,0.109,0],[-0.31,0.095,0.117,0],[0.11,0.138,0.168,0.016],[0.27,0.147,0.17,0.012],[0.5,0.124,0.135,0]],"shape":"profile","sides":10,"size":[1.21,0.41,1.18]},
-  {"anchor":"shins0","color":"929fa5","position":[0,-0.023,-0.021],"shape":"taper","size":[0.183,0.346,0.192]},
-  {"anchor":"shins0","color":"505c65","ink":false,"position":[0,0.131,0.003],"shape":"pole","size":[0.192,0.057,0.209]},
+  {"anchor":"shins0","color":"cbdfee","material":"polished_steel","position":[0,-0.023,-0.021],"shape":"taper","size":[0.183,0.346,0.192]},
+  {"anchor":"shins0","color":"697e90","material":"polished_steel","ink":false,"position":[0,0.131,0.003],"shape":"pole","size":[0.192,0.057,0.209]},
   {"anchor":"shins0","color":"493429","ink":false,"position":[0,-0.095,-0.021],"rotation":[0,0,0.12],"shape":"pole","size":[0.172,0.046,0.18]},
   {"anchor":"feet0","color":"493429","ink":false,"position":[0,0,0],"profile":[[-0.07,0.128,0.254,-0.045],[-0.033,0.134,0.264,-0.046],[-0.005,0.12,0.21,-0.023],[0.038,0.1,0.115,0]],"shape":"profile","sides":10,"size":[1.32,1,1.2]},
-  {"anchor":"feet0","color":"929fa5","position":[0,-0.021,-0.135],"shape":"plate","size":[0.185,0.097,0.168]},
-  {"anchor":"feet0","color":"505c65","ink":false,"position":[0,0.007,-0.066],"shape":"plate","size":[0.179,0.122,0.122]},
+  {"anchor":"feet0","color":"cbdfee","material":"polished_steel","position":[0,-0.021,-0.135],"shape":"plate","size":[0.185,0.097,0.168]},
+  {"anchor":"feet0","color":"697e90","material":"polished_steel","ink":false,"position":[0,0.007,-0.066],"shape":"plate","size":[0.179,0.122,0.122]},
   {"anchor":"shins1","color":"493429","ink":false,"position":[0,0,0],"profile":[[-0.5,0.093,0.109,0],[-0.31,0.095,0.117,0],[0.11,0.138,0.168,0.016],[0.27,0.147,0.17,0.012],[0.5,0.124,0.135,0]],"shape":"profile","sides":10,"size":[1.21,0.41,1.18]},
-  {"anchor":"shins1","color":"929fa5","position":[0,-0.023,-0.021],"shape":"taper","size":[0.183,0.346,0.192]},
-  {"anchor":"shins1","color":"505c65","ink":false,"position":[0,0.131,0.003],"shape":"pole","size":[0.192,0.057,0.209]},
+  {"anchor":"shins1","color":"cbdfee","material":"polished_steel","position":[0,-0.023,-0.021],"shape":"taper","size":[0.183,0.346,0.192]},
+  {"anchor":"shins1","color":"697e90","material":"polished_steel","ink":false,"position":[0,0.131,0.003],"shape":"pole","size":[0.192,0.057,0.209]},
   {"anchor":"shins1","color":"493429","ink":false,"position":[0,-0.095,-0.021],"rotation":[0,0,0.12],"shape":"pole","size":[0.172,0.046,0.18]},
   {"anchor":"feet1","color":"493429","ink":false,"position":[0,0,0],"profile":[[-0.07,0.128,0.254,-0.045],[-0.033,0.134,0.264,-0.046],[-0.005,0.12,0.21,-0.023],[0.038,0.1,0.115,0]],"shape":"profile","sides":10,"size":[1.32,1,1.2]},
-  {"anchor":"feet1","color":"929fa5","position":[0,-0.021,-0.135],"shape":"plate","size":[0.185,0.097,0.168]},
-  {"anchor":"feet1","color":"505c65","ink":false,"position":[0,0.007,-0.066],"shape":"plate","size":[0.179,0.122,0.122]}
+  {"anchor":"feet1","color":"cbdfee","material":"polished_steel","position":[0,-0.021,-0.135],"shape":"plate","size":[0.185,0.097,0.168]},
+  {"anchor":"feet1","color":"697e90","material":"polished_steel","ink":false,"position":[0,0.007,-0.066],"shape":"plate","size":[0.179,0.122,0.122]}
 ]
