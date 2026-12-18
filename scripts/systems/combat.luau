@@ -1,5 +1,5 @@
 hook.Add("WeaponHit", "Combat.armor", function(_, attacker, victim, _, damage, weapon)
-    if attacker < 0 and victim.id > 0 and weapon == "melee" then
+    if attacker < 0 and victim.id > 0 and weapon == "melee" and victim.armor ~= nil then
         return math.max(0, damage - victim.armor)
     end
 end)

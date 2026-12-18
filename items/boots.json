@@ -2,7 +2,6 @@
   "name": "Plated boots",
   "size": [2, 1],
   "slot": "boots",
-  "covers": ["feet"],
   "model": "boots",
   "tint": "a4bddc",
   "armor": 1

@@ -3,7 +3,6 @@
   "size": [2, 2],
   "slot": "leggings",
   "arm_clearance": 0.2,
-  "covers": ["legs"],
   "model": "viking_leggings",
   "tint": "c5dbea",
   "armor": 1

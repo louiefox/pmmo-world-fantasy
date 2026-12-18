@@ -2,7 +2,6 @@
   "name": "Plate leggings",
   "size": [2, 2],
   "slot": "leggings",
-  "covers": ["legs"],
   "model": "leggings",
   "tint": "a4bddc",
   "armor": 1
