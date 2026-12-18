@@ -1,0 +1,29 @@
+{
+  "joints": [
+    {"name":"root","position":[0,0.87,0]},
+    {"name":"abdomen","parent":0,"position":[0,0,0],"spheres":[[0,0.01,0,0.18],[0,0.15,0,0.19]]},
+    {"name":"chest","anchor":"body","parent":1,"position":[0,0,0],"spheres":[[0,0.38,0,0.21]]},
+    {"name":"head","parent":2,"position":[0,0.744,0],"spheres":[[0,-0.014,0,0.19],[0,-0.164,0,0.1]]},
+    {"name":"left_arm","anchor":"arms0","position":[-0.267,0.442,0],"rotation":[0,0,0],"parent":2,"spheres":[[0,-0.12,0,0.11],[0,-0.23,0,0.1]]},
+    {"name":"left_forearm","anchor":"elbows0","position":[0,-0.284,0],"rotation":[0.31,0,0],"parent":4,"spheres":[[0,-0.1,0,0.09],[0,-0.21,0,0.085]]},
+    {"name":"left_hand","anchor":"hands0","position":[0,-0.305,0],"parent":5,"spheres":[[0,0,0,0.09]]},
+    {"name":"left_hip","position":[-0.103,0,0],"parent":0},
+    {"name":"left_thigh","anchor":"thighs0","position":[0,-0.205,0],"parent":7,"spheres":[[0,0.07,0,0.12],[0,-0.085,0,0.115]]},
+    {"name":"left_knee","anchor":"knees0","position":[0,-0.205,0],"parent":8},
+    {"name":"left_shin","anchor":"shins0","position":[0,-0.205,0],"parent":9,"spheres":[[0,0.14,0,0.105],[0,0,0,0.1],[0,-0.13,0,0.095]]},
+    {"name":"left_foot","anchor":"feet0","position":[0,-0.205,0],"parent":10,"spheres":[[0,0,-0.06,0.095]]},
+    {"name":"right_arm","anchor":"arms1","position":[0.267,0.442,0],"rotation":[0,0,0],"parent":2,"spheres":[[0,-0.12,0,0.11],[0,-0.23,0,0.1]]},
+    {"name":"right_forearm","anchor":"elbows1","position":[0,-0.284,0],"rotation":[0.31,0,0],"parent":12,"spheres":[[0,-0.1,0,0.09],[0,-0.21,0,0.085]]},
+    {"name":"right_hand","anchor":"hands1","position":[0,-0.305,0],"parent":13,"spheres":[[0,0,0,0.09]]},
+    {"name":"right_hip","position":[0.103,0,0],"parent":0},
+    {"name":"right_thigh","anchor":"thighs1","position":[0,-0.205,0],"parent":15,"spheres":[[0,0.07,0,0.12],[0,-0.085,0,0.115]]},
+    {"name":"right_knee","anchor":"knees1","position":[0,-0.205,0],"parent":16},
+    {"name":"right_shin","anchor":"shins1","position":[0,-0.205,0],"parent":17,"spheres":[[0,0.14,0,0.105],[0,0,0,0.1],[0,-0.13,0,0.095]]},
+    {"name":"right_foot","anchor":"feet1","position":[0,-0.205,0],"parent":18,"spheres":[[0,0,-0.06,0.095]]}
+  ],
+  "clips": {
+    "idle": {"seconds":2.8,"tracks":{"chest":[[0,0,0,0,0,0,0],[0.5,0,0.014,0,0,0,0],[1,0,0,0,0,0,0]]}},
+    "walk": {"seconds":0.7,"tracks":{"left_hip":[[0,0,0,0,0,0,0],[0.25,0,0,0,-0.55,0,0],[0.5,0,0,0,0,0,0],[0.75,0,0,0,0.55,0,0],[1,0,0,0,0,0,0]],"left_knee":[[0,0,0,0,0,0,0],[0.75,0,0,0,-0.45,0,0],[1,0,0,0,0,0,0]],"left_arm":[[0,0,0,0,0,0,0],[0.25,0,0,0,0.42,0,0],[0.5,0,0,0,0,0,0],[0.75,0,0,0,-0.42,0,0],[1,0,0,0,0,0,0]],"right_hip":[[0,0,0,0,0,0,0],[0.25,0,0,0,0.55,0,0],[0.5,0,0,0,0,0,0],[0.75,0,0,0,-0.55,0,0],[1,0,0,0,0,0,0]],"right_knee":[[0,0,0,0,0,0,0],[0.25,0,0,0,-0.45,0,0],[1,0,0,0,0,0,0]],"right_arm":[[0,0,0,0,0,0,0],[0.25,0,0,0,-0.42,0,0],[0.5,0,0,0,0,0,0],[0.75,0,0,0,0.42,0,0],[1,0,0,0,0,0,0]]}},
+    "fallen": {"seconds":1,"tracks":{"root":[[0,0,-0.59,0,1.5708,0,0]],"head":[[0,0,0,0,0,-0.4,0]],"left_arm":[[0,0,0,0,0,0,-0.5]],"right_arm":[[0,0,0,0,0,0,0.5]]}}
+  }
+}
