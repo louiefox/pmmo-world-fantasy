@@ -1,6 +1,7 @@
 {
   "model": "prism",
   "visual": "tent_138c97",
+  "components": { "Tent": { "color": "68d7c5" } },
   "player_radius": 2.1,
   "size": [
     2.6,

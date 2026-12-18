@@ -1,6 +1,7 @@
 {
   "model": "sphere",
   "visual": "campfire",
+  "components": { "Campfire": {} },
   "player_radius": 1.75,
   "size": [
     1.48,
