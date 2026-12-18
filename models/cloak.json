@@ -1,5 +1,12 @@
 [
   {"anchor":"body","color":"963f30","position":[0,0.52,0.023],"shape":"plate","size":[0.456,0.104,0.41]},
   {"anchor":"body","color":"697e90","material":"polished_steel","ink":false,"position":[0,0.509,-0.188],"rotation":[1.5708,0,0],"shape":"pole","size":[0.064,0.025,0.064]},
-  {"anchor":"body","color":"963f30","position":[0,0,0],"shape":"cloth","size":[1,1,1]}
+  {
+    "anchor":"body","color":"963f30","position":[0,0.52,0.208],"shape":"cloth",
+    "cloth":{
+      "geometry":{"type":"sheet","width":0.486,"length":1.12,"columns":6,"rows":10,"flare":1.49,"pleat":0.014,"sweep":0.186},
+      "physics":"wool","stitched_hem":true,
+      "collision":{"body":["torso","hips","legs"],"equipment":["chestplate","backpack"],"margin":0.024}
+    }
+  }
 ]
