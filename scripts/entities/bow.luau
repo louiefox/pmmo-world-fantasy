@@ -3,7 +3,13 @@ ecs.prefab("bow", {
     Model = {id = "bow"},
     Tool = {shoulder = true},
     Bow = {damage = 24, speed = 32, gravity = 5, range = 32, interval = 54},
-}, {replicate = {"Camera"}})
+}, {
+    presentation = {
+        grip = {0, 0.095, 0.27}, support = {-0.033, 0.065, -0.234}, muzzle = {0, 0.095, -0.625},
+        projectile = "arrow",
+    },
+    replicate = {"Camera"},
+})
 
 ecs.on("SecondaryPressed", {"Bow"}, function(bow)
     bow:set("Camera", {zoom = 1.35, sensitivity = 0.8})

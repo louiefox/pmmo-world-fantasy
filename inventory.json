@@ -1,5 +1,7 @@
 {
   "layout": {
+    "pack_slot": "backpack",
+    "active_slot": "main",
     "slots": [
       "helmet",
       "chestplate",

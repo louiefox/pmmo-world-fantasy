@@ -2,6 +2,7 @@
   "name": "Steel gauntlets",
   "size": [2, 1],
   "slot": "gloves",
+  "covers": ["hands"],
   "model": "gloves",
   "tint": "a4bddc",
   "armor": 1
