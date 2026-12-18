@@ -1,0 +1,8 @@
+{
+  "name": "Spiked pads",
+  "size": [2, 1],
+  "slot": "shoulders",
+  "model": "spiked_pads",
+  "tint": "aec7d9",
+  "armor": 1
+}

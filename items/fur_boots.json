@@ -1,0 +1,8 @@
+{
+  "name": "Fur boots",
+  "size": [2, 1],
+  "slot": "boots",
+  "model": "fur_boots",
+  "tint": "e7c693",
+  "armor": 1
+}

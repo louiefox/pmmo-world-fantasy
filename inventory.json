@@ -9,7 +9,8 @@
       "cloak",
       "backpack",
       "gloves",
-      "main"
+      "main",
+      "waist"
     ],
     "pockets": [
       4,
@@ -39,6 +40,10 @@
   "offers": [
     { "kind": "bow", "buy": 350, "sell": 175, "keep_last": true },
     { "kind": "hide", "buy": 150, "sell": 75 },
-    { "kind": "meat", "buy": 60, "sell": 30 }
+    { "kind": "meat", "buy": 60, "sell": 30 },
+    { "kind": "viking_skirt", "buy": 200, "sell": 100 },
+    { "kind": "spiked_pads", "buy": 150, "sell": 75 },
+    { "kind": "hide_leggings", "buy": 100, "sell": 50 },
+    { "kind": "fur_boots", "buy": 100, "sell": 50 }
   ]
 }
