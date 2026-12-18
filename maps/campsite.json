@@ -34,9 +34,10 @@
     {
       "id": "mira", "x": -4.356903, "z": -1.890209, "color": "aa6343",
       "outfit": "mira", "hair": "3e2430", "jaw": 1, "style": 2,
-      "title": "Mira  ·  Merchant", "shop": true,
+      "title": "Mira  ·  Guide",
       "greeting": "Warm your hands by the fire. What can I do for you?",
       "replies": {
+        "Where can I find armour?": "Skeletons sometimes carry armour. Leave room in your pack before you hunt them.",
         "Who else is here?": "Rowan keeps watch by the orange tent. Ask about the tracks in the meadow."
       }
     },

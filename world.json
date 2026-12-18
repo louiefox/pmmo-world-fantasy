@@ -61,7 +61,6 @@
     "prefabs/campfire.json",
     "prefabs/orange_tent.json",
     "prefabs/tent.json",
-    "quests/boar_hunt.json",
     "scripts/entities/bow.luau",
     "scripts/entities/sword.luau",
     "scripts/entities/axe.luau",
