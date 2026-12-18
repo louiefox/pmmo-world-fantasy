@@ -1,7 +1,7 @@
 [
   {
     "anchor":"body","color":"c6d9e7","material":"polished_steel","ink":false,
-    "position":[0,0.017,0],"shape":"cloth","size":[0.466,0.347,0.359],
+    "position":[0,0.006,0],"shape":"cloth","size":[0.466,0.336,0.359],
     "simulation":{
       "closed":true,
       "pins":[
@@ -11,14 +11,15 @@
         [-0.5,0,0],[-0.46194,0,-0.19134],[-0.35355,0,-0.35355],[-0.19134,0,-0.46194]
       ],
       "rest_angle":0.29,"limits":[0.12,1.32],
-      "gravity":9.8,"stiffness":130,"coupling":260,"damping":0.11,
+      "gravity":9.8,"stiffness":130,"coupling":0,"damping":0.11,
       "colliders":[
         {"anchor":"thighs0","radius":0.118},{"anchor":"thighs1","radius":0.118},
         {"anchor":"knees0","radius":0.125},{"anchor":"knees1","radius":0.125}
       ],
+      "split_at":2,
       "section":[
-        [0,0.038,0.045,1],[0.435,0.005,0.006,0.896],[0.5,0,0,0.88],
-        [0.565,0.005,0.006,0.896],[1,0.038,0.045,1]
+        [0,0,0.045,1],[0.435,0,0.006,0.896],[0.5,0,0,0.88],
+        [0.565,0,0.006,0.896],[1,0,0.045,1]
       ],
       "shades":[1,0.32,0.32,0.85],
       "rigid_triangles":[
