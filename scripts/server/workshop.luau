@@ -14,8 +14,7 @@ for _, row in ipairs(shared.salvage) do
         message = "Salvaged " .. row.label .. " for 1 " .. row.yieldKind}
 end
 
-hook.Add("Request", "Workshop.exchange", function(player, name, data)
-    if name ~= "workshop" then return end
+net.receive("workshop", function(player, data)
     local id = data.action
     local action = actions[id]
     if not action or player.hp <= 0 then return end
