@@ -6,12 +6,21 @@ local ink = "152423"
 local pale = "fff3d7"
 local tile = "2d4743"
 
-hook.Add("Input", "Workshop.open", function(key, down)
-    if down and key == "C" and view.data.station then
-        selected = ""
-        page = 1
-        ui.open("craft")
+hook.Add("Update", "Workshop.offer", function()
+    if not view.data.station then return end
+    for _, station in ipairs(ecs.query({"Position", "Object", "Station"})) do
+        if station.Object.prefab == view.data.station then
+            ui.interaction(station.id, view.data.station == "inn" and "Cook at the inn" or "Craft / salvage")
+        end
     end
+end)
+
+hook.Add("Interact", "Workshop.open", function(id)
+    local station = ecs.find(id)
+    if not station or not station.Station or station.Object.prefab ~= view.data.station then return end
+    selected = ""
+    page = 1
+    ui.open("craft")
 end)
 
 hook.Add("Update", "Workshop.leave", function()

@@ -262,7 +262,7 @@
       "title": "Mira  /  Innkeeper",
       "greeting": "Welcome to Emberwell. Bring me boar meat and I will show you how to dry it for the road.",
       "replies": {
-        "How do I cook?": "Press C here at the Copper Kettle. Each cut makes one jerky. Press H when hurt to recover 35 HP.",
+        "How do I cook?": "Face the Copper Kettle and press F to cook. Each cut makes one jerky. Press H when hurt to recover 35 HP.",
         "Where can I hunt?": "Follow the west road to the flower fields for boars. The wolves in Greyfang Pines guard the southern road.",
         "What lies to the north?": "The Old Barrows. Aim for the skull or spine of the dead. Take the bones back to Rowan."
       }
@@ -279,7 +279,7 @@
       "beard": true,
       "title": "Rowan  /  Smith",
       "hood": true,
-      "greeting": "Press C in front of the forge to craft or salvage. Leave your best gear equipped.",
+      "greeting": "Face the forge and press F to craft or salvage. Leave your best gear equipped.",
       "replies": {
         "How do I get scrap?": "Salvage spare steel or weapons here. The crystalbacks east of town also drop scrap and crystals.",
         "How do I make new gear?": "Bring hides from the west, bones from the north, fangs from the south and crystals from the east. Check the forge for recipes.",
