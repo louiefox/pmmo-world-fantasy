@@ -3,8 +3,7 @@ local gold = "ffce67"
 local portal = "c6a1ff"
 local tracks = "ff9672"
 local npc = "91d7ff"
-local ink = "172622"
-local text = "f1ebd9"
+local tentColor = "f1ebd9"
 local grid = "c5d8a41c"
 local fence = "b19b6d"
 local offsets = {-3, -2, -1, 0, 1, 2, 3}
@@ -65,26 +64,26 @@ hook.Add("Draw", "Camp.minimap", function()
         end
     end
 
-    -- Keep icons inside the rim and reserve the compass, player and legend.
-    local reserve = 14
-    local size = math.clamp(scale * 3, 7, 12)
+    -- Reserve one draw for the compass and two for the player marker.
+    local reserve = 3
+    local size = math.clamp(scale * 3.5, 9, 12)
     for _, entity in ipairs(ecs.query({"Position"})) do
         local dx = (entity.Position.x - x) * scale
         local dy = (entity.Position.z - z) * scale
-        local padding = entity.Tent and size * 1.1 or math.max(size, 9) * 0.5
+        local padding = entity.Tent and size * 1.1 or size * 0.5
         if view.draw_remaining > reserve and dx * dx + dy * dy <= (inner - padding) * (inner - padding) then
             local mx = centerX + dx
             local my = centerY + dy
             if entity.Tent then
-                draw.icon(mx, my - size * 0.4, "tent", size * 1.25, entity.Tent.color or text)
+                draw.icon(mx, my - size * 0.4, "tent", size * 1.25, entity.Tent.color or tentColor)
             elseif entity.Campfire then
                 draw.icon(mx, my, "campfire", size, gold)
             elseif entity.NPC then
-                draw.icon(mx, my, "npc", size * 0.8, npc)
+                draw.icon(mx, my, "npc", size * 0.9, npc)
             elseif entity.Portal then
                 draw.icon(mx, my, "portal", size, portal)
             elseif entity.Actor and entity.Health then
-                draw.icon(mx, my, "paw", 9, tracks)
+                draw.icon(mx, my, "paw", size, tracks)
             end
         end
     end
@@ -93,18 +92,4 @@ hook.Add("Draw", "Camp.minimap", function()
     draw.circle(centerX, centerY, 10, "55ebbd44")
     -- Positive world yaw turns west, while positive canvas rotation turns east.
     draw.icon(centerX, centerY, "player_arrow", 19, mint, -view.yaw)
-
-    local left = view.width - 248
-    local key = centerY + radius + 18
-    draw.rect(left, key - 12, 232, 24, ink)
-    draw.icon(left + 10, key, "player_arrow", 14, mint)
-    draw.text(left + 18, key + 4, "You", 12, text)
-    draw.icon(left + 48, key, "campfire", 13, gold)
-    draw.text(left + 55, key + 4, "Camp", 12, text)
-    draw.icon(left + 96, key, "npc", 12, npc)
-    draw.text(left + 102, key + 4, "NPC", 12, text)
-    draw.icon(left + 136, key, "portal", 12, portal)
-    draw.text(left + 143, key + 4, "Portal", 12, text)
-    draw.icon(left + 185, key, "paw", 10, tracks)
-    draw.text(left + 191, key + 4, "Enemy", 12, text)
 end)
