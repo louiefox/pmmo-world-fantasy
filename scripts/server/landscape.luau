@@ -1,3 +1,8 @@
+if landscape.alignToGround then
+    landscape.alignToGround("outcrop")
+    landscape.alignToGround("pebble")
+end
+
 local edge = landscape.field_limit + 0.45
 local sections = math.ceil(2 * edge / 3.3)
 local span = 2 * edge / sections
