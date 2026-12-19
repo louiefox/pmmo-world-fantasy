@@ -1,7 +1,7 @@
 {
-  "name": "Crimson cloak",
+  "name": "Knight cloak",
   "size": [2, 2],
   "slot": "cloak",
   "model": "cloak",
-  "tint": "ff819d"
+  "tint": "6990a3"
 }

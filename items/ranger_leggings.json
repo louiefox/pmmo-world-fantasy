@@ -1,0 +1,10 @@
+{
+  "name": "Ranger tassets",
+  "size": [2, 2],
+  "slot": "leggings",
+  "model": "ranger_leggings",
+  "tint": "b58562",
+  "armor": 1,
+  "arm_clearance": 0.17,
+  "covers": []
+}

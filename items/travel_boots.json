@@ -1,0 +1,7 @@
+{
+  "name": "Walking boots",
+  "size": [2, 1],
+  "slot": "boots",
+  "model": "travel_boots",
+  "tint": "996547"
+}

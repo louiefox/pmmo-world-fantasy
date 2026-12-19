@@ -29,15 +29,12 @@
   "starter": [
     { "kind": "sword", "slot": "main" },
     { "kind": "field_pack", "slot": "backpack" },
-    { "kind": "cloak", "slot": "cloak" },
-    { "kind": "chestplate", "slot": "chestplate" },
-    { "kind": "helmet", "slot": "pack", "x": 0, "y": 0 },
-    { "kind": "leggings", "slot": "pack", "x": 2, "y": 0 },
-    { "kind": "shoulders", "slot": "pack", "x": 4, "y": 0 },
-    { "kind": "gloves", "slot": "pack", "x": 4, "y": 1 },
+    { "kind": "travel_scarf", "slot": "cloak" },
+    { "kind": "travel_tunic", "slot": "chestplate" },
+    { "kind": "travel_breeches", "slot": "leggings" },
+    { "kind": "travel_boots", "slot": "boots" },
     { "kind": "axe", "slot": "pack", "x": 0, "y": 2 },
     { "kind": "bow", "slot": "pack", "x": 3, "y": 2 },
-    { "kind": "boots", "slot": "pack", "x": 4, "y": 3 },
     { "kind": "trail_pack", "slot": "pack", "x": 0, "y": 3 }
   ],
   "keep_last": ["bow"]
