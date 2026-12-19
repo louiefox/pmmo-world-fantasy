@@ -1,5 +1,6 @@
 {
   "name": "Trail pack",
+  "rarity": "uncommon",
   "size": [2, 1],
   "slot": "backpack",
   "model": "large_pack",
