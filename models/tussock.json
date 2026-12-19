@@ -1,5 +1,5 @@
 [
-  {"shape":"prism","position":[-0.08,0.1,0],"size":[0.11,0.2,0.035],"color":"85974a","ink":false,"rotation":[0,0.4,0.24]},
-  {"shape":"prism","position":[0.07,0.14,0.03],"size":[0.12,0.28,0.04],"color":"637d3b","ink":false,"rotation":[0,-0.52,-0.17]},
-  {"shape":"prism","position":[0,0.08,-0.07],"size":[0.075,0.16,0.04],"color":"b4a259","ink":false,"rotation":[0.31,1.55,0]}
+  {"shape":"prism","position":[-0.08,0.07,0],"size":[0.11,0.26,0.035],"color":"85974a","ink":false,"rotation":[0,0.4,0.24]},
+  {"shape":"prism","position":[0.07,0.11,0.03],"size":[0.12,0.34,0.04],"color":"637d3b","ink":false,"rotation":[0,-0.52,-0.17]},
+  {"shape":"prism","position":[0,0.05,-0.07],"size":[0.075,0.22,0.04],"color":"b4a259","ink":false,"rotation":[0.31,1.55,0]}
 ]
