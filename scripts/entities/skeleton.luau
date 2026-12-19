@@ -14,7 +14,7 @@ ecs.prefab("skeleton", {
     RigStyle = {breakOnDeath = true},
     Skeleton = {},
     MeleeAttack = punch,
-    Respawn = {seconds = 10},
+    ReturnDelay = {seconds = 10},
 })
 
 local vital = {skull = true, neck = true, spine = true, lumbar = true, pelvis = true}

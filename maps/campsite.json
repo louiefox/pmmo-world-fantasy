@@ -80,7 +80,9 @@
   "portals": [
     { "name": "Shooter", "url": "https://github.com/louiefox/pmmo-world-shooter", "x": 5, "z": 1.1 }
   ],
-  "zones": { "camp": [-7, -6, 7, 6] },
+  "triggers": {
+    "camp": {"position": [0.0, 0, 0.0], "size": [14, 300, 12]}
+  },
   "talk_range": 3,
   "objects": [
     { "prefab": "campfire", "x": 0, "z": 0 },

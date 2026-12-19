@@ -9,8 +9,8 @@ local fence = "b19b6d"
 local offsets = {-3, -2, -1, 0, 1, 2, 3}
 
 hook.Add("Draw", "Camp.minimap", function()
-    local x = view.data.x
-    local z = view.data.z
+    local x = view.player.x
+    local z = view.player.z
     if x == nil or z == nil then return end
 
     -- Leave room for the voice and hunt panels on narrow screens.
@@ -53,11 +53,11 @@ hook.Add("Draw", "Camp.minimap", function()
         end
     end
 
-    local camp = view.map.zones.camp
-    if camp then
-        local dx = ((camp.west + camp.east) / 2 - x) * scale
-        local dy = ((camp.north + camp.south) / 2 - z) * scale
-        local campRadius = math.min(camp.east - camp.west, camp.south - camp.north) * scale / 2
+    local camp = ecs.find("camp")
+    if camp and camp.Position and camp.Trigger then
+        local dx = (camp.Position.x - x) * scale
+        local dy = (camp.Position.z - z) * scale
+        local campRadius = math.min(camp.Trigger.width, camp.Trigger.depth) * scale / 2
         if math.sqrt(dx * dx + dy * dy) + campRadius * 1.15 <= inner then
             draw.circle(centerX + dx, centerY + dy, campRadius * 1.15, "8f865c66")
             draw.circle(centerX + dx, centerY + dy, campRadius, "796345")

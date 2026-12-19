@@ -26,9 +26,26 @@ end)
 
 hook.Add("Step", "Camp.visitors", function(tick, players, world)
     for _, player in ipairs(players) do
-        player.view = {x = player.x, z = player.z}
-        if player.hp > 0 and player.zones.camp then
+        player.view = {}
+        if player.hp > 0 and player:inside("camp") then
             player.view.hunts = world.hunted or 0
         end
     end
+end)
+
+hook.Add("Death", "Return.start", function(player)
+    if not player:timer("return", 1.5) then player:respawn() end
+end)
+
+hook.Add("Timer", "Return.finish", function(player, id)
+    if id == "return" then player:respawn() end
+end)
+
+ecs.on("Died", {"ReturnDelay"}, function(actor)
+    local id = actor.id
+    local scheduled = world.after(id, actor:get("ReturnDelay").seconds, function()
+        local dead = ecs.find(id)
+        if dead and dead:has("Dead") then dead:respawn() end
+    end)
+    if not scheduled then actor:respawn() end
 end)
