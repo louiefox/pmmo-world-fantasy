@@ -1,45 +1,14 @@
 [
+  {"shape":"wearable","wearable":"VikingLegs","color":"ffffff"},
   {
-    "anchor":"body","color":"c6d9e7","material":"polished_steel","ink":false,
-    "position":[0,0.006,0],"shape":"cloth",
+    "anchor":"body","color":"b2d5e6","material":"polished_steel","ink":false,
+    "position":[0,0.065,0],"shape":"cloth",
     "cloth":{
-      "geometry":{"type":"panels","radius":[0.233,0.1795],"count":16,"length":0.326,"rows":3,
-        "flare":1.41,"ridge":0.012,"notch":0.12,"overlap":0.025,"swing":[0.12,1.32],"trim":0.065},
+      "geometry":{"type":"panels","radius":[0.168,0.136],"count":16,"length":0.246,"rows":3,
+        "flare":1.34,"ridge":0.009,"notch":0.1,"overlap":0.035,"swing":[0.12,1.32],"trim":0.06},
       "physics":"reinforced_leather",
-      "collision":{"body":["thighs","knees"],"margin":0.018},
-      "attachments":[{"model":"viking_stud","at":[0.5,0.79],"repeat":"each_panel","mass":0.12}]
+      "collision":{"body":["thighs","knees"],"margin":0.013},
+      "attachments":[{"model":"viking_stud","at":[0.5,0.79],"repeat":"each_panel","mass":0.09}]
     }
-  },
-  {"anchor":"body","color":"482825","position":[0,0.041,0],"shape":"profile","size":[0.501,0.089,0.398],"profile":[[-0.5,1,1,0],[0.5,1,1,0]],"sides":16},
-  {"anchor":"body","color":"a0693e","ink":false,"position":[0,0.006,0],"shape":"profile","size":[0.507,0.012,0.404],"profile":[[-0.5,1,1,0],[0.5,1,1,0]],"sides":16},
-  {"anchor":"body","color":"a0693e","ink":false,"position":[0,0.076,0],"shape":"profile","size":[0.507,0.012,0.404],"profile":[[-0.5,1,1,0],[0.5,1,1,0]],"sides":16},
-  {"anchor":"body","color":"f1b660","material":"polished_steel","ink":false,"position":[-0.09797,0.041,-0.1894],"rotation":[0,0.3927,0],"shape":"gem","size":[0.03,0.044,0.024]},
-  {"anchor":"body","color":"f1b660","material":"polished_steel","ink":false,"position":[-0.18102,0.041,-0.14496],"rotation":[0,0.7854,0],"shape":"gem","size":[0.03,0.044,0.024]},
-  {"anchor":"body","color":"f1b660","material":"polished_steel","ink":false,"position":[-0.23651,0.041,-0.07845],"rotation":[0,1.1781,0],"shape":"gem","size":[0.03,0.044,0.024]},
-  {"anchor":"body","color":"f1b660","material":"polished_steel","ink":false,"position":[-0.256,0.041,0],"rotation":[0,1.5708,0],"shape":"gem","size":[0.03,0.044,0.024]},
-  {"anchor":"body","color":"f1b660","material":"polished_steel","ink":false,"position":[-0.23651,0.041,0.07845],"rotation":[0,1.9635,0],"shape":"gem","size":[0.03,0.044,0.024]},
-  {"anchor":"body","color":"f1b660","material":"polished_steel","ink":false,"position":[-0.18102,0.041,0.14496],"rotation":[0,2.35619,0],"shape":"gem","size":[0.03,0.044,0.024]},
-  {"anchor":"body","color":"f1b660","material":"polished_steel","ink":false,"position":[-0.09797,0.041,0.1894],"rotation":[0,2.74889,0],"shape":"gem","size":[0.03,0.044,0.024]},
-  {"anchor":"body","color":"f1b660","material":"polished_steel","ink":false,"position":[0.09797,0.041,-0.1894],"rotation":[0,-0.3927,0],"shape":"gem","size":[0.03,0.044,0.024]},
-  {"anchor":"body","color":"f1b660","material":"polished_steel","ink":false,"position":[0.18102,0.041,-0.14496],"rotation":[0,-0.7854,0],"shape":"gem","size":[0.03,0.044,0.024]},
-  {"anchor":"body","color":"f1b660","material":"polished_steel","ink":false,"position":[0.23651,0.041,-0.07845],"rotation":[0,-1.1781,0],"shape":"gem","size":[0.03,0.044,0.024]},
-  {"anchor":"body","color":"f1b660","material":"polished_steel","ink":false,"position":[0.256,0.041,0],"rotation":[0,-1.5708,0],"shape":"gem","size":[0.03,0.044,0.024]},
-  {"anchor":"body","color":"f1b660","material":"polished_steel","ink":false,"position":[0.23651,0.041,0.07845],"rotation":[0,-1.9635,0],"shape":"gem","size":[0.03,0.044,0.024]},
-  {"anchor":"body","color":"f1b660","material":"polished_steel","ink":false,"position":[0.18102,0.041,0.14496],"rotation":[0,-2.35619,0],"shape":"gem","size":[0.03,0.044,0.024]},
-  {"anchor":"body","color":"f1b660","material":"polished_steel","ink":false,"position":[0.09797,0.041,0.1894],"rotation":[0,-2.74889,0],"shape":"gem","size":[0.03,0.044,0.024]},
-  {"anchor":"body","color":"f1b660","material":"polished_steel","position":[0,0.04,-0.206],"rotation":[1.5708,0,0],"shape":"pole","size":[0.111,0.023,0.111]},
-  {"anchor":"body","color":"412329","ink":false,"position":[0,0.04,-0.22],"rotation":[1.5708,0,0],"shape":"pole","size":[0.079,0.015,0.079]},
-  {"anchor":"body","color":"f1b660","material":"polished_steel","ink":false,"position":[0,0.04,-0.23],"shape":"gem","size":[0.055,0.085,0.024]},
-  {"anchor":"body","color":"b22e26","ink":false,"position":[0,0.04,-0.24],"shape":"gem","size":[0.032,0.055,0.023]},
-  {"anchor":"body","color":"382e2d","ink":false,"position":[0,0.001,0],"shape":"plate","size":[0.395,0.218,0.283]},
-  {"anchor":"body","color":"59372b","ink":false,"position":[0,0.077,0],"shape":"pole","size":[0.403,0.056,0.292]},
-  {"anchor":"body","color":"935e3b","ink":false,"position":[0,0.1,0],"shape":"pole","size":[0.405,0.009,0.294]},
-  {"anchor":"thighs0","color":"403333","ink":false,"position":[0,0,0],"shape":"profile","size":[0.193,0.432,0.215],"profile":[[-0.5,0.69,0.7,0],[-0.32,0.76,0.76,0],[-0.08,0.9,0.91,0],[0.24,1,1,0],[0.5,0.97,0.98,0]],"sides":10},
-  {"anchor":"thighs0","color":"593d32","ink":false,"position":[0,-0.112,0],"rotation":[0,0,-0.095],"shape":"profile","size":[0.165,0.022,0.185],"profile":[[-0.5,1,1,0],[0.5,1,1,0]],"sides":10},
-  {"anchor":"knees0","color":"392e2d","ink":false,"position":[0,0,0],"shape":"round","size":[0.149,0.181,0.168]},
-  {"anchor":"knees0","color":"513b33","ink":false,"position":[0,-0.005,-0.048],"shape":"plate","size":[0.13,0.147,0.087]},
-  {"anchor":"thighs1","color":"403333","ink":false,"position":[0,0,0],"shape":"profile","size":[0.193,0.432,0.215],"profile":[[-0.5,0.69,0.7,0],[-0.32,0.76,0.76,0],[-0.08,0.9,0.91,0],[0.24,1,1,0],[0.5,0.97,0.98,0]],"sides":10},
-  {"anchor":"thighs1","color":"593d32","ink":false,"position":[0,-0.112,0],"rotation":[0,0,0.095],"shape":"profile","size":[0.165,0.022,0.185],"profile":[[-0.5,1,1,0],[0.5,1,1,0]],"sides":10},
-  {"anchor":"knees1","color":"392e2d","ink":false,"position":[0,0,0],"shape":"round","size":[0.149,0.181,0.168]},
-  {"anchor":"knees1","color":"513b33","ink":false,"position":[0,-0.005,-0.048],"shape":"plate","size":[0.13,0.147,0.087]}
+  }
 ]

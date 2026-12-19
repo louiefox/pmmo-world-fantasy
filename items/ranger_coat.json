@@ -1,0 +1,9 @@
+{
+  "name": "Ranger coat",
+  "size": [2, 2],
+  "slot": "chestplate",
+  "model": "ranger_coat",
+  "tint": "a66545",
+  "armor": 1,
+  "arm_clearance": 0.15
+}

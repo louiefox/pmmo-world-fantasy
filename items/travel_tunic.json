@@ -1,0 +1,9 @@
+{
+  "name": "Linen tunic",
+  "size": [2, 2],
+  "slot": "chestplate",
+  "model": "travel_tunic",
+  "tint": "ddbe96",
+  "armor": 1,
+  "arm_clearance": 0.15
+}

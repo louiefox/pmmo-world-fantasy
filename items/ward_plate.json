@@ -1,12 +1,10 @@
 {
   "name": "Ward plate",
   "rarity": "epic",
-  "size": [
-    2,
-    2
-  ],
+  "size": [2, 2],
   "slot": "chestplate",
   "model": "ward_plate",
   "tint": "d19afd",
-  "armor": 3
+  "armor": 3,
+  "arm_clearance": 0.16
 }

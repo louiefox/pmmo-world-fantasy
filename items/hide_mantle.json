@@ -1,0 +1,9 @@
+{
+  "name": "Sheepskin mantle",
+  "size": [2, 1],
+  "slot": "shoulders",
+  "model": "hide_mantle",
+  "tint": "ddbb8f",
+  "armor": 1,
+  "arm_clearance": 0.17
+}

@@ -4,5 +4,7 @@
   "slot": "leggings",
   "model": "leggings",
   "tint": "a4bddc",
-  "armor": 1
+  "armor": 1,
+  "arm_clearance": 0.18,
+  "covers": []
 }

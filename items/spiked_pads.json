@@ -5,5 +5,6 @@
   "slot": "shoulders",
   "model": "spiked_pads",
   "tint": "aec7d9",
-  "armor": 1
+  "armor": 1,
+  "arm_clearance": 0.18
 }

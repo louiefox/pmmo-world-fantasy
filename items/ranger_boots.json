@@ -1,0 +1,8 @@
+{
+  "name": "Ranger boots",
+  "size": [2, 1],
+  "slot": "boots",
+  "model": "ranger_boots",
+  "tint": "b47753",
+  "armor": 1
+}

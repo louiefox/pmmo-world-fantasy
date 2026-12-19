@@ -1,15 +1,3 @@
 [
-  {"anchor":"body","color":"393b34","ink":false,"position":[0,0,0],"shape":"plate","size":[0.406,0.218,0.295]},
-  {"anchor":"body","color":"493429","ink":false,"position":[0,0.076,0],"shape":"pole","size":[0.414,0.066,0.301]},
-  {"anchor":"body","color":"cbdfee","material":"polished_steel","position":[0,0.076,-0.155],"shape":"cube","size":[0.087,0.051,0.018]},
-  {"anchor":"thighs0","color":"393b34","ink":false,"position":[0,0,0],"profile":[[-0.5,0.68,0.68,0],[-0.28,0.78,0.78,0],[0.23,1,1,0],[0.5,0.96,0.96,0]],"shape":"profile","sides":10,"size":[0.197,0.41,0.219]},
-  {"anchor":"thighs0","color":"cbdfee","material":"polished_steel","position":[0,0.019,-0.01],"shape":"taper","size":[0.21,0.288,0.244]},
-  {"anchor":"thighs0","color":"895737","position":[0,-0.096,-0.005],"shape":"pole","size":[0.182,0.04,0.214]},
-  {"anchor":"knees0","color":"393b34","ink":false,"position":[0,0,0],"shape":"round","size":[0.159,0.19,0.175]},
-  {"anchor":"knees0","color":"8da4b7","material":"polished_steel","ink":false,"position":[0,0,-0.052],"shape":"plate","size":[0.192,0.178,0.16]},
-  {"anchor":"thighs1","color":"393b34","ink":false,"position":[0,0,0],"profile":[[-0.5,0.68,0.68,0],[-0.28,0.78,0.78,0],[0.23,1,1,0],[0.5,0.96,0.96,0]],"shape":"profile","sides":10,"size":[0.197,0.41,0.219]},
-  {"anchor":"thighs1","color":"cbdfee","material":"polished_steel","position":[0,0.019,-0.01],"shape":"taper","size":[0.21,0.288,0.244]},
-  {"anchor":"thighs1","color":"895737","position":[0,-0.096,-0.005],"shape":"pole","size":[0.182,0.04,0.214]},
-  {"anchor":"knees1","color":"393b34","ink":false,"position":[0,0,0],"shape":"round","size":[0.159,0.19,0.175]},
-  {"anchor":"knees1","color":"cbdfee","material":"polished_steel","position":[0,0,-0.052],"shape":"plate","size":[0.192,0.178,0.16]}
+  {"shape":"wearable","wearable":"PlateLegs","color":"ffffff"}
 ]
