@@ -3,12 +3,11 @@ local gold = "ffce67"
 local portal = "c6a1ff"
 local tracks = "ff9672"
 local npc = "91d7ff"
-local tentColor = "f1ebd9"
 local grid = "c5d8a41c"
 local fence = "b19b6d"
 local offsets = {-3, -2, -1, 0, 1, 2, 3}
 
-hook.Add("Draw", "Camp.minimap", function()
+hook.Add("Draw", "Town.minimap", function()
     local x = view.data.x
     local z = view.data.z
     if x == nil or z == nil then return end
@@ -53,37 +52,39 @@ hook.Add("Draw", "Camp.minimap", function()
         end
     end
 
-    local camp = view.map.zones.camp
-    if camp then
-        local dx = ((camp.west + camp.east) / 2 - x) * scale
-        local dy = ((camp.north + camp.south) / 2 - z) * scale
-        local campRadius = math.min(camp.east - camp.west, camp.south - camp.north) * scale / 2
-        if math.sqrt(dx * dx + dy * dy) + campRadius * 1.15 <= inner then
-            draw.circle(centerX + dx, centerY + dy, campRadius * 1.15, "8f865c66")
-            draw.circle(centerX + dx, centerY + dy, campRadius, "796345")
-        end
+    local distance = math.sqrt(x*x + z*z)
+    if distance < 16 then
+        draw.circle(cx, cy, 13*scale, "927954")
+    elseif distance > 30 then
+        draw.icon(centerX-x*inner*0.88/distance, centerY-z*inner*0.88/distance, "inn", 15, gold)
     end
 
     -- Reserve one draw for the compass and two for the player marker.
     local reserve = 3
     local size = math.clamp(scale * 3.5, 9, 12)
-    for _, entity in ipairs(ecs.query({"Position"})) do
+    for _, station in ipairs(ecs.query({"Position", "Station"})) do
+        local dx = (station.Position.x - x) * scale
+        local dy = (station.Position.z - z) * scale
+        if dx*dx + dy*dy <= (inner-size)*(inner-size) then
+            draw.icon(centerX+dx, centerY+dy, station.Station.icon, size*1.45, gold)
+        end
+    end
+    for _, gate in ipairs(ecs.query({"Position", "Portal"})) do
+        local dx = (gate.Position.x - x) * scale
+        local dy = (gate.Position.z - z) * scale
+        if dx*dx + dy*dy <= (inner-size)*(inner-size) then
+            draw.icon(centerX+dx, centerY+dy, "portal", size, portal)
+        end
+    end
+    for _, entity in ipairs(ecs.query({"Position", "Actor"})) do
         local dx = (entity.Position.x - x) * scale
         local dy = (entity.Position.z - z) * scale
-        local padding = entity.Tent and size * 1.1 or size * 0.5
-        if view.draw_remaining > reserve and dx * dx + dy * dy <= (inner - padding) * (inner - padding) then
-            local mx = centerX + dx
-            local my = centerY + dy
-            if entity.Tent then
-                draw.icon(mx, my - size * 0.4, "tent", size * 1.25, entity.Tent.color or tentColor)
-            elseif entity.Campfire then
-                draw.icon(mx, my, "campfire", size, gold)
-            elseif entity.NPC then
-                draw.icon(mx, my, "npc", size * 0.9, npc)
-            elseif entity.Portal then
-                draw.icon(mx, my, "portal", size, portal)
-            elseif entity.Actor and entity.Health then
-                draw.icon(mx, my, "paw", size, tracks)
+        local padding = size * 0.5
+        if view.draw_remaining > reserve and dx*dx + dy*dy <= (inner-padding)*(inner-padding) then
+            if entity.NPC then
+                draw.icon(centerX+dx, centerY+dy, "npc", size*0.9, npc)
+            elseif entity.Health then
+                draw.icon(centerX+dx, centerY+dy, "paw", size, tracks)
             end
         end
     end

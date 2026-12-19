@@ -1,0 +1,11 @@
+{
+  "name": "Wolfstride boots",
+  "size": [
+    2,
+    1
+  ],
+  "slot": "boots",
+  "model": "wolf_boots",
+  "tint": "e3dbbb",
+  "armor": 2
+}

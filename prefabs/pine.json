@@ -1,0 +1,11 @@
+{
+  "model": "blocks",
+  "visual": "fir",
+  "size": [
+    0.54,
+    4,
+    0.54
+  ],
+  "player_radius": 0.64,
+  "components": {}
+}

@@ -46,11 +46,36 @@
   "sky_color": "293b47",
   "horizon_color": "d4b88c",
   "sound_sets": {
-    "boar": ["boar"],
-    "bow": ["bow"],
-    "sword": ["swing"],
-    "skeleton": ["swing"],
-    "axe": ["axe"]
+    "boar": [
+      "boar"
+    ],
+    "bow": [
+      "bow"
+    ],
+    "sword": [
+      "swing"
+    ],
+    "skeleton": [
+      "swing"
+    ],
+    "axe": [
+      "axe"
+    ],
+    "wolf": [
+      "swing"
+    ],
+    "crystalback": [
+      "axe"
+    ],
+    "dawnblade": [
+      "swing"
+    ],
+    "fang_axe": [
+      "axe"
+    ],
+    "rune_bow": [
+      "bow"
+    ]
   },
   "ground_color": "536334",
   "environment": {
@@ -59,15 +84,72 @@
     "noise_scale": 90,
     "fog_color": "b8b8a6",
     "patches": [
-      {"center":[0,0],"size":[12,11],"ellipse":true,"color":"90734f","feather":1.1},
-      {"center":[0,0],"size":[3,3],"ellipse":true,"color":"40332d","feather":0.6}
+      {
+        "center": [-58,0],
+        "size": [49,52],
+        "color": "979343",
+        "ellipse": true,
+        "feather": 6
+      },
+      {
+        "center": [0,-60],
+        "size": [50,48],
+        "color": "656958",
+        "ellipse": true,
+        "feather": 5
+      },
+      {
+        "center": [0,59],
+        "size": [54,54],
+        "color": "344b37",
+        "ellipse": true,
+        "feather": 6
+      },
+      {
+        "center": [59,0],
+        "size": [53,48],
+        "color": "827479",
+        "ellipse": true,
+        "feather": 5
+      },
+      {
+        "center": [0,0],
+        "size": [111,3.2],
+        "color": "987650",
+        "feather": 0.75
+      },
+      {
+        "center": [0,0],
+        "size": [3.2,111],
+        "color": "987650",
+        "feather": 0.75
+      },
+      {
+        "center": [0,-1],
+        "size": [28,23],
+        "color": "685a4c",
+        "feather": 1.6
+      },
+      {
+        "center": [0,-1],
+        "size": [26,21],
+        "color": "ad9474",
+        "feather": 0.25
+      },
+      {
+        "center": [0,0],
+        "size": [7,7],
+        "ellipse": true,
+        "color": "786553",
+        "feather": 0.18
+      }
     ]
   },
   "scenery": [
-    {"visual":"tussock","origin":[0,0,0],"spread":[22,0,22],"count":1600,"seed":18241,"scale":[0.68,1.18],"yaw":[0,6.283],"shade":0.48,"exclude":[[-6,-5,6,5]]},
-    {"visual":"tussock","origin":[0,0,0],"spread":[100,0,100],"count":5200,"seed":18242,"scale":[0.65,1.25],"yaw":[0,6.283],"shade":0.48,"exclude":[[-6,-5,6,5]]},
-    {"visual":"wildflowers","origin":[0,0,0],"spread":[22,0,22],"count":128,"seed":18243,"scale":[0.65,1.1],"yaw":[0,6.283],"shade":0.25,"exclude":[[-6,-5,6,5]]},
-    {"visual":"wildflowers","origin":[0,0,0],"spread":[100,0,100],"count":400,"seed":18244,"scale":[0.6,1.15],"yaw":[0,6.283],"shade":0.25,"exclude":[[-6,-5,6,5]]},
+    {"visual":"tussock","origin":[0,0,0],"spread":[22,0,22],"count":820,"seed":18241,"scale":[0.68,1.18],"yaw":[0,6.283],"shade":0.48,"exclude":[[-14,-13,14,11],[-56,-1.7,56,1.7],[-1.7,-56,1.7,56],[40,-18,78,18]]},
+    {"visual":"tussock","origin":[0,0,0],"spread":[100,0,100],"count":4200,"seed":18242,"scale":[0.65,1.25],"yaw":[0,6.283],"shade":0.48,"exclude":[[-14,-13,14,11],[-56,-1.7,56,1.7],[-1.7,-56,1.7,56],[40,-18,78,18]]},
+    {"visual":"wildflowers","origin":[0,0,0],"spread":[22,0,22],"count":128,"seed":18243,"scale":[0.65,1.1],"yaw":[0,6.283],"shade":0.25,"exclude":[[-14,-13,14,11],[-56,-1.7,56,1.7],[-1.7,-56,1.7,56],[40,-18,78,18]]},
+    {"visual":"wildflowers","origin":[0,0,0],"spread":[100,0,100],"count":400,"seed":18244,"scale":[0.6,1.15],"yaw":[0,6.283],"shade":0.25,"exclude":[[-14,-13,14,11],[-56,-1.7,56,1.7],[-1.7,-56,1.7,56],[40,-18,78,18]]},
     {"visual":"fir","origin":[0,0,110],"spread":[106,0,4],"count":116,"seed":372,"scale":[0.58,1.42],"yaw":[0,6.283],"shade":0.42,"shadows":true},
     {"visual":"fir","origin":[110,0,0],"spread":[4,0,106],"count":116,"seed":373,"scale":[0.58,1.42],"yaw":[0,6.283],"shade":0.42,"shadows":true},
     {"visual":"fir","origin":[0,0,-110],"spread":[106,0,4],"count":116,"seed":374,"scale":[0.58,1.42],"yaw":[0,6.283],"shade":0.42,"shadows":true},
@@ -75,48 +157,211 @@
     {"visual":"ridge","origin":[0,0,136],"spread":[132,0,7],"count":14,"seed":460,"scale":[0.9,1.55],"yaw":[0,6.283],"shade":0.42,"shadows":true},
     {"visual":"ridge","origin":[136,0,0],"spread":[7,0,132],"count":14,"seed":461,"scale":[0.9,1.55],"yaw":[0,6.283],"shade":0.42,"shadows":true},
     {"visual":"ridge","origin":[0,0,-136],"spread":[132,0,7],"count":14,"seed":462,"scale":[0.9,1.55],"yaw":[0,6.283],"shade":0.42,"shadows":true},
-    {"visual":"ridge","origin":[-136,0,0],"spread":[7,0,132],"count":14,"seed":463,"scale":[0.9,1.55],"yaw":[0,6.283],"shade":0.42,"shadows":true}
+    {"visual":"ridge","origin":[-136,0,0],"spread":[7,0,132],"count":14,"seed":463,"scale":[0.9,1.55],"yaw":[0,6.283],"shade":0.42,"shadows":true},
+    {"visual":"wildflowers","origin":[-58,0,0],"spread":[24,0,23],"count":410,"seed":88,"scale":[0.75,1.6],"yaw":[0,6.28],"shade":0.21,"shadows":true,"exclude":[[-57,-2,-30,2]]},
+    {"visual":"fir","origin":[-23,0,60],"spread":[9,0,28],"count":54,"seed":71,"scale":[0.78,1.62],"yaw":[0,6.28],"shade":0.21,"shadows":true,"exclude":[]},
+    {"visual":"fir","origin":[-23,0,-63],"spread":[5,0,23],"count":18,"seed":81,"scale":[0.51,1.15],"yaw":[0,6.28],"shade":0.21,"shadows":true,"exclude":[]},
+    {"visual":"oak","origin":[-58,0,-24],"spread":[21,0,5],"count":13,"seed":91,"scale":[0.72,1.45],"yaw":[0,6.28],"shade":0.21,"shadows":true,"exclude":[]},
+    {"visual":"outcrop","origin":[60,0,-21],"spread":[23,0,5],"count":21,"seed":94,"scale":[0.58,1.43],"yaw":[0,6.28],"shade":0.21,"shadows":true,"exclude":[]},
+    {"visual":"outcrop","origin":[-26,0,27],"spread":[6,0,5],"count":6,"seed":131,"scale":[0.51,1.09],"yaw":[0,6.28],"shade":0.21,"shadows":true,"exclude":[]},
+    {"visual":"fir","origin":[-27,0,-24],"spread":[8,0,5],"count":12,"seed":65,"scale":[0.81,1.45],"yaw":[0,6.28],"shade":0.21,"shadows":true,"exclude":[]},
+    {"visual":"fir","origin":[23,0,60],"spread":[9,0,28],"count":54,"seed":73,"scale":[0.78,1.62],"yaw":[0,6.28],"shade":0.21,"shadows":true,"exclude":[]},
+    {"visual":"fir","origin":[23,0,-63],"spread":[5,0,23],"count":18,"seed":83,"scale":[0.51,1.15],"yaw":[0,6.28],"shade":0.21,"shadows":true,"exclude":[]},
+    {"visual":"oak","origin":[-58,0,24],"spread":[21,0,5],"count":13,"seed":93,"scale":[0.72,1.45],"yaw":[0,6.28],"shade":0.21,"shadows":true,"exclude":[]},
+    {"visual":"outcrop","origin":[60,0,21],"spread":[23,0,5],"count":21,"seed":96,"scale":[0.58,1.43],"yaw":[0,6.28],"shade":0.21,"shadows":true,"exclude":[]},
+    {"visual":"outcrop","origin":[26,0,27],"spread":[6,0,5],"count":6,"seed":133,"scale":[0.51,1.09],"yaw":[0,6.28],"shade":0.21,"shadows":true,"exclude":[]},
+    {"visual":"fir","origin":[27,0,-24],"spread":[8,0,5],"count":12,"seed":67,"scale":[0.81,1.45],"yaw":[0,6.28],"shade":0.21,"shadows":true,"exclude":[]},
+    {"visual":"fir","origin":[0,0,81],"spread":[24,0,5],"count":42,"seed":108,"scale":[0.87,1.5],"yaw":[0,6.28],"shade":0.21,"shadows":true,"exclude":[]},
+    {"visual":"oak","origin":[-80,0,0],"spread":[5,0,20],"count":12,"seed":243,"scale":[0.91,1.42],"yaw":[0,6.28],"shade":0.21,"shadows":true,"exclude":[]},
+    {"visual":"outcrop","origin":[83,0,0],"spread":[5,0,19],"count":20,"seed":301,"scale":[0.65,1.35],"yaw":[0,6.28],"shade":0.21,"shadows":true,"exclude":[]},
+    {"visual":"pebble","origin":[58,0,0],"spread":[21,0,18],"count":178,"seed":633,"scale":[0.64,1.83],"yaw":[0,6.28],"shade":0.21,"shadows":true,"exclude":[]}
   ],
   "portals": [
-    { "name": "Shooter", "url": "https://github.com/louiefox/pmmo-world-shooter", "x": 5, "z": 1.1 }
+    {"name":"Shooter","url":"https://github.com/louiefox/pmmo-world-shooter","x":9,"z":6}
   ],
-  "zones": { "camp": [-7, -6, 7, 6] },
+  "zones": {
+    "ridge": [-88,-88,-35,-35],
+    "town": [-14,-13,14,11],
+    "inn": [-11,-4,-3,0],
+    "forge": [3,-4,11,0],
+    "meadow": [-87,-28,-32,28],
+    "ruins": [-28,-88,28,-33],
+    "pines": [-32,32,32,89],
+    "quarry": [32,-29,89,29]
+  },
   "talk_range": 3,
   "objects": [
-    { "prefab": "campfire", "x": 0, "z": 0 },
-    { "prefab": "tent", "x": -5, "z": -3.5, "yaw": 0.96007036 },
-    { "prefab": "orange_tent", "x": 5, "z": -3.5, "yaw": -0.96007036 }
+    {"prefab":"tent","x":-61,"z":-64,"yaw":0.4},
+    {"prefab":"orange_tent","x":-53,"z":-61,"yaw":-0.6},
+    {"prefab":"campfire","x":-57,"z":-58},
+    {"prefab":"inn","x":-7,"z":-7,"yaw":0},
+    {"prefab":"forge","x":7,"z":-7,"yaw":0},
+    {"prefab":"well","x":0,"z":0,"yaw":0},
+    {"prefab":"lantern","x":-12,"z":8,"yaw":0},
+    {"prefab":"lantern","x":-12,"z":-2,"yaw":0},
+    {"prefab":"lantern","x":-2.6,"z":11,"yaw":0},
+    {"prefab":"lantern","x":-2.6,"z":-12,"yaw":0},
+    {"prefab":"oak","x":-15,"z":7,"yaw":0},
+    {"prefab":"oak","x":-15,"z":-10,"yaw":0},
+    {"prefab":"ruin","x":-5,"z":-40,"yaw":0},
+    {"prefab":"ruin","x":-9,"z":-58,"yaw":0},
+    {"prefab":"ruin","x":-6,"z":-75,"yaw":0},
+    {"prefab":"crag","x":46,"z":-7,"yaw":0},
+    {"prefab":"crag","x":60,"z":-14,"yaw":0},
+    {"prefab":"crag","x":73,"z":-6,"yaw":0},
+    {"prefab":"pine","x":-5,"z":40,"yaw":0},
+    {"prefab":"pine","x":-9,"z":54,"yaw":0},
+    {"prefab":"pine","x":-6,"z":68,"yaw":0},
+    {"prefab":"oak","x":-48,"z":-10,"yaw":0},
+    {"prefab":"oak","x":-65,"z":-14,"yaw":0},
+    {"prefab":"lantern","x":12,"z":8,"yaw":0},
+    {"prefab":"lantern","x":12,"z":-2,"yaw":0},
+    {"prefab":"lantern","x":2.6,"z":11,"yaw":0},
+    {"prefab":"lantern","x":2.6,"z":-12,"yaw":0},
+    {"prefab":"oak","x":15,"z":7,"yaw":0},
+    {"prefab":"oak","x":15,"z":-10,"yaw":0},
+    {"prefab":"ruin","x":5,"z":-40,"yaw":0},
+    {"prefab":"ruin","x":9,"z":-58,"yaw":0},
+    {"prefab":"ruin","x":6,"z":-75,"yaw":0},
+    {"prefab":"crag","x":46,"z":7,"yaw":0},
+    {"prefab":"crag","x":60,"z":14,"yaw":0},
+    {"prefab":"crag","x":73,"z":6,"yaw":0},
+    {"prefab":"pine","x":5,"z":40,"yaw":0},
+    {"prefab":"pine","x":9,"z":54,"yaw":0},
+    {"prefab":"pine","x":6,"z":68,"yaw":0},
+    {"prefab":"oak","x":-48,"z":10,"yaw":0},
+    {"prefab":"oak","x":-65,"z":14,"yaw":0},
+    {"prefab":"ruin","x":0,"z":-78,"yaw":0},
+    {"prefab":"crag","x":65,"z":0,"yaw":0}
   ],
   "npcs": [
     {
-      "id": "mira", "x": -4.356903, "z": -1.890209, "color": "aa6343",
-      "outfit": "mira", "hair": "3e2430", "jaw": 1, "style": 2,
-      "title": "Mira  ·  Guide",
-      "greeting": "Warm your hands by the fire. What can I do for you?",
+      "id": "mira",
+      "x": -9.6,
+      "z": -2.35,
+      "color": "aa6343",
+      "outfit": "mira",
+      "hair": "3e2430",
+      "jaw": 1,
+      "style": 2,
+      "title": "Mira  /  Innkeeper",
+      "greeting": "Welcome to Emberwell. Bring me boar meat and I will show you how to dry it for the road.",
       "replies": {
-        "Where can I find armour?": "Skeletons sometimes carry armour. Leave room in your pack before you hunt them.",
-        "Who else is here?": "Rowan keeps watch by the orange tent. Ask about the tracks in the meadow."
+        "How do I cook?": "Press C here at the Copper Kettle. Each cut makes one jerky. Press H when hurt to recover 35 HP.",
+        "Where can I hunt?": "Follow the west road to the flower fields for boars. The wolves in Greyfang Pines guard the southern road.",
+        "What lies to the north?": "The Old Barrows. Aim for the skull or spine of the dead. Take the bones back to Rowan."
       }
     },
     {
-      "id": "rowan", "x": 4.356903, "z": -1.890209, "color": "e4a47b",
-      "outfit": "rowan", "hair": "874025", "jaw": 2, "style": 0, "beard": true,
-      "title": "Rowan  ·  Scout", "hood": true,
-      "greeting": "See those tracks? A herd of boars came through here at dawn.",
+      "id": "rowan",
+      "x": 9.6,
+      "z": -2.35,
+      "color": "e4a47b",
+      "outfit": "rowan",
+      "hair": "874025",
+      "jaw": 2,
+      "style": 0,
+      "beard": true,
+      "title": "Rowan  /  Smith",
+      "hood": true,
+      "greeting": "Press C in front of the forge to craft or salvage. Leave your best gear equipped.",
       "replies": {
-        "Where are the boars?": "Look about fifteen metres from the fire. The boars won't follow you all the way back to camp."
+        "How do I get scrap?": "Salvage spare steel or weapons here. The crystalbacks east of town also drop scrap and crystals.",
+        "How do I make new gear?": "Bring hides from the west, bones from the north, fangs from the south and crystals from the east. Check the forge for recipes.",
+        "Where are the raiders?": "Their tents are high on the northwest ridge. Watch for archers and bring jerky.",
+        "How do I carry more?": "Equip the 48-cell trail pack in your starter gear. If you lose it, bring three hides and a bone."
       }
     }
   ],
   "player_spawns": [
-    [-1.1, 4.6], [1.1, 4.6], [-3.3, 4.6], [3.3, 4.6], [-5.5, 4.6], [5.5, 4.6],
-    [-1.1, 2.4], [1.1, 2.4], [-3.3, 2.4], [3.3, 2.4], [-5.5, 2.4], [5.5, 2.4],
-    [-3.3, 0.2], [3.3, 0.2], [-5.5, 0.2], [5.5, 0.2],
-    [-1.1, -2], [1.1, -2], [-3.3, -2], [3.3, -2],
-    [-1.1, -4.2], [1.1, -4.2]
+    [-1.1,4.6],
+    [1.1,4.6],
+    [-3.3,4.6],
+    [3.3,4.6],
+    [-5.5,4.6],
+    [5.5,4.6],
+    [-1.1,2.4],
+    [1.1,2.4],
+    [-3.3,2.4],
+    [3.3,2.4],
+    [-5.5,2.4],
+    [5.5,2.4],
+    [-3.3,0.2],
+    [3.3,0.2],
+    [-5.5,0.2],
+    [5.5,0.2],
+    [-2,7],
+    [2,7],
+    [-4,7],
+    [4,7],
+    [0,-2.4],
+    [0,-4.6]
   ],
   "mobs": {
-    "boar": [[-9, -16], [9, -16], [-17, -1], [17, 1], [-9, 14], [6, 16]],
-    "skeleton": [[0, -14]]
-  }
+    "raider": [[-51,-46],[-63,-57],[-70,-70]],
+    "boar": [
+      [-40,-5],
+      [-45,5],
+      [-54,-9],
+      [-58,2],
+      [-63,10],
+      [-69,-6],
+      [-72,5]
+    ],
+    "skeleton": [
+      [-4,-46],
+      [6,-49],
+      [-8,-54],
+      [1,-59],
+      [7,-64],
+      [-6,-69],
+      [1,-73]
+    ],
+    "wolf": [
+      [-6,46],
+      [4,49],
+      [-3,55],
+      [8,61],
+      [-9,63],
+      [1,69],
+      [-4,74]
+    ],
+    "crystalback": [
+      [41,2],
+      [51,-8],
+      [54,6],
+      [61,-4],
+      [66,9],
+      [71,-10],
+      [77,1]
+    ]
+  },
+  "decorations": [
+    {"visual":"grave","x":-12,"z":-44,"yaw":-0.21},
+    {"visual":"rail","x":-65,"z":-16,"yaw":0},
+    {"visual":"grave","x":-13,"z":-50,"yaw":-0.21},
+    {"visual":"rail","x":-61.7,"z":-16,"yaw":0},
+    {"visual":"grave","x":-12,"z":-56,"yaw":-0.21},
+    {"visual":"rail","x":-58.4,"z":-16,"yaw":0},
+    {"visual":"grave","x":-13,"z":-62,"yaw":-0.21},
+    {"visual":"rail","x":-55.1,"z":-16,"yaw":0},
+    {"visual":"grave","x":-12,"z":-68,"yaw":-0.21},
+    {"visual":"rail","x":-51.8,"z":-16,"yaw":0},
+    {"visual":"rail","x":-4,"z":9,"yaw":3.14159},
+    {"visual":"rail","x":-7,"z":9,"yaw":3.14159},
+    {"visual":"rail","x":-10,"z":9,"yaw":3.14159},
+    {"visual":"grave","x":12,"z":-44,"yaw":0.21},
+    {"visual":"rail","x":-65,"z":16,"yaw":0},
+    {"visual":"grave","x":13,"z":-50,"yaw":0.21},
+    {"visual":"rail","x":-61.7,"z":16,"yaw":0},
+    {"visual":"grave","x":12,"z":-56,"yaw":0.21},
+    {"visual":"rail","x":-58.4,"z":16,"yaw":0},
+    {"visual":"grave","x":13,"z":-62,"yaw":0.21},
+    {"visual":"rail","x":-55.1,"z":16,"yaw":0},
+    {"visual":"grave","x":12,"z":-68,"yaw":0.21},
+    {"visual":"rail","x":-51.8,"z":16,"yaw":0},
+    {"visual":"rail","x":4,"z":9,"yaw":0},
+    {"visual":"rail","x":7,"z":9,"yaw":0},
+    {"visual":"rail","x":10,"z":9,"yaw":0}
+  ]
 }

@@ -1,0 +1,5 @@
+[
+  {"shape":"cube","position":[0,-0.112,0],"size":[0.8,0.15,0.45],"color":"363644","rotation":[0,0.15,0.1],"ink":false},
+  {"shape":"cube","position":[0,0.049,0],"size":[0.71,0.15,0.41],"color":"8b98a6","rotation":[0,-0.3,0.06],"ink":false},
+  {"shape":"cube","position":[-0.098,0.18,0],"size":[0.165,0.12,0.55],"color":"c68347","rotation":[0,-0.41,0],"ink":false}
+]

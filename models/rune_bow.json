@@ -1,0 +1,23 @@
+[
+  {"anchor":"weapon","color":"513771","shape":"profile","sides":8,"position":[-0.033,0.065,-0.234],"size":[0.056,1,1],"profile":[[-0.61,0.38,0.022,0.1],[-0.56,0.5,0.027,0.11],[-0.49,0.65,0.034,0.077],[-0.403,0.78,0.042,0.003],[-0.312,0.92,0.044,-0.038],[-0.226,1,0.049,-0.049],[-0.155,1.09,0.061,-0.035],[-0.09,0.84,0.052,0],[0.09,0.84,0.052,0],[0.155,1.09,0.061,-0.035],[0.226,1,0.049,-0.049],[0.312,0.92,0.044,-0.038],[0.403,0.78,0.042,0.003],[0.49,0.65,0.034,0.077],[0.56,0.5,0.027,0.11],[0.61,0.38,0.022,0.1]]},
+  {"anchor":"weapon","color":"b095eb","shape":"profile","sides":6,"ink":false,"position":[-0.033,0.065,-0.234],"size":[0.033,1,1],"profile":[[-0.51,0,0,0.069],[-0.49,0.52,0.011,0.061],[-0.403,0.65,0.013,-0.017],[-0.312,0.86,0.014,-0.059],[-0.226,1,0.016,-0.073],[-0.155,0.85,0.016,-0.065],[-0.1,0.4,0.01,-0.032],[0.1,0.4,0.01,-0.032],[0.155,0.85,0.016,-0.065],[0.226,1,0.016,-0.073],[0.312,0.86,0.014,-0.059],[0.403,0.65,0.013,-0.017],[0.49,0.52,0.011,0.061],[0.51,0,0,0.069]]},
+  {"anchor":"weapon","color":"efb956","shape":"profile","sides":6,"ink":false,"position":[-0.033,0.065,-0.234],"size":[0.038,1,1],"profile":[[0.535,1,0.036,0.098],[0.56,0.88,0.034,0.11],[0.61,0.72,0.029,0.1],[0.652,0,0,0.066]]},
+  {"anchor":"weapon","color":"efb956","shape":"profile","sides":6,"ink":false,"position":[-0.033,0.065,-0.234],"size":[0.038,1,1],"profile":[[-0.652,0,0,0.066],[-0.61,0.72,0.029,0.1],[-0.56,0.88,0.034,0.11],[-0.535,1,0.036,0.098]]},
+  {"anchor":"weapon","color":"482b26","shape":"pole","ink":false,"position":[-0.033,0.065,-0.234],"size":[0.057,0.19,0.061]},
+  {"anchor":"weapon","color":"efb956","shape":"plate","ink":false,"position":[-0.033,0.165,-0.24],"size":[0.076,0.041,0.081]},
+  {"anchor":"weapon","color":"efb956","shape":"plate","ink":false,"position":[-0.033,-0.035,-0.24],"size":[0.076,0.041,0.081]},
+  {"anchor":"weapon","color":"206461","shape":"plate","ink":false,"position":[-0.033,0.231,-0.271],"rotation":[-0.27,0,0],"size":[0.073,0.093,0.074]},
+  {"anchor":"weapon","color":"206461","shape":"plate","ink":false,"position":[-0.033,-0.101,-0.271],"rotation":[0.27,0,0],"size":[0.073,0.093,0.074]},
+  {"anchor":"weapon","color":"ffd475","shape":"gem","ink":false,"position":[-0.033,0.231,-0.271],"rotation":[-0.27,0,0],"size":[0.088,0.057,0.044]},
+  {"anchor":"weapon","color":"ffd475","shape":"gem","ink":false,"position":[-0.033,-0.101,-0.271],"rotation":[0.27,0,0],"size":[0.088,0.057,0.044]},
+  {"anchor":"weapon","color":"ffe994","shape":"pole","glow":true,"position":[-0.0165,0.385,-0.045],"rotation":[-0.298,0,0.054],"size":[0.008,0.609,0.008]},
+  {"anchor":"weapon","color":"ffe994","shape":"pole","glow":true,"position":[-0.0165,-0.225,-0.045],"rotation":[0.271,0,-0.05],"size":[0.008,0.666,0.008]},
+  {"anchor":"weapon","color":"e2ae66","shape":"pole","ink":false,"position":[0,0.095,-0.253],"rotation":[-1.5708,0,0],"size":[0.017,0.606,0.017]},
+  {"anchor":"weapon","color":"28988a","shape":"profile","sides":4,"ink":false,"position":[0,0.095,-0.042],"rotation":[-1.5708,0,0],"size":[0.025,0.132,0.064],"profile":[[-0.5,1,1,0],[-0.31,1,1,0],[0.5,0.32,0.2,0]]},
+  {"anchor":"weapon","color":"88502b","shape":"pole","ink":false,"position":[0,0.095,-0.529],"rotation":[-1.5708,0,0],"size":[0.027,0.045,0.027]},
+  {"anchor":"weapon","color":"ffe994","shape":"profile","sides":4,"glow":true,"position":[0,0.095,-0.58],"rotation":[-1.5708,0,0],"size":[0.029,0.09,0.061],"profile":[[-0.5,0.55,0.3,0],[-0.34,1,1,0],[0.5,0,0,0]]},
+  {"shape":"gem","position":[-0.033,-0.256,-0.297],"size":[0.068,0.151,0.087],"color":"c794ef","ink":false,"anchor":"weapon","glow":true},
+  {"shape":"pole","position":[-0.033,-0.345,-0.23],"size":[0.087,0.042,0.097],"color":"eab454","ink":false,"anchor":"weapon","glow":false},
+  {"shape":"gem","position":[-0.033,0.386,-0.297],"size":[0.068,0.151,0.087],"color":"c794ef","ink":false,"anchor":"weapon","glow":true},
+  {"shape":"pole","position":[-0.033,0.475,-0.23],"size":[0.087,0.042,0.097],"color":"eab454","ink":false,"anchor":"weapon","glow":false}
+]

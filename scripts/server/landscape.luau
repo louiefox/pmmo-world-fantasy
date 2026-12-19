@@ -11,10 +11,21 @@ for side = 0, 3 do
     end
 end
 
--- Scatter loose stones around the hearth, leaving the fire itself clear.
-for i = 1, 84 do
-    local angle = i * 2.39996
-    local radius = 1.65 + 4.15 * ((i * 37) % 83) / 83
-    landscape.place("pebble", radius * math.cos(angle), 0, radius * math.sin(angle),
-        angle % (2 * math.pi), 0.5 + 0.4 * (1 + math.sin(i)))
+-- Lay alternating rings of setts around the well and edge the four roads.
+for ring = 1, 3 do
+    local count = 12 + ring * 6
+    local radius = 1.25 + ring * 0.53
+    for i = 1, count do
+        local angle = (i + ring * 0.5) * math.pi * 2 / count
+        landscape.place("sett", radius * math.sin(angle), 0, radius * math.cos(angle), angle)
+    end
+end
+for side = 0, 3 do
+    local angle = side * math.pi / 2
+    for i = 1, 64 do
+        local along = 12 + i * 0.58
+        local across = (1.4 + 0.25 * math.sin(i * 17)) * (i % 2 == 0 and 1 or -1)
+        landscape.place("pebble", along * math.cos(angle) - across * math.sin(angle), 0,
+            along * math.sin(angle) + across * math.cos(angle), i, 0.55 + 0.28 * math.sin(i))
+    end
 end

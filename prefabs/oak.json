@@ -1,0 +1,11 @@
+{
+  "model": "blocks",
+  "visual": "oak",
+  "size": [
+    0.84,
+    4,
+    0.84
+  ],
+  "player_radius": 0.81,
+  "components": {}
+}

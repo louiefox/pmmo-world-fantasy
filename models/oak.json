@@ -1,0 +1,10 @@
+[
+  {"shape":"taper","position":[0,1.42,0],"size":[0.77,3.41,0.77],"color":"573529","ink":false},
+  {"shape":"pole","position":[-0.58,2.39,0],"size":[0.36,2,0.36],"color":"95603b","rotation":[0,0,0.8],"ink":false},
+  {"shape":"pole","position":[0.58,2.39,0],"size":[0.36,2,0.36],"color":"95603b","rotation":[0,0,-0.8],"ink":false},
+  {"shape":"gem","position":[0,4.45,0],"size":[3.7,3.441,3.7],"color":"b69a36","ink":false},
+  {"shape":"gem","position":[-1.26,3.68,0.1],"size":[2.55,2.3715,2.55],"color":"848632","ink":false},
+  {"shape":"gem","position":[1.17,3.81,-0.21],"size":[2.8,2.604,2.8],"color":"a5822c","ink":false},
+  {"shape":"gem","position":[0,3.48,1.17],"size":[2.64,2.4552,2.64],"color":"c39535","ink":false},
+  {"shape":"gem","position":[0,3.7,-1.17],"size":[2.23,2.0739,2.23],"color":"999238","ink":false}
+]

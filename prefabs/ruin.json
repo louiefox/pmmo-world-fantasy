@@ -1,0 +1,11 @@
+{
+  "model": "blocks",
+  "visual": "ruin",
+  "size": [
+    1.65,
+    4.6,
+    1.65
+  ],
+  "player_radius": 1.29,
+  "components": {}
+}

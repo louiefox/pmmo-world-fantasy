@@ -1,0 +1,14 @@
+[
+  {
+    "kind": "bow",
+    "slot": "main"
+  },
+  {
+    "kind": "fur_boots",
+    "slot": "boots"
+  },
+  {
+    "kind": "spiked_pads",
+    "slot": "shoulders"
+  }
+]

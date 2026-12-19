@@ -1,0 +1,21 @@
+{
+  "model": "wall",
+  "visual": "inn",
+  "size": [
+    8,
+    6.7,
+    6
+  ],
+  "player_radius": 0.42,
+  "components": {
+    "Station": {
+      "icon": "inn"
+    }
+  },
+  "light": {
+    "color": "ffbd61",
+    "height": 2.45,
+    "range": 6,
+    "energy": 2
+  }
+}

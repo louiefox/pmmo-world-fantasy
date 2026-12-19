@@ -1,0 +1,17 @@
+{
+  "model": "blocks",
+  "visual": "lantern",
+  "size": [
+    0.39,
+    3.34,
+    0.39
+  ],
+  "player_radius": 0.49,
+  "components": {},
+  "light": {
+    "height": 2.67,
+    "color": "ffc063",
+    "range": 5,
+    "energy": 2.1
+  }
+}

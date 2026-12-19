@@ -1,0 +1,11 @@
+{
+  "name": "Moon helm",
+  "size": [
+    2,
+    2
+  ],
+  "slot": "helmet",
+  "model": "moon_helm",
+  "tint": "a7def4",
+  "armor": 2
+}

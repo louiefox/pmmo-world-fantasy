@@ -1,0 +1,11 @@
+{
+  "name": "Ward plate",
+  "size": [
+    2,
+    2
+  ],
+  "slot": "chestplate",
+  "model": "ward_plate",
+  "tint": "d19afd",
+  "armor": 3
+}

@@ -1,0 +1,11 @@
+{
+  "model": "blocks",
+  "visual": "outcrop",
+  "size": [
+    2.44,
+    2,
+    2.26
+  ],
+  "player_radius": 1.43,
+  "components": {}
+}

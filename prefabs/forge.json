@@ -1,0 +1,21 @@
+{
+  "model": "wall",
+  "visual": "forge",
+  "size": [
+    8,
+    4.6,
+    6
+  ],
+  "player_radius": 0.46,
+  "components": {
+    "Station": {
+      "icon": "forge"
+    }
+  },
+  "light": {
+    "color": "ff7b38",
+    "height": 2,
+    "range": 7.5,
+    "energy": 4
+  }
+}

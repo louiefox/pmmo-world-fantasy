@@ -1,0 +1,11 @@
+{
+  "model": "blocks",
+  "visual": "well",
+  "size": [
+    2.16,
+    3,
+    2.16
+  ],
+  "player_radius": 1.38,
+  "components": {}
+}

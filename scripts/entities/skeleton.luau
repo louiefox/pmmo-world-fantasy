@@ -14,6 +14,7 @@ ecs.prefab("skeleton", {
     RigStyle = {breakOnDeath = true},
     Skeleton = {},
     MeleeAttack = punch,
+    Lootable = {seconds = 45, drops = "skeleton"},
     Respawn = {seconds = 10},
 })
 
