@@ -6,9 +6,9 @@ ecs.prefab("skeleton", {
     Model = {id = "skeleton"},
     Rig = {id = "skeleton"},
     Collider = {},
-    Movement = {speed = 3.35, leash = 7},
+    Movement = {speed = 3.35, patrol = 0.92, pause = 2.6, leash = 7},
     Vision = {range = 5},
-    ReturnHome = {},
+    Patrol = {radius = 2.3},
     Targeting = {mode = "hostile"},
     Health = {max = 29},
     RigStyle = {breakOnDeath = true},
@@ -32,7 +32,9 @@ local function adapt(e)
         return
     end
     local injured = not (e:hasPart("left_foot") and e:hasPart("right_foot"))
-    e:set("Movement", {speed = legs == 1 and 1.45 or injured and 2.25 or 3.35, leash = 7})
+    local movement = e:get("Movement")
+    movement.speed = legs == 1 and 1.45 or injured and 2.25 or 3.35
+    e:set("Movement", movement)
     if left and right then
         e:set("MeleeAttack", punch)
     elseif left or right then

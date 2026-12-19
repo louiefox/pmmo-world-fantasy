@@ -1,3 +1,25 @@
+ecs.on("Spawned", {"Patrol", "Movement"}, function(actor)
+    local home = actor:get("Home")
+    local yaw = (math.random() * 2 - 1) * math.pi
+    actor:set("Position", {x = home.x, z = home.z, yaw = yaw})
+
+    -- Starting at home makes the first pause apply before taking a step.
+    local movement = actor:get("Movement")
+    movement.pause *= 0.35 + math.random() * 1.4
+    actor:set("Movement", movement)
+    local route = {home}
+    local radius = actor:get("Patrol").radius
+    local count = math.random(3, 5)
+    local turn = (math.random(2) == 1 and -1 or 1) * 2 * math.pi / count
+    for i = 1, count do
+        local distance = radius * (0.6 + 0.4 * math.random())
+        local point = {x = home.x - math.sin(yaw) * distance, z = home.z - math.cos(yaw) * distance}
+        route[#route + 1] = world.randomWalkablePoint(point, radius * 0.2) or home
+        yaw += turn
+    end
+    actor:patrol(route)
+end)
+
 local rareArmour = {
     {"viking_leggings", "Viking leggings"},
     {"spiked_pads", "Spiked pads"},

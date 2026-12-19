@@ -1,5 +1,5 @@
 [
-  {"shape":"gem","position":[0,0.23,0],"size":[2.75,1.54,2.4],"color":"635961","ink":false},
+  {"shape":"profile","sides":7,"position":[0,0,0],"size":[1,1,1],"profile":[[-0.72,2.28,2,0],[0.24,2.75,2.4,0],[0.71,1.97,1.58,0],[1,0.69,0.63,0]],"color":"635961","ink":false},
   {"shape":"gem","position":[-0.5,1.01,0.14],"size":[0.59,2.02,0.65],"color":"8f71b4","rotation":[0,0,0.47],"ink":false},
   {"shape":"gem","position":[-0.59058,1.2,0.26],"size":[0.22,0.9393,0.38],"color":"c39fed","rotation":[0,0,0.47],"ink":false},
   {"shape":"gem","position":[0.07,1.32,0],"size":[0.59,2.64,0.65],"color":"5e4b89","rotation":[0,0,0.09],"ink":false},

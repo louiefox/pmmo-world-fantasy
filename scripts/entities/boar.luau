@@ -7,6 +7,7 @@ ecs.prefab("boar", {
     Nameplate = {text = "Wild boar"},
     Health = {max = 60},
     Movement = {speed = 4.2, patrol = 0.85, pause = 2, leash = 9},
+    Patrol = {radius = 2.2},
     Collider = {height = 0.94, radius = 0.43},
     Vision = {range = 9},
     Targeting = {mode = "retaliate"},
@@ -14,14 +15,6 @@ ecs.prefab("boar", {
     Lootable = {seconds = 60, drops = "boar"},
     ReturnDelay = {seconds = 10},
 })
-
-ecs.on("Spawned", {"Boar"}, function(e)
-    local p = e:get("Home")
-    e:patrol({
-        {x = p.x + 1.6, z = p.z + 0.8}, {x = p.x - 1.4, z = p.z + 1.3},
-        {x = p.x - 0.8, z = p.z - 1.2}, {x = p.x + 1.2, z = p.z - 0.9},
-    })
-end)
 
 local legs = {leg0 = true, leg1 = true, leg2 = true, leg3 = true}
 hook.Add("PartHit", "Boar.injuries", function(hit)

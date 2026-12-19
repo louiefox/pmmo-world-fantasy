@@ -9,6 +9,7 @@
     "models/fir.json",
     "models/ridge.json",
     "models/rail.json",
+    "models/fence.json",
     "models/pebble.json",
     "scripts/server/landscape.luau",
     "audio/axe.wav",

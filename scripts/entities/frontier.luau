@@ -6,6 +6,7 @@ ecs.prefab("wolf", {
     Health = {max = 48},
     Collider = {height = 1, radius = 0.4},
     Movement = {speed = 6.6, patrol = 1.55, pause = 1, leash = 13},
+    Patrol = {radius = 3.8},
     Vision = {range = 11},
     Targeting = {mode = "hostile"},
     MeleeAttack = {damage = 13, reach = 1.52, height = 0.78, windup = 0.27, cooldown = 1.24},
@@ -14,14 +15,6 @@ ecs.prefab("wolf", {
     Wolf = {},
 })
 
-ecs.on("Spawned", {"Wolf"}, function(wolf)
-    local p = wolf:get("Home")
-    wolf:patrol({
-        {x = p.x + 3, z = p.z - 2}, {x = p.x - 3, z = p.z - 1},
-        {x = p.x - 2, z = p.z + 3}, {x = p.x + 2, z = p.z + 1},
-    })
-end)
-
 ecs.prefab("crystalback", {
     Rig = {id = "boar", aimHeight = 0.62},
     RigStyle = {labelHeight = 1.72},
@@ -29,8 +22,8 @@ ecs.prefab("crystalback", {
     Nameplate = {text = "Crystalback"},
     Health = {max = 112},
     Collider = {height = 1.25, radius = 0.48},
-    Movement = {speed = 2.85, leash = 10},
-    ReturnHome = {},
+    Movement = {speed = 2.85, patrol = 0.65, pause = 3.5, leash = 10},
+    Patrol = {radius = 1.9},
     Vision = {range = 10},
     Targeting = {mode = "retaliate"},
     MeleeAttack = {damage = 28, reach = 1.95, height = 0.89, windup = 0.74, cooldown = 2.1},
@@ -54,9 +47,9 @@ ecs.prefab("raider", {
     Inventory = {loadout = "raider", weapon = "main"},
     Health = {max = 74},
     Collider = {},
-    Movement = {speed = 3.6, leash = 19},
+    Movement = {speed = 3.6, patrol = 1.1, pause = 2.8, leash = 19},
     Vision = {range = 18},
-    ReturnHome = {},
+    Patrol = {radius = 3.2},
     Targeting = {mode = "hostile"},
     RangedAttack = {preferredRange = 12, spread = 0.035, reaction = 0.85, burst = 2, pause = 1.5},
     Lootable = {seconds = 60, drops = "raider"},
