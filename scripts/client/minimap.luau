@@ -5,17 +5,20 @@ local tracks = "ff9672"
 local npc = "91d7ff"
 local ink = "172622"
 local text = "f1ebd9"
+local grid = "c5d8a41c"
+local fence = "b19b6d"
+local offsets = {-3, -2, -1, 0, 1, 2, 3}
 
 hook.Add("Draw", "Camp.minimap", function()
     local x = view.data.x
     local z = view.data.z
     if x == nil or z == nil then return end
 
-    local left = view.width - 252
-    local top = 88
-    if view.width < 488 then top = 126 end
-    draw.rect(left, top, 236, 188, "615e50")
-    draw.rect(left + 1, top + 1, 234, 186, ink)
+    -- Leave room for the voice and hunt panels on narrow screens.
+    local radius = math.clamp(math.floor((view.width - 198) / 2), 58, 116)
+    local centerX = view.width - 16 - radius
+    local centerY = 16 + radius
+    draw.circle(centerX, centerY, radius * 0.93, "344c39")
 
     -- Fit the campsite, hunting grounds and player, with north toward negative Z.
     local west = x - 4
@@ -39,53 +42,61 @@ hook.Add("Draw", "Camp.minimap", function()
             south = math.max(south, entity.Position.z)
         end
     end
-    local scale = math.min(168 / (east - west), 128 / (south - north))
-    local cx = left + 118 - (west + east) * scale / 2
-    local cy = top + 82 - (north + south) * scale / 2
+    -- Fit the entire bounding diagonal inside the rim, including icon padding.
+    local width = east - west
+    local height = south - north
+    local scale = 2 * (radius - 24) / math.sqrt(width * width + height * height)
+    local midX = (west + east) / 2
+    local midZ = (north + south) / 2
+    local cx = centerX - midX * scale
+    local cy = centerY - midZ * scale
 
-    -- Clip the meadow to the fence at the edge of the field.
-    local edge = view.map.field_limit * scale
-    local x1 = math.max(left + 6, cx - edge)
-    local x2 = math.min(left + 230, cx + edge)
-    local y1 = math.max(top + 6, cy - edge)
-    local y2 = math.min(top + 158, cy + edge)
-    draw.rect(x1, y1, x2 - x1, y2 - y1, "344c39")
-
-    -- Keep the player and legend visible. The grid, compass and camp use up to 15 calls.
-    local reserve = 12
-    if markers + reserve + 15 <= view.draw_remaining then
+    -- Reserve the player and legend, then allow the rim, camp and up to 14 grid lines.
+    local reserve = 13
+    if markers + reserve + 17 <= view.draw_remaining then
+        local limit = view.map.field_limit
+        local edge = limit * scale
+        local inner = radius * 0.89
         local metres = 10
-        if scale < 1.9 then
-            metres = 40
-        elseif scale < 3.8 then
+        if scale * 20 < inner / 3 then
+            metres = 50
+        elseif scale * 10 < inner / 3 then
             metres = 20
         end
-        local step = metres * scale
-        local gx = cx + math.ceil((x1 - cx) / step) * step
-        local gy = cy + math.ceil((y1 - cy) / step) * step
-        local grid = "c5d8a41c"
-        draw.line(gx, y1, gx, y2, grid)
-        if gx + step < x2 then draw.line(gx + step, y1, gx + step, y2, grid) end
-        if gx + 2 * step < x2 then draw.line(gx + 2 * step, y1, gx + 2 * step, y2, grid) end
-        if gx + 3 * step < x2 then draw.line(gx + 3 * step, y1, gx + 3 * step, y2, grid) end
-        if gx + 4 * step < x2 then draw.line(gx + 4 * step, y1, gx + 4 * step, y2, grid) end
-        if gx + 5 * step < x2 then draw.line(gx + 5 * step, y1, gx + 5 * step, y2, grid) end
-        draw.line(x1, gy, x2, gy, grid)
-        if gy + step < y2 then draw.line(x1, gy + step, x2, gy + step, grid) end
-        if gy + 2 * step < y2 then draw.line(x1, gy + 2 * step, x2, gy + 2 * step, grid) end
-        if gy + 3 * step < y2 then draw.line(x1, gy + 3 * step, x2, gy + 3 * step, grid) end
+        local gridX = math.floor(midX / metres + 0.5)
+        local gridZ = math.floor(midZ / metres + 0.5)
+        for _, offset in ipairs(offsets) do
+            local gx = (gridX + offset) * metres
+            local gz = (gridZ + offset) * metres
+            local dx = (gx - midX) * scale
+            local dy = (gz - midZ) * scale
+            -- Intersect each chord with the field and highlight the fence.
+            if math.abs(gx) <= limit and math.abs(dx) < inner then
+                local half = math.sqrt(inner * inner - dx * dx)
+                local y1 = math.max(cy - edge, centerY - half)
+                local y2 = math.min(cy + edge, centerY + half)
+                if y1 < y2 then
+                    draw.line(centerX + dx, y1, centerX + dx, y2, math.abs(gx) == limit and fence or grid)
+                end
+            end
+            if math.abs(gz) <= limit and math.abs(dy) < inner then
+                local half = math.sqrt(inner * inner - dy * dy)
+                local x1 = math.max(cx - edge, centerX - half)
+                local x2 = math.min(cx + edge, centerX + half)
+                if x1 < x2 then
+                    draw.line(x1, centerY + dy, x2, centerY + dy, math.abs(gz) == limit and fence or grid)
+                end
+            end
+        end
     end
 
-    draw.line(left + 14, top + 21, left + 18, top + 12, gold)
-    draw.line(left + 18, top + 12, left + 22, top + 21, gold)
-    draw.text(left + 13, top + 35, "N", 13, text)
-
+    draw.icon(centerX, centerY, "compass", radius * 2, "ffffff")
     if camp then
         local mx = cx + (camp.west + camp.east) * scale / 2
         local my = cy + (camp.north + camp.south) * scale / 2
-        local radius = math.min(camp.east - camp.west, camp.south - camp.north) * scale / 2
-        draw.circle(mx, my, radius * 1.15, "8f865c66")
-        draw.circle(mx, my, radius, "796345")
+        local campRadius = math.min(camp.east - camp.west, camp.south - camp.north) * scale / 2
+        draw.circle(mx, my, campRadius * 1.15, "8f865c66")
+        draw.circle(mx, my, campRadius, "796345")
     end
     local size = math.clamp(scale * 3, 7, 12)
     for _, tent in ipairs(ecs.query({"Tent", "Position"})) do
@@ -122,7 +133,9 @@ hook.Add("Draw", "Camp.minimap", function()
     -- Positive world yaw turns west, while positive canvas rotation turns east.
     draw.icon(px, py, "player_arrow", 19, mint, -view.yaw)
 
-    local key = top + 173
+    local left = view.width - 248
+    local key = centerY + radius + 18
+    draw.rect(left, key - 12, 232, 24, ink)
     draw.icon(left + 10, key, "player_arrow", 14, mint)
     draw.text(left + 18, key + 4, "You", 12, text)
     draw.icon(left + 48, key, "campfire", 13, gold)
