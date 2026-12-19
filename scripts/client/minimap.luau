@@ -20,118 +20,79 @@ hook.Add("Draw", "Camp.minimap", function()
     local centerY = 16 + radius
     draw.circle(centerX, centerY, radius * 0.93, "344c39")
 
-    -- Fit the campsite, hunting grounds and player, with north toward negative Z.
-    local west = x - 4
-    local east = x + 4
-    local north = z - 4
-    local south = z + 4
+    -- North is negative Z. The grid and landmarks scroll under the player.
+    local inner = radius * 0.89
+    local scale = inner / 30
+    local limit = view.map.field_limit
+    local edge = limit * scale
+    local cx = centerX - x * scale
+    local cy = centerY - z * scale
+    local metres = 10
+    local gridX = math.floor(x / metres + 0.5)
+    local gridZ = math.floor(z / metres + 0.5)
+    for _, offset in ipairs(offsets) do
+        local gx = (gridX + offset) * metres
+        local gz = (gridZ + offset) * metres
+        local dx = (gx - x) * scale
+        local dy = (gz - z) * scale
+        -- Intersect each chord with the field and highlight the fence.
+        if math.abs(gx) <= limit and math.abs(dx) < inner then
+            local half = math.sqrt(inner * inner - dx * dx)
+            local y1 = math.max(cy - edge, centerY - half)
+            local y2 = math.min(cy + edge, centerY + half)
+            if y1 < y2 then
+                draw.line(centerX + dx, y1, centerX + dx, y2, math.abs(gx) == limit and fence or grid)
+            end
+        end
+        if math.abs(gz) <= limit and math.abs(dy) < inner then
+            local half = math.sqrt(inner * inner - dy * dy)
+            local x1 = math.max(cx - edge, centerX - half)
+            local x2 = math.min(cx + edge, centerX + half)
+            if x1 < x2 then
+                draw.line(x1, centerY + dy, x2, centerY + dy, math.abs(gz) == limit and fence or grid)
+            end
+        end
+    end
+
     local camp = view.map.zones.camp
     if camp then
-        west = math.min(west, camp.west)
-        east = math.max(east, camp.east)
-        north = math.min(north, camp.north)
-        south = math.max(south, camp.south)
-    end
-    local markers = 0
-    for _, entity in ipairs(ecs.query({"Position"})) do
-        if entity.NPC or entity.Tent or entity.Campfire or entity.Portal or entity.MobSpawn then
-            markers += 1
-            west = math.min(west, entity.Position.x)
-            east = math.max(east, entity.Position.x)
-            north = math.min(north, entity.Position.z)
-            south = math.max(south, entity.Position.z)
+        local dx = ((camp.west + camp.east) / 2 - x) * scale
+        local dy = ((camp.north + camp.south) / 2 - z) * scale
+        local campRadius = math.min(camp.east - camp.west, camp.south - camp.north) * scale / 2
+        if math.sqrt(dx * dx + dy * dy) + campRadius * 1.15 <= inner then
+            draw.circle(centerX + dx, centerY + dy, campRadius * 1.15, "8f865c66")
+            draw.circle(centerX + dx, centerY + dy, campRadius, "796345")
         end
     end
-    -- Fit the entire bounding diagonal inside the rim, including icon padding.
-    local width = east - west
-    local height = south - north
-    local scale = 2 * (radius - 24) / math.sqrt(width * width + height * height)
-    local midX = (west + east) / 2
-    local midZ = (north + south) / 2
-    local cx = centerX - midX * scale
-    local cy = centerY - midZ * scale
 
-    -- Reserve the player and legend, then allow the rim, camp and up to 14 grid lines.
-    local reserve = 13
-    if markers + reserve + 17 <= view.draw_remaining then
-        local limit = view.map.field_limit
-        local edge = limit * scale
-        local inner = radius * 0.89
-        local metres = 10
-        if scale * 20 < inner / 3 then
-            metres = 50
-        elseif scale * 10 < inner / 3 then
-            metres = 20
-        end
-        local gridX = math.floor(midX / metres + 0.5)
-        local gridZ = math.floor(midZ / metres + 0.5)
-        for _, offset in ipairs(offsets) do
-            local gx = (gridX + offset) * metres
-            local gz = (gridZ + offset) * metres
-            local dx = (gx - midX) * scale
-            local dy = (gz - midZ) * scale
-            -- Intersect each chord with the field and highlight the fence.
-            if math.abs(gx) <= limit and math.abs(dx) < inner then
-                local half = math.sqrt(inner * inner - dx * dx)
-                local y1 = math.max(cy - edge, centerY - half)
-                local y2 = math.min(cy + edge, centerY + half)
-                if y1 < y2 then
-                    draw.line(centerX + dx, y1, centerX + dx, y2, math.abs(gx) == limit and fence or grid)
-                end
-            end
-            if math.abs(gz) <= limit and math.abs(dy) < inner then
-                local half = math.sqrt(inner * inner - dy * dy)
-                local x1 = math.max(cx - edge, centerX - half)
-                local x2 = math.min(cx + edge, centerX + half)
-                if x1 < x2 then
-                    draw.line(x1, centerY + dy, x2, centerY + dy, math.abs(gz) == limit and fence or grid)
-                end
+    -- Keep icons inside the rim and reserve the compass, player and legend.
+    local reserve = 14
+    local size = math.clamp(scale * 3, 7, 12)
+    for _, entity in ipairs(ecs.query({"Position"})) do
+        local dx = (entity.Position.x - x) * scale
+        local dy = (entity.Position.z - z) * scale
+        local padding = entity.Tent and size * 1.1 or math.max(size, 9) * 0.5
+        if view.draw_remaining > reserve and dx * dx + dy * dy <= (inner - padding) * (inner - padding) then
+            local mx = centerX + dx
+            local my = centerY + dy
+            if entity.Tent then
+                draw.icon(mx, my - size * 0.4, "tent", size * 1.25, entity.Tent.color or text)
+            elseif entity.Campfire then
+                draw.icon(mx, my, "campfire", size, gold)
+            elseif entity.NPC then
+                draw.icon(mx, my, "npc", size * 0.8, npc)
+            elseif entity.Portal then
+                draw.icon(mx, my, "portal", size, portal)
+            elseif entity.Actor and entity.Health then
+                draw.icon(mx, my, "paw", 9, tracks)
             end
         end
     end
 
     draw.icon(centerX, centerY, "compass", radius * 2, "ffffff")
-    if camp then
-        local mx = cx + (camp.west + camp.east) * scale / 2
-        local my = cy + (camp.north + camp.south) * scale / 2
-        local campRadius = math.min(camp.east - camp.west, camp.south - camp.north) * scale / 2
-        draw.circle(mx, my, campRadius * 1.15, "8f865c66")
-        draw.circle(mx, my, campRadius, "796345")
-    end
-    local size = math.clamp(scale * 3, 7, 12)
-    for _, tent in ipairs(ecs.query({"Tent", "Position"})) do
-        if view.draw_remaining > reserve then
-            local tx = cx + tent.Position.x * scale
-            local ty = cy + tent.Position.z * scale
-            draw.icon(tx, ty - size * 0.4, "tent", size * 1.25, tent.Tent.color or text)
-        end
-    end
-    for _, fire in ipairs(ecs.query({"Campfire", "Position"})) do
-        if view.draw_remaining > reserve then
-            draw.icon(cx + fire.Position.x * scale, cy + fire.Position.z * scale, "campfire", size, gold)
-        end
-    end
-    for _, person in ipairs(ecs.query({"NPC", "Position"})) do
-        if view.draw_remaining > reserve then
-            draw.icon(cx + person.Position.x * scale, cy + person.Position.z * scale, "npc", size * 0.8, npc)
-        end
-    end
-    for _, gate in ipairs(ecs.query({"Portal", "Position"})) do
-        if view.draw_remaining > reserve then
-            draw.icon(cx + gate.Position.x * scale, cy + gate.Position.z * scale, "portal", size, portal)
-        end
-    end
-    for _, spawn in ipairs(ecs.query({"MobSpawn", "Position"})) do
-        if view.draw_remaining > reserve then
-            draw.icon(cx + spawn.Position.x * scale, cy + spawn.Position.z * scale, "paw", 9, tracks)
-        end
-    end
-
-    local px = cx + x * scale
-    local py = cy + z * scale
-    draw.circle(px, py, 10, "55ebbd44")
+    draw.circle(centerX, centerY, 10, "55ebbd44")
     -- Positive world yaw turns west, while positive canvas rotation turns east.
-    draw.icon(px, py, "player_arrow", 19, mint, -view.yaw)
+    draw.icon(centerX, centerY, "player_arrow", 19, mint, -view.yaw)
 
     local left = view.width - 248
     local key = centerY + radius + 18
@@ -145,5 +106,5 @@ hook.Add("Draw", "Camp.minimap", function()
     draw.icon(left + 136, key, "portal", 12, portal)
     draw.text(left + 143, key + 4, "Portal", 12, text)
     draw.icon(left + 185, key, "paw", 10, tracks)
-    draw.text(left + 191, key + 4, "Spawn", 12, text)
+    draw.text(left + 191, key + 4, "Enemy", 12, text)
 end)
