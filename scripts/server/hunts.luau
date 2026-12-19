@@ -30,15 +30,37 @@ local places = {
 }
 hook.Add("Step", "Town.visitors", function(tick, players, world)
     for _, player in ipairs(players) do
-        local view = {x = player.x, z = player.z}
+        local view = {}
         player.view = view
         if player.hp > 0 then
             for zone, title in pairs(places) do
-                if player.zones[zone] then view.area = title end
+                if player:inside(zone) then
+                    view.area = title
+                    if zone == "town" then
+                        view.hunts = world.hunted or 0
+                        if player:inside("forge") then view.station = "forge" end
+                        if player:inside("inn") then view.station = "inn" end
+                    end
+                    break
+                end
             end
-            if player.zones.town then view.hunts = world.hunted or 0 end
-            if player.zones.forge then view.station = "forge" end
-            if player.zones.inn then view.station = "inn" end
         end
     end
+end)
+
+hook.Add("Death", "Return.start", function(player)
+    if not player:timer("return", 1.5) then player:respawn() end
+end)
+
+hook.Add("Timer", "Return.finish", function(player, id)
+    if id == "return" then player:respawn() end
+end)
+
+ecs.on("Died", {"ReturnDelay"}, function(actor)
+    local id = actor.id
+    local scheduled = world.after(id, actor:get("ReturnDelay").seconds, function()
+        local dead = ecs.find(id)
+        if dead and dead:has("Dead") then dead:respawn() end
+    end)
+    if not scheduled then actor:respawn() end
 end)

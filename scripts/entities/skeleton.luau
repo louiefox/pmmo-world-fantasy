@@ -15,7 +15,7 @@ ecs.prefab("skeleton", {
     Skeleton = {},
     MeleeAttack = punch,
     Lootable = {seconds = 45, drops = "skeleton"},
-    Respawn = {seconds = 10},
+    ReturnDelay = {seconds = 10},
 })
 
 local vital = {skull = true, neck = true, spine = true, lumbar = true, pelvis = true}

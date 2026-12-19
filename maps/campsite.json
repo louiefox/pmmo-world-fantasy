@@ -179,15 +179,15 @@
   "portals": [
     {"name":"Shooter","url":"https://github.com/louiefox/pmmo-world-shooter","x":9,"z":6}
   ],
-  "zones": {
-    "ridge": [-88,-88,-35,-35],
-    "town": [-14,-13,14,11],
-    "inn": [-11,-4,-3,0],
-    "forge": [3,-4,11,0],
-    "meadow": [-87,-28,-32,28],
-    "ruins": [-28,-88,28,-33],
-    "pines": [-32,32,32,89],
-    "quarry": [32,-29,89,29]
+  "triggers": {
+    "ridge": {"position":[-61.5,0,-61.5],"size":[53,300,53]},
+    "town": {"position":[0,0,-1],"size":[28,300,24]},
+    "inn": {"position":[-7,0,-2],"size":[8,300,4]},
+    "forge": {"position":[7,0,-2],"size":[8,300,4]},
+    "meadow": {"position":[-59.5,0,0],"size":[55,300,56]},
+    "ruins": {"position":[0,0,-60.5],"size":[56,300,55]},
+    "pines": {"position":[0,0,60.5],"size":[64,300,57]},
+    "quarry": {"position":[60.5,0,0],"size":[57,300,58]}
   },
   "talk_range": 3,
   "objects": [

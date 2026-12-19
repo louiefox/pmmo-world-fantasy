@@ -8,12 +8,11 @@ ecs.prefab("boar", {
     Health = {max = 60},
     Movement = {speed = 4.2, patrol = 0.85, pause = 2, leash = 9},
     Collider = {height = 0.94, radius = 0.43},
-    Faction = {id = "wildlife"},
     Vision = {range = 9},
     Targeting = {mode = "retaliate"},
     MeleeAttack = {damage = 10, reach = 1.45, height = 0.76, lowHeight = 0.44, lowDamage = 8, windup = 0.5, cooldown = 1.5},
     Lootable = {seconds = 60, drops = "boar"},
-    Respawn = {seconds = 10},
+    ReturnDelay = {seconds = 10},
 })
 
 ecs.on("Spawned", {"Boar"}, function(e)

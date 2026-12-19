@@ -41,9 +41,9 @@ hook.Add("DrawMenu", "Workshop.menu", function(menu)
     end
     local total = 0
     for _, row in ipairs(rows) do
-        local id = row[1]
+        local id = row.id
         local count = view.items[id] or 0
-        if salvage and view.equipped[row[4]] == id then count -= 1 end
+        if salvage and view.equipped[row.slot] == id then count -= 1 end
         if not salvage or count > 0 then
             total += 1
             local i = total - (page-1)*6
@@ -51,23 +51,22 @@ hook.Add("DrawMenu", "Workshop.menu", function(menu)
                 local top = y+97+(i-1)*step
                 local ready = true
                 local detail = ""
-                local label = row[2]
+                local label = row.label
                 local verb = inn and "Cook" or "Craft"
                 if salvage then
                     label ..= "   x" .. count
-                    detail = "Yield   1 " .. row[3]
+                    detail = "Yield   1 " .. row.yieldKind
                     id = "break_" .. id
                     ready = id ~= "break_bow" or view.items.bow > 1
                     verb = ready and (selected == id and "Confirm" or "Salvage") or "Protected"
                 else
-                    for _, k in ipairs({3,5}) do
-                        local kind = row[k]
-                        if kind then
-                            local have = view.items[kind] or 0
-                            local need = row[k+1]
-                            detail ..= kind .. "  " .. have .. "/" .. need .. "     "
-                            if have < need then ready = false end
-                        end
+                    local have = view.items[row.material] or 0
+                    detail = row.material .. "  " .. have .. "/" .. row.amount
+                    ready = have >= row.amount
+                    if row.secondary then
+                        local extra = view.items[row.secondary] or 0
+                        detail ..= "     " .. row.secondary .. "  " .. extra .. "/" .. row.extra
+                        ready = ready and extra >= row.extra
                     end
                 end
                 draw.rect(x+18, top, w-36, step-4, "223734")
@@ -103,7 +102,7 @@ hook.Add("Click", "Workshop.choose", function(menu, id)
         selected = id
         return
     else
-        ui.send()
+        ui.send("workshop", {action = id})
     end
     selected = ""
 end)

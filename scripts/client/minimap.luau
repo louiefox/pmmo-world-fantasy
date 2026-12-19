@@ -8,8 +8,8 @@ local fence = "b19b6d"
 local offsets = {-3, -2, -1, 0, 1, 2, 3}
 
 hook.Add("Draw", "Town.minimap", function()
-    local x = view.data.x
-    local z = view.data.z
+    local x = view.player.x
+    local z = view.player.z
     if x == nil or z == nil then return end
 
     -- Leave room for the voice and hunt panels on narrow screens.
@@ -52,11 +52,17 @@ hook.Add("Draw", "Town.minimap", function()
         end
     end
 
-    local distance = math.sqrt(x*x + z*z)
-    if distance < 16 then
-        draw.circle(cx, cy, 13*scale, "927954")
-    elseif distance > 30 then
-        draw.icon(centerX-x*inner*0.88/distance, centerY-z*inner*0.88/distance, "inn", 15, gold)
+    local town = ecs.find("town")
+    if town and town.Position and town.Trigger then
+        local dx = (town.Position.x - x) * scale
+        local dy = (town.Position.z - z) * scale
+        local distance = math.sqrt(dx*dx + dy*dy)
+        local townRadius = math.min(town.Trigger.width, town.Trigger.depth) * scale / 2
+        if distance + townRadius <= inner then
+            draw.circle(centerX+dx, centerY+dy, townRadius, "927954")
+        elseif distance > inner then
+            draw.icon(centerX+dx*inner*0.88/distance, centerY+dy*inner*0.88/distance, "inn", 15, gold)
+        end
     end
 
     -- Reserve one draw for the compass and two for the player marker.

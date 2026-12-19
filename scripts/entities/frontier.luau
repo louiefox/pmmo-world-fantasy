@@ -10,7 +10,7 @@ ecs.prefab("wolf", {
     Targeting = {mode = "hostile"},
     MeleeAttack = {damage = 13, reach = 1.52, height = 0.78, windup = 0.27, cooldown = 1.24},
     Lootable = {seconds = 50, drops = "wolf"},
-    Respawn = {seconds = 22},
+    ReturnDelay = {seconds = 22},
     Wolf = {},
 })
 
@@ -35,7 +35,7 @@ ecs.prefab("crystalback", {
     Targeting = {mode = "retaliate"},
     MeleeAttack = {damage = 28, reach = 1.95, height = 0.89, windup = 0.74, cooldown = 2.1},
     Lootable = {seconds = 60, drops = "crystalback"},
-    Respawn = {seconds = 30},
+    ReturnDelay = {seconds = 30},
     Crystalback = {},
 })
 
@@ -60,5 +60,5 @@ ecs.prefab("raider", {
     Targeting = {mode = "hostile"},
     RangedAttack = {preferredRange = 12, spread = 0.035, reaction = 0.85, burst = 2, pause = 1.5},
     Lootable = {seconds = 60, drops = "raider"},
-    Respawn = {seconds = 35},
+    ReturnDelay = {seconds = 35},
 })

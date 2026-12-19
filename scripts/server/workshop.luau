@@ -1,25 +1,25 @@
 local actions = {}
 local function register(station, recipes)
     for _, recipe in ipairs(recipes) do
-        local cost = {}
-        for i = 3, #recipe, 2 do
-            cost[recipe[i]] = recipe[i + 1]
-        end
-        actions[recipe[1]] = {station = station, cost = cost, result = {[recipe[1]] = 1},
-            message = "Made " .. recipe[2]}
+        local cost = {[recipe.material] = recipe.amount}
+        if recipe.secondary then cost[recipe.secondary] = recipe.extra end
+        actions[recipe.id] = {station = station, cost = cost, result = {[recipe.id] = 1},
+            message = "Made " .. recipe.label}
     end
 end
 register("forge", shared.forge)
 register("inn", shared.kitchen)
 for _, row in ipairs(shared.salvage) do
-    actions["break_" .. row[1]] = {station = "forge", cost = {[row[1]] = 1}, result = {[row[3]] = 1},
-        message = "Salvaged " .. row[2] .. " for 1 " .. row[3]}
+    actions["break_" .. row.id] = {station = "forge", cost = {[row.id] = 1}, result = {[row.yieldKind] = 1},
+        message = "Salvaged " .. row.label .. " for 1 " .. row.yieldKind}
 end
 
-hook.Add("MenuAction", "Workshop.exchange", function(player, id)
+hook.Add("Request", "Workshop.exchange", function(player, name, data)
+    if name ~= "workshop" then return end
+    local id = data.action
     local action = actions[id]
     if not action or player.hp <= 0 then return end
-    if not player.zones[action.station] then
+    if not player:inside(action.station) then
         player:notice("Move closer to the " .. action.station)
         return
     end
