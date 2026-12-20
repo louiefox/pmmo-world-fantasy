@@ -3,8 +3,8 @@
   "visual": "forge",
   "size": [
     8,
-    4.6,
-    6
+    6.5,
+    3.6
   ],
   "player_radius": 0.46,
   "components": {
@@ -13,9 +13,9 @@
     }
   },
   "light": {
-    "color": "ff7b38",
-    "height": 2,
-    "range": 7.5,
-    "energy": 4
+    "color": "ffae65",
+    "height": 2.21,
+    "range": 6.25,
+    "energy": 1.35
   }
 }

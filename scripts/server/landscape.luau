@@ -1,6 +1,8 @@
 if landscape.alignToGround then
     landscape.alignToGround("outcrop")
     landscape.alignToGround("pebble")
+    landscape.alignToGround("bracken")
+    landscape.alignToGround("tussock")
 end
 
 local edge = landscape.field_limit + 0.45
@@ -57,14 +59,15 @@ for ring = 1, 3 do
     local radius = 1.25 + ring * 0.53
     for i = 1, count do
         local angle = (i + ring * 0.5) * math.pi * 2 / count
-        landscape.place("sett", radius * math.sin(angle), 0, radius * math.cos(angle), angle)
+        landscape.place("sett", radius * math.sin(angle), 0, radius * math.cos(angle), angle,
+            0.97 + 0.035 * math.sin(7.3 * i + ring))
     end
 end
 for side = 0, 3 do
     local angle = side * math.pi / 2
     for i = 1, 64 do
-        local along = 12 + i * 0.58
-        local across = (1.4 + 0.25 * math.sin(i * 17)) * (i % 2 == 0 and 1 or -1)
+        local along = 12 + i * 0.64 + 0.27 * math.sin(8.2 * i + side)
+        local across = (1.53 + 0.38 * math.sin(i * 17 + side)) * (i % 2 == 0 and 1 or -1)
         landscape.place("pebble", along * math.cos(angle) - across * math.sin(angle), 0,
             along * math.sin(angle) + across * math.cos(angle), i, 0.55 + 0.28 * math.sin(i))
     end

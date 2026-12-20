@@ -2,10 +2,16 @@
   "model": "blocks",
   "visual": "well",
   "size": [
-    2.16,
-    3,
-    2.16
+    2.344,
+    2.38,
+    2.344
   ],
-  "player_radius": 1.38,
-  "components": {}
+  "player_radius": 1.52,
+  "components": {},
+  "light": {
+    "color": "74dedc",
+    "height": 1.873,
+    "range": 2.82,
+    "energy": 1.08
+  }
 }
