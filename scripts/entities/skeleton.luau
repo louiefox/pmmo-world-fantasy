@@ -3,7 +3,7 @@ local bite = {damage = 7, reach = 0.65, cooldown = 1.67, windup = 0.25, animatio
 
 ecs.prefab("skeleton", {
     Nameplate = {text = "Skeleton"},
-    Model = {id = "skeleton"},
+    Model = {id = "skeleton", meshSet = "skeleton"},
     Rig = {id = "skeleton"},
     Collider = {},
     Movement = {speed = 3.35, patrol = 0.92, pause = 2.6, leash = 7},

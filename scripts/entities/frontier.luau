@@ -1,7 +1,7 @@
 ecs.prefab("wolf", {
     Rig = {id = "boar", aimHeight = 0.58},
     RigStyle = {labelHeight = 1.38},
-    Model = {id = "wolf"},
+    Model = {id = "wolf", meshSet = "wolf"},
     Nameplate = {text = "Greyfang wolf"},
     Health = {max = 48},
     Collider = {height = 1, radius = 0.4},
@@ -18,7 +18,7 @@ ecs.prefab("wolf", {
 ecs.prefab("crystalback", {
     Rig = {id = "boar", aimHeight = 0.62},
     RigStyle = {labelHeight = 1.72},
-    Model = {id = "crystalback"},
+    Model = {id = "crystalback", meshSet = "crystalback"},
     Nameplate = {text = "Crystalback"},
     Health = {max = 112},
     Collider = {height = 1.25, radius = 0.48},
@@ -42,7 +42,7 @@ end)
 
 ecs.prefab("raider", {
     Rig = {id = "human"},
-    Appearance = {outfit = "rowan", preset = "Vale", motion = "player", hair = "382930", color = "7b3033"},
+    Appearance = {outfit = "raider", meshSet = "raider", preset = "Vale", motion = "player", hair = "382930", color = "7b3033"},
     Nameplate = {text = "Ridge raider"},
     Inventory = {loadout = "raider", weapon = "main"},
     Health = {max = 74},

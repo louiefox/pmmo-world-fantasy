@@ -3,7 +3,7 @@ ecs.prefab("boar", {
     RigStyle = {labelHeight = 1.17},
     Boar = {},
     Recovery = {delay = 4, pause = 1},
-    Model = {id = "boar"},
+    Model = {id = "boar", meshSet = "boar"},
     Nameplate = {text = "Wild boar"},
     Health = {max = 60},
     Movement = {speed = 4.2, patrol = 0.85, pause = 2, leash = 9},
