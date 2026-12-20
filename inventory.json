@@ -9,7 +9,7 @@
       "main",
       "shield"
     ],
-    "labels": {"chestplate": "Jacket", "leggings": "Waist"},
+    "labels": {"chestplate": "Jacket"},
     "pockets": [
       4,
       1
