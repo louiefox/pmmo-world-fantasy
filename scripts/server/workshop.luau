@@ -14,8 +14,9 @@ for _, row in ipairs(shared.salvage) do
         message = "Salvaged " .. row.label .. " for 1 " .. row.yieldKind}
 end
 
-net.receive("workshop", function(player, data)
-    local id = data.action
+net.receive("workshop", function(_, player)
+    if player.session_blocked or player.seated or player.storage_open then return end
+    local id = net.readString()
     local action = actions[id]
     if not action or player.hp <= 0 then return end
     if not player:inside(action.station) then

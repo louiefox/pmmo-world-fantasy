@@ -141,7 +141,6 @@ local function trade(p, request, players, d)
     if mine.id ~= p.id then mine, other = other, mine end
     local partner = players[other.id]
     if request.version ~= d.version then return failure("Review the latest offer") end
-    if request.op == "cancel" then close(d) return end
     if p.tick >= d.expires or not near(p, partner) then
         close(d)
         return failure("Trade closed")
@@ -181,6 +180,39 @@ local function trade(p, request, players, d)
     else return failure("Trade in progress") end
     revise(d, p.tick)
 end
+
+net.receive("exchange", function(_, p)
+    if p.session_blocked or p.hp <= 0 or p.seated then return end
+    local request = net.readTable()
+    -- Closing the menu can reach the server before this queued message.
+    if request.op == "cancel" then
+        local deal = deals[p.id]
+        if deal and deal.version == request.version then close(deal) end
+    elseif p.storage == 0 then
+        p:commit(request)
+    end
+end)
+
+hook.Add("CommitResult", "Guild.result", function(p, reply)
+    net.start("exchangeResult")
+    net.writeBool(reply.rows ~= nil)
+    if reply.rows then
+        net.writeUInt(reply.page, 20)
+        net.writeBool(reply.mine)
+        net.writeUInt(#reply.rows, 4)
+        for _, row in ipairs(reply.rows) do
+            net.writeString(row.id)
+            net.writeString(row.data.kind)
+            net.writeUInt(row.data.price, 32)
+            net.writeBool(row.mine)
+            net.writeBool(row.bucket == "sold")
+        end
+    else
+        net.writeBool(reply.success ~= nil)
+        net.writeString(reply.error or reply.success or "")
+    end
+    net.send(p)
+end)
 
 hook.Add("Commit", "Guild.exchange", function(id, request, players, rows)
     local p = players[id]

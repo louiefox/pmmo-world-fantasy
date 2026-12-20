@@ -329,6 +329,27 @@ hook.Add("Container", "Gear.drops", function(source, payload)
     return container(rows)
 end)
 
+net.receive("move", function(_, p)
+    if p.session_blocked or p.hp <= 0 or p.seated or p.storage ~= 0 then return end
+    local id = net.readDouble()
+    local slot = net.readString()
+    local x, y = net.readUInt(8), net.readUInt(8)
+    local rotated = net.readBool()
+    if not p:editStorage(0, "move", {id = id, slot = slot, x = x, y = y, rotated = rotated}) then
+        p:notice("Cannot move that item")
+    end
+end)
+
+net.receive("loot", function(_, p)
+    if p.session_blocked or p.hp <= 0 or p.seated or not p.storage or p.storage <= 0 then return end
+    local view = net.readDouble()
+    local id = net.readString()
+    if view ~= p.storage then return end
+    if not p:editStorage(view, id == "all" and "take_all" or "take", {id = id}) then
+        p:notice("Cannot take that item")
+    end
+end)
+
 hook.Add("Profile", "Gear.profile", function(p, event, args)
     local rows = p.saved.inventory
     local other

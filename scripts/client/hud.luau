@@ -145,12 +145,23 @@ hook.Add("DrawMenu", "Town.search", function(menu)
     end
 end)
 
+local function take(id)
+    if not view.storage or view.storage.id <= 0 then return end
+    net.start("loot")
+    net.writeDouble(view.storage.id)
+    net.writeString(id)
+    net.send()
+end
+
+hook.Add("MenuKey", "Loot.takeAll", function(menu, key)
+    if menu == "search" and key == "F" then take("all") end
+end)
+
 hook.Add("Click", "Town.take", function(menu, id)
     if menu ~= "search" then return end
     local rows = math.clamp(math.floor((view.height - 164) / 40), 1, 8)
     if id == "leave" then ui.close()
     elseif id == "prev" then first = math.max(1, first - rows)
     elseif id == "next" then first += rows
-    elseif id == "all" then ui.edit("take_all", {all = true})
-    else ui.edit("take", {id = id}) end
+    else take(id) end
 end)

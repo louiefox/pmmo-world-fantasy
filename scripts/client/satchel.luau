@@ -16,6 +16,12 @@ local review = ""
 local trading = false
 local hint = ""
 
+local function exchange(request)
+    net.start("exchange")
+    net.writeTable(request)
+    net.send()
+end
+
 local function money(n)
     local g = math.floor(n / 10000)
     local s = math.floor(n / 100) % 100
@@ -40,8 +46,7 @@ end)
 
 hook.Add("MenuKey", "Guild.keys", function(menu, key)
     if menu == "search" then
-        if key == "Tab" then open("pack")
-        elseif key == "F" then ui.edit("take_all", {all = true}) end
+        if key == "Tab" then open("pack") end
     elseif menu == "satchel" then
         if key == "Tab" then ui.close()
         elseif key == "R" and selected then rotated = not rotated end
@@ -69,7 +74,7 @@ hook.Add("Interact", "Guild.invite", function(id)
     local peer = ecs.find(id)
     if not peer or not peer.Player then return end
     open("trade")
-    if not view.data.peer then net.commit({op = "invite", player = peer.Player.id}) end
+    if not view.data.peer then exchange({op = "invite", player = peer.Player.id}) end
 end)
 
 hook.Add("Draw", "Guild.request", function()
@@ -86,19 +91,31 @@ local function browse(number, own)
     mode = "auction"
     records = nil
     feedback = "Reading the ledger..."
-    net.commit({op = "browse", mine = mine, page = page})
+    exchange({op = "browse", mine = mine, page = page})
 end
 
-hook.Add("Commit", "Guild.result", function(reply)
+net.receive("exchangeResult", function()
     review = ""
-    if reply.rows then
-        if reply.page == page and reply.mine == mine then
-            records = reply.rows
+    if net.readBool() then
+        local number = net.readUInt(20)
+        local own = net.readBool()
+        if number == page and own == mine then
+            local rows = {}
+            for i = 1, net.readUInt(4) do
+                local id = net.readString()
+                local kind = net.readString()
+                local price = net.readUInt(32)
+                local ownListing = net.readBool()
+                local sold = net.readBool()
+                table.insert(rows, {id = id, kind = kind, price = price, mine = ownListing, sold = sold})
+            end
+            records = rows
             feedback = ""
         end
     else
-        feedback = reply.error or reply.success or ""
-        if reply.success then
+        local success = net.readBool()
+        feedback = net.readString()
+        if success then
             selected = nil
             records = nil
             mode = "pack"
@@ -220,12 +237,12 @@ local function auction()
     for i = 1, math.min(6, #records) do
         local row = records[i]
         local top = 167 + (i-1)*61
-        local info = view.attachments[row.data.kind]
-        local caption = row.bucket == "sold" and "Collect" or row.mine and "Reclaim" or "Buy"
+        local info = view.attachments[row.kind]
+        local caption = row.sold and "Collect" or row.mine and "Reclaim" or "Buy"
         draw.rect(38, top, 701, 56, i % 2 == 0 and tile or "23251e")
         if info then draw.model(68, top+28, info.model, 46) end
-        draw.label(108, top+34, 237, info and info.name or row.data.kind, 18, ivory, "left")
-        draw.label(350, top+34, 224, money(row.data.price), 16, gold, "right")
+        draw.label(108, top+34, 237, info and info.name or row.kind, 18, ivory, "left")
+        draw.label(350, top+34, 224, money(row.price), 16, gold, "right")
         draw.button(row.id, 601, top+10, 125, 36, review == row.id and "Confirm" or caption, brown, gold, true)
     end
     if #records == 0 then draw.label(38, 332, 701, "No listings on this page", 22, mint, "center") end
@@ -298,8 +315,13 @@ local function move(target)
     local slot = parts[1]
     if slot == "equip" then slot = view.attachments[selected.kind].slot end
     if #parts == 3 or table.find(view.profile.layout.slots, slot) then
-        ui.edit("move", {id = selected.id, slot = slot, x = tonumber(parts[2]) or 0,
-            y = tonumber(parts[3]) or 0, rotated = rotated})
+        net.start("move")
+        net.writeDouble(selected.id)
+        net.writeString(slot)
+        net.writeUInt(tonumber(parts[2]) or 0, 8)
+        net.writeUInt(tonumber(parts[3]) or 0, 8)
+        net.writeBool(rotated)
+        net.send()
         selected = nil
     end
 end
@@ -336,12 +358,17 @@ hook.Add("Click", "Guild.choose", function(menu, id)
         if not view.data.peer and id == "pack" then mode = "pack" return end
         local version = view.data.version
         if id == "offer" and selected then
-            net.commit({op = "item", version = version, id = selected.id})
+            exchange({op = "item", version = version, id = selected.id})
             selected = nil
         elseif id == "amount" then
-            net.commit({op = "amount", version = version, amount = tonumber(view.values.payment) or -1})
+            local amount = tonumber(view.values.payment) or -1
+            if amount < 0 or amount > 4294967295 or amount % 1 ~= 0 then
+                feedback = "Enter a whole number of copper."
+                return
+            end
+            exchange({op = "amount", version = version, amount = amount})
         elseif id == "accept" or id == "confirm" or id == "cancel" then
-            net.commit({op = id, version = version})
+            exchange({op = id, version = version})
             if id == "cancel" then ui.close() end
         end
     elseif id == "pack" then
@@ -356,19 +383,19 @@ hook.Add("Click", "Guild.choose", function(menu, id)
         for _, row in ipairs(records) do
             if id ~= row.id then continue end
             if review ~= id then review = id return end
-            local op = row.bucket == "sold" and "collect" or row.mine and "reclaim" or "buy"
-            net.commit({op = op, record = row.id, price = row.data.price, kind = row.data.kind})
+            local op = row.sold and "collect" or row.mine and "reclaim" or "buy"
+            exchange({op = op, record = row.id, price = row.price, kind = row.kind})
             review = ""
             return
         end
     elseif id == "post" and selected then
         local price = tonumber(view.values.price) or 0
-        if price <= 0 or price % 1 ~= 0 then feedback = "Enter a whole number of copper." return end
+        if price <= 0 or price > 4294967295 or price % 1 ~= 0 then feedback = "Enter a whole number of copper." return end
         if review ~= id then
             review = id
             feedback = "List " .. view.attachments[selected.kind].name .. " for " .. money(price) .. "?"
         else
-            net.commit({op = "post", id = selected.id, kind = selected.kind, price = price})
+            exchange({op = "post", id = selected.id, kind = selected.kind, price = price})
             review = ""
         end
     else move(id) end
