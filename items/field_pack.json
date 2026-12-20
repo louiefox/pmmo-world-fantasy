@@ -3,7 +3,6 @@
   "size": [2, 1],
   "slot": "backpack",
   "model": "small_pack",
-  "hide_when_equipped": true,
   "tint": "ffcb58",
   "pack_rows": 5
 }
