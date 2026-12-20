@@ -1,16 +1,15 @@
 {
   "layout": {
     "slots": [
-      "helmet",
       "chestplate",
       "leggings",
       "boots",
-      "shoulders",
-      "cloak",
-      "backpack",
       "gloves",
-      "main"
+      "backpack",
+      "main",
+      "shield"
     ],
+    "labels": {"chestplate": "Jacket", "leggings": "Waist"},
     "pockets": [
       4,
       1
@@ -21,21 +20,28 @@
       3
     ]
   },
-  "retired": ["m4"],
+  "retired": [
+    "m4", "helmet", "chestplate", "leggings", "boots", "gloves", "shoulders", "cloak",
+    "fur_boots", "spiked_pads", "viking_skirt", "viking_leggings", "viking_cuirass",
+    "ranger_coat", "ranger_boots", "ranger_gloves", "ranger_leggings", "ranger_shoulders", "ranger_cloak",
+    "hide_vest", "hide_wraps", "hide_mantle", "hide_leggings", "hide_boots",
+    "moon_helm", "ward_plate", "wolf_boots",
+    "axe", "bow", "dawnblade", "fang_axe", "rune_bow"
+  ],
   "replacements": {
-    "viking_skirt": "viking_leggings",
-    "hide_leggings": "viking_leggings"
+    "travel_tunic": "travel_jacket",
+    "travel_breeches": "travel_belt",
+    "travel_scarf": "travel_gloves"
   },
   "starter": [
     { "kind": "sword", "slot": "main" },
+    { "kind": "shield", "slot": "shield" },
     { "kind": "field_pack", "slot": "backpack" },
-    { "kind": "travel_scarf", "slot": "cloak" },
-    { "kind": "travel_tunic", "slot": "chestplate" },
-    { "kind": "travel_breeches", "slot": "leggings" },
+    { "kind": "travel_jacket", "slot": "chestplate" },
+    { "kind": "travel_belt", "slot": "leggings" },
+    { "kind": "travel_gloves", "slot": "gloves" },
     { "kind": "travel_boots", "slot": "boots" },
-    { "kind": "axe", "slot": "pack", "x": 0, "y": 2 },
-    { "kind": "bow", "slot": "pack", "x": 3, "y": 2 },
     { "kind": "trail_pack", "slot": "pack", "x": 0, "y": 3 }
   ],
-  "keep_last": ["bow"]
+  "keep_last": ["sword"]
 }

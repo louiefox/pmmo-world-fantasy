@@ -1,9 +1,0 @@
-{
-  "name": "Hide jerkin",
-  "size": [2, 2],
-  "slot": "chestplate",
-  "model": "hide_vest",
-  "tint": "915632",
-  "armor": 1,
-  "arm_clearance": 0.165
-}

@@ -43,14 +43,11 @@
       ]
     }
   ],
-  "sky_color": "293b47",
-  "horizon_color": "d4b88c",
+  "sky_color": "285d93",
+  "horizon_color": "e1d3c9",
   "sound_sets": {
     "boar": [
       "boar"
-    ],
-    "bow": [
-      "bow"
     ],
     "sword": [
       "swing"
@@ -58,23 +55,11 @@
     "skeleton": [
       "swing"
     ],
-    "axe": [
-      "axe"
-    ],
     "wolf": [
       "swing"
     ],
     "crystalback": [
-      "axe"
-    ],
-    "dawnblade": [
-      "swing"
-    ],
-    "fang_axe": [
-      "axe"
-    ],
-    "rune_bow": [
-      "bow"
+      "crystalback"
     ]
   },
   "ground_color": "536334",
@@ -82,7 +67,14 @@
     "margin": 68,
     "variation": "988448",
     "noise_scale": 90,
-    "fog_color": "b8b8a6",
+    "fog_color": "a1b7ce",
+    "fog_density": 0.006,
+    "ambient_color": "e7d8d8",
+    "ambient_energy": 0.30,
+    "sun_color": "ffebd5",
+    "sun_energy": 0.40,
+    "sun_rotation": [-0.50, 0.39],
+    "clouds": 0.6,
     "patches": [
       {
         "center": [-58,0],
@@ -133,7 +125,7 @@
       {
         "center": [0,-1],
         "size": [26,21],
-        "color": "ad9474",
+        "color": "977959",
         "feather": 0.25
       },
       {
@@ -283,7 +275,7 @@
       "replies": {
         "How do I get scrap?": "Salvage spare steel or weapons here. The crystalbacks east of town also drop scrap and crystals.",
         "How do I make new gear?": "Bring hides from the west, bones from the north, fangs from the south and crystals from the east. Check the forge for recipes.",
-        "Where are the raiders?": "Their tents are high on the northwest ridge. Watch for archers and bring jerky.",
+        "Where are the raiders?": "Their tents are high on the northwest ridge. Stay out of sword reach and bring jerky.",
         "How do I carry more?": "Equip the 48-cell trail pack in your starter gear. If you lose it, bring three hides and a bone."
       }
     }

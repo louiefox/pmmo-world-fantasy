@@ -1,9 +1,0 @@
-{
-  "name": "Hide wrist wraps",
-  "size": [2, 1],
-  "slot": "gloves",
-  "model": "hide_wraps",
-  "tint": "b87e50",
-  "armor": 1,
-  "arm_clearance": 0.175
-}

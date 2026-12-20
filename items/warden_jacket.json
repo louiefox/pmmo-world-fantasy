@@ -1,0 +1,10 @@
+{
+  "name": "Warden jacket",
+  "size": [2, 2],
+  "slot": "chestplate",
+  "model": "warden_jacket",
+  "tint": "a5bad4",
+  "rarity": "epic",
+  "armor": 3,
+  "arm_clearance": 0.15
+}

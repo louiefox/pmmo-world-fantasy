@@ -21,9 +21,9 @@ ecs.on("Spawned", {"Patrol", "Movement"}, function(actor)
 end)
 
 local rareArmour = {
-    {"viking_leggings", "Viking leggings"},
-    {"spiked_pads", "Spiked pads"},
-    {"fur_boots", "Fur boots"},
+    {"warden_belt", "Warden belt"},
+    {"warden_gloves", "Warden gloves"},
+    {"warden_boots", "Warden boots"},
 }
 
 hook.Add("Kill", "Town.rareArmour", function(player, kind)

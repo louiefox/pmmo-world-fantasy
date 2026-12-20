@@ -1,9 +1,0 @@
-{
-  "name": "Ranger pauldrons",
-  "size": [2, 1],
-  "slot": "shoulders",
-  "model": "ranger_shoulders",
-  "tint": "bd8860",
-  "armor": 1,
-  "arm_clearance": 0.15
-}

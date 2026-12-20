@@ -1,14 +1,14 @@
 [
   {
-    "kind": "bow",
+    "kind": "sword",
     "slot": "main"
   },
   {
-    "kind": "fur_boots",
-    "slot": "boots"
+    "kind": "shield",
+    "slot": "shield"
   },
   {
-    "kind": "spiked_pads",
-    "slot": "shoulders"
+    "kind": "travel_boots",
+    "slot": "boots"
   }
 ]

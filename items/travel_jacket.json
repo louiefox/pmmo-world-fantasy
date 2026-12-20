@@ -1,9 +1,9 @@
 {
-  "name": "Ranger coat",
+  "name": "Travel jacket",
   "size": [2, 2],
   "slot": "chestplate",
-  "model": "ranger_coat",
-  "tint": "a66545",
+  "model": "travel_jacket",
+  "tint": "bb8a68",
   "armor": 1,
   "arm_clearance": 0.15
 }

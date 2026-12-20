@@ -1,5 +1,0 @@
-[
-  {"shape":"pole","color":"e2ae66","position":[0,0,0.33],"rotation":[-1.5708,0,0],"size":[0.024,0.61,0.024]},
-  {"shape":"cone","color":"ffe994","position":[0,0,0.05],"rotation":[-1.5708,0,0],"size":[0.055,0.1,0.055]},
-  {"shape":"cube","color":"28988a","position":[0,0,0.57],"size":[0.018,0.075,0.12]}
-]

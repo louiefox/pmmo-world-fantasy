@@ -43,7 +43,7 @@ end)
 ecs.prefab("raider", {
     Rig = {id = "human"},
     Appearance = {outfit = "rowan", hood = true, hair = "382930", color = "7b3033"},
-    Nameplate = {text = "Ridge archer"},
+    Nameplate = {text = "Ridge raider"},
     Inventory = {loadout = "raider", weapon = "main"},
     Health = {max = 74},
     Collider = {},
@@ -51,7 +51,7 @@ ecs.prefab("raider", {
     Vision = {range = 18},
     Patrol = {radius = 3.2},
     Targeting = {mode = "hostile"},
-    RangedAttack = {preferredRange = 12, spread = 0.035, reaction = 0.85, burst = 2, pause = 1.5},
+    MeleeAttack = {damage = 20, reach = 1.85, height = 1.05, windup = 0.4, cooldown = 1.5, animation = "slash"},
     Lootable = {seconds = 60, drops = "raider"},
     ReturnDelay = {seconds = 35},
 })
