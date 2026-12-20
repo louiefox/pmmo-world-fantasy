@@ -22,10 +22,9 @@ hook.Add("Draw", "Town.hud", function()
     draw.label(x + 14, y + 48, 46, "LEVEL", 10, leaf, "center")
     draw.icon(x + 89, y + 23, "heart", 24, tint)
     draw.text(x + 107, y + 30, h.hp .. " / " .. h.maxHp, 19, ivory)
-    if h.coins >= 0 then
-        draw.icon(x + width - 28, y + 23, "crown_coin", 21, gold)
-        draw.label(x + 194, y + 29, width - 239, h.coins, 18, gold, "right")
-    end
+    local purse = (view.saved.gold or 0) .. "g  " .. (view.saved.silver or 0) .. "s  " .. (view.saved.copper or 0) .. "c"
+    draw.icon(x + width - 28, y + 23, "crown_coin", 21, gold)
+    draw.label(x + 194, y + 29, width - 239, purse, 16, gold, "right")
     draw.progress(x + 78, y + 39, width - 96, 9, h.hp / math.max(1, h.maxHp), "303e3a", tint)
     draw.progress(x + 78, y + 54, width - 96, 3, h.xp / math.max(1, h.goal), "504635", gold)
     if h.aiming then
@@ -115,7 +114,7 @@ hook.Add("DrawMenu", "Town.search", function(menu)
     local loot = view.loot
     local w = math.min(394, view.width - 24)
     local rows = math.clamp(math.floor((view.height - 164) / 40), 1, 8)
-    local count = #loot.items
+    local count = #loot.entries
     local height = math.clamp(count, 1, rows) * 40 + 138
     local x = (view.width - w) / 2
     local y = (view.height - rows * 40 - 138) / 2
@@ -131,9 +130,9 @@ hook.Add("DrawMenu", "Town.search", function(menu)
     if count <= rows then first = 1
     elseif first > count then first = math.max(1, first - rows) end
     for i = first, math.min(first + rows - 1, count) do
-        local item = loot.items[i]
-        local info = view.itemCatalog and view.itemCatalog[item.kind]
-        draw.button(item.id, x + 16, y + 54 + (i - first) * 40, w - 32, 35, item.name, tile, info and info.rarityColor or ivory, true)
+        local item = loot.entries[i]
+        local info = view.attachments and view.attachments[item.kind]
+        draw.button(item.id, x + 16, y + 54 + (i - first) * 40, w - 32, 35, info.name, tile, info and info.tint or ivory, true)
     end
     if count == 0 then draw.label(x, y + 82, w, "Empty", 15, ivory, "center") end
     local bottom = y + height
@@ -152,5 +151,6 @@ hook.Add("Click", "Town.take", function(menu, id)
     if id == "leave" then ui.close()
     elseif id == "prev" then first = math.max(1, first - rows)
     elseif id == "next" then first += rows
-    else ui.takeLoot(id) end
+    elseif id == "all" then ui.edit("take_all", {all = true})
+    else ui.edit("take", {id = id}) end
 end)

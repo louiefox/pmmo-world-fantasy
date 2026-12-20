@@ -1,6 +1,10 @@
 hook.Add("WeaponHit", "Combat.armor", function(_, attacker, victim, _, damage, weapon)
-    if attacker < 0 and victim.id > 0 and weapon == "melee" and victim.armor ~= nil then
-        return math.max(0, damage - victim.armor)
+    if attacker < 0 and victim.id > 0 and weapon == "melee" and victim.equipped then
+        local armor = 0
+        for _, piece in pairs(victim.equipped) do
+            armor += piece.properties.armor or 0
+        end
+        return math.max(0, damage - armor)
     end
 end)
 
