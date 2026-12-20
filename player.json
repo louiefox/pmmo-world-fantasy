@@ -3,6 +3,7 @@
   "jump_speed": 7.9,
   "gravity": 24,
   "max_hp": 100,
+  "body_customization": true,
   "regen_delay": 4,
   "regen_per_second": 5
 }

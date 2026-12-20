@@ -1,3 +1,11 @@
+ecs.on("Spawned", {"Actor", "Appearance"}, function(actor)
+    if actor:has("BodyShape") then return end
+    actor:set("BodyShape", {
+        build = math.random(0, 100),
+        fullness = math.random(0, 100),
+    })
+end)
+
 ecs.on("Spawned", {"Patrol", "Movement"}, function(actor)
     local home = actor:get("Home")
     local yaw = (math.random() * 2 - 1) * math.pi

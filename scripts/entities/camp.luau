@@ -4,7 +4,7 @@ ecs.prefab("mira", {
     Interactable = {range = 3},
     Dialogue = {id = "mira"},
     LookAtInteractor = {},
-})
+}, {persist = {"BodyShape"}})
 
 ecs.prefab("rowan", {
     Rig = {id = "human"},
@@ -12,4 +12,4 @@ ecs.prefab("rowan", {
     Interactable = {range = 3},
     Dialogue = {id = "rowan"},
     LookAtInteractor = {},
-})
+}, {persist = {"BodyShape"}})
