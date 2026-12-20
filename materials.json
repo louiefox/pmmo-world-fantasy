@@ -1,8 +1,9 @@
 {
-  "polished_steel": {"metallic": 0.95, "roughness": 0.14},
+  "polished_steel": {"metallic": 0.95, "roughness": 0.14, "pattern": "steel"},
+  "plaster": {"metallic": 0.0, "roughness": 0.94, "pattern": "plaster"},
   "iron": {"metallic": 0.74, "roughness": 0.39},
   "brass": {"metallic": 0.69, "roughness": 0.31},
-  "wood": {"metallic": 0.0, "roughness": 0.69, "pattern": "wood"},
+  "wood": {"metallic": 0.0, "roughness": 0.69, "pattern": "timber"},
   "canvas": {"metallic": 0.0, "roughness": 0.89, "pattern": "canvas"},
   "stone": {"metallic": 0.0, "roughness": 0.86, "pattern": "stone"},
   "brick": {"metallic": 0.0, "roughness": 0.92, "pattern": "masonry"},
