@@ -40,15 +40,20 @@ hook.Add("Kill", "Guild.bounties", function(p, kind)
 end)
 
 net.receive("trackQuest", function(_, p)
-    if p.session_blocked then return end
+    local request = net.readUInt(32)
     local key = net.readString()
     local tracked = net.readBool()
+    local ok = false
     for _, job in ipairs(shared.contracts) do
-        if job.key == key then
-            if not p:save("track_" .. key, tracked) then p:notice("Could not save quest tracking") end
-            return
+        if job.key == key and not p.session_blocked and p.storage == 0 then
+            ok = p:save("track_" .. key, tracked)
         end
     end
+    net.start("actionResult")
+    net.writeUInt(request, 32)
+    net.writeBool(ok == true)
+    net.writeString(ok and "" or "Could not save quest tracking")
+    net.send(p)
 end)
 
 local deals, cooldown = {}, {}
@@ -195,20 +200,14 @@ local function trade(p, request, players, d)
     revise(d, p.tick)
 end
 
-net.receive("exchange", function(_, p)
-    if p.session_blocked or p.hp <= 0 or p.seated then return end
-    local request = net.readTable()
-    -- Closing the menu can reach the server before this queued message.
-    if request.op == "cancel" then
-        local deal = deals[p.id]
-        if deal and deal.version == request.version then close(deal) end
-    elseif p.storage == 0 then
-        p:commit(request)
-    end
-end)
-
-hook.Add("CommitResult", "Guild.result", function(p, reply)
+local function respond(p, reply)
     net.start("exchangeResult")
+    net.writeUInt(reply.requestId or 0, 32)
+    if not reply.requestId or reply.requestId == 0 then
+        net.writeString(reply.error or reply.success or "")
+        net.send(p)
+        return
+    end
     net.writeBool(reply.rows ~= nil)
     if reply.rows then
         net.writeUInt(reply.page, 20)
@@ -226,6 +225,24 @@ hook.Add("CommitResult", "Guild.result", function(p, reply)
         net.writeString(reply.error or reply.success or "")
     end
     net.send(p)
+end
+
+hook.Add("CommitResult", "Guild.result", respond)
+
+net.receive("exchange", function(_, p)
+    local request = net.readTable()
+    if not validAmount(request.requestId) or (request.requestId == 0 and request.op ~= "invite") then return end
+    if request.op == "cancel" then
+        local deal = deals[p.id]
+        if deal and deal.version == request.version then
+            close(deal)
+            respond(p, {requestId = request.requestId, success = "Trade closed"})
+            return
+        end
+    elseif not p.session_blocked and p.hp > 0 and not p.seated and p.storage == 0 and p:commit(request) then
+        return
+    end
+    respond(p, {requestId = request.requestId, error = "Action unavailable"})
 end)
 
 hook.Add("Commit", "Guild.exchange", function(id, request, players, rows)

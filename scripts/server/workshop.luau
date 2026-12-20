@@ -14,24 +14,25 @@ for _, row in ipairs(shared.salvage) do
         message = "Salvaged " .. row.label .. " for 1 " .. row.yieldKind}
 end
 
-net.receive("workshop", function(_, player)
-    if player.session_blocked or player.seated or player.storage_open then return end
-    local id = net.readString()
+local function make(player, id)
     local action = actions[id]
-    if not action or player.hp <= 0 then return end
-    if not player:inside(action.station) then
-        player:notice("Move closer to the " .. action.station)
-        return
+    if not action or player.session_blocked or player.seated or player.storage_open or player.hp <= 0 then
+        return false, "Workshop unavailable"
     end
-    if id == "break_sword" and shared.count(player, "sword") <= 1 then
-        player:notice("Keep your last sword")
-        return
-    end
-    if shared.craft(player, action.cost, action.result) then
-        player:notice(action.message)
-    else
-        player:notice("Check ingredients and free space")
-    end
+    if not player:inside(action.station) then return false, "Move closer to the " .. action.station end
+    if id == "break_sword" and shared.count(player, "sword") <= 1 then return false, "Keep your last sword" end
+    if shared.craft(player, action.cost, action.result) then return true, action.message end
+    return false, "Check ingredients and free space"
+end
+
+net.receive("workshop", function(_, player)
+    local request = net.readUInt(32)
+    local ok, reason = make(player, net.readString())
+    net.start("actionResult")
+    net.writeUInt(request, 32)
+    net.writeBool(ok)
+    net.writeString(reason)
+    net.send(player)
 end)
 
 input.bind("H")

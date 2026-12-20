@@ -1,0 +1,32 @@
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="inventory.css"/>
+</head>
+<body>
+  <div id="anchors"></div>
+  <main id="hud">
+    <div id="aim"></div>
+    <div id="prompt"></div>
+    <output id="message" aria-live="polite"></output>
+    <section id="location"><img src="assets/oath.svg" alt=""/><div><b id="area"></b><div id="camp"></div></div></section>
+    <aside>
+      <div id="map"><div id="field"></div><div id="land"></div><img id="arrow" src="assets/player_arrow.svg" alt=""/></div>
+      <div id="quests"></div>
+    </aside>
+    <div id="vitals"><strong id="level"></strong>
+      <div><div class="row"><img src="assets/heart.svg" alt="Health"/><b id="hp"></b><span id="purse"></span></div>
+        <progress id="health" aria-label="Health"></progress><progress id="xp" aria-label="Experience"></progress>
+      </div>
+    </div>
+  </main>
+  <section id="menu" role="dialog" aria-modal="true" aria-label="World menu" hidden="hidden"></section><div id="ghost" hidden="hidden"></div>
+  <section id="travel" hidden="hidden">
+    <strong id="destination"></strong>
+    <progress id="journey" aria-label="Travel"></progress>
+  </section>
+  <script src="screen.js"></script>
+  <script src="inventory.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "screen": "index.html",
+  "toScreen": [
+    "viewport",
+    "anchors",
+    "transition",
+    "hud",
+    "menu",
+    "catalog",
+    "inventory",
+    "inventory.result",
+    "action.result",
+    "minimap",
+    "reward",
+    "ledger",
+    "recipes",
+    "invite"
+  ],
+  "fromScreen": [
+    "screen.ready",
+    "menu.close",
+    "inventory.open",
+    "inventory.move",
+    "loot.take",
+    "action.refresh",
+    "workshop.make",
+    "exchange",
+    "quest.track"
+  ]
+}
