@@ -42,7 +42,7 @@ end)
 
 ecs.prefab("raider", {
     Rig = {id = "human"},
-    Appearance = {outfit = "rowan", hood = true, hair = "382930", color = "7b3033"},
+    Appearance = {outfit = "rowan", preset = "Vale", hair = "382930", color = "7b3033"},
     Nameplate = {text = "Ridge raider"},
     Inventory = {loadout = "raider", weapon = "main"},
     Health = {max = 74},
