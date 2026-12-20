@@ -62,6 +62,7 @@
     "rigs/skeleton.json",
     "scripts/entities/skeleton.luau",
     "scripts/entities/boar.luau",
+    "scripts/entities/camp.luau",
     "models/boar.json",
     "models/campfire.json",
     "models/hide.json",
