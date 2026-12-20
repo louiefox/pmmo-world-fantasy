@@ -1,22 +1,23 @@
-local mint = "55ebbd"
-local gold = "ffce67"
+local mint = "92c5b7"
+local gold = "e7c38a"
 local portal = "c6a1ff"
-local tracks = "ff9672"
-local npc = "91d7ff"
+local tracks = "eb926d"
+local npc = "cbeade"
 local grid = "c5d8a41c"
 local fence = "b19b6d"
 local offsets = {-3, -2, -1, 0, 1, 2, 3}
 
 hook.Add("Draw", "Town.minimap", function()
+    if view.hudHidden then return end
     local x = view.player.x
     local z = view.player.z
     if x == nil or z == nil then return end
 
     -- Leave room for the location and hunt panels on narrow screens.
-    local radius = math.clamp(math.floor((view.width - 198) / 2), 58, 116)
+    local radius = math.clamp(math.floor((view.width - 240) / 2), 48, 100)
     local centerX = view.width - 16 - radius
     local centerY = 16 + radius
-    draw.circle(centerX, centerY, radius * 0.93, "344c39")
+    draw.circle(centerX, centerY, radius * 0.93, "1d2924")
 
     -- North is negative Z. The grid and landmarks scroll under the player.
     local inner = radius * 0.89
@@ -59,7 +60,7 @@ hook.Add("Draw", "Town.minimap", function()
         local distance = math.sqrt(dx*dx + dy*dy)
         local townRadius = math.min(town.Trigger.width, town.Trigger.depth) * scale / 2
         if distance + townRadius <= inner then
-            draw.circle(centerX+dx, centerY+dy, townRadius, "927954")
+            draw.circle(centerX+dx, centerY+dy, townRadius, "746144")
         elseif distance > inner then
             draw.icon(centerX+dx*inner*0.88/distance, centerY+dy*inner*0.88/distance, "inn", 15, gold)
         end
@@ -96,7 +97,7 @@ hook.Add("Draw", "Town.minimap", function()
     end
 
     draw.icon(centerX, centerY, "compass", radius * 2, "ffffff")
-    draw.circle(centerX, centerY, 10, "55ebbd44")
+    draw.circle(centerX, centerY, 10, "92c5b744")
     -- Positive world yaw turns west, while positive canvas rotation turns east.
     draw.icon(centerX, centerY, "player_arrow", 19, mint, -view.yaw)
 end)
