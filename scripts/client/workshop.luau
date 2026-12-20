@@ -115,7 +115,9 @@ hook.Add("Click", "Workshop.choose", function(menu, id)
         selected = id
         return
     else
-        net.send("workshop", {action = id})
+        net.start("workshop")
+        net.writeString(id)
+        net.send()
     end
     selected = ""
 end)
