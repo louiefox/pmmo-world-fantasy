@@ -1,0 +1,15 @@
+{
+  "name": "Sword",
+  "slot": "main",
+  "tint": "62d8ff",
+  "model": "sword",
+  "prefab": "sword",
+  "size": [
+    3,
+    1
+  ],
+  "trail": [
+    0.88,
+    1.0193
+  ]
+}

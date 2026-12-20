@@ -44,7 +44,7 @@ ecs.prefab("raider", {
     Rig = {id = "human"},
     Appearance = {outfit = "raider", meshSet = "raider", preset = "Vale", motion = "player", hair = "382930", color = "7b3033"},
     Nameplate = {text = "Ridge raider"},
-    Inventory = {loadout = "raider", weapon = "main"},
+    Equipment = {loadout = "raider", weapon = "main"},
     Health = {max = 74},
     Collider = {},
     Movement = {speed = 3.6, patrol = 1.1, pause = 2.8, leash = 19},

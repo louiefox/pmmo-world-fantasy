@@ -38,7 +38,7 @@ hook.Add("Kill", "Town.rareArmour", function(player, kind)
     if kind ~= "skeleton" then return end
     local item = rareArmour[math.random(12)]
     if not item then return end
-    if player:giveItem(item[1]) then
+    if shared.grant(player, item[1]) then
         player:notice("Recovered " .. item[2])
     else
         player:notice("No room for " .. item[2])
