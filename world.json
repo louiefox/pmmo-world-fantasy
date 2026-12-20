@@ -4,6 +4,10 @@
   "entry_map": "campsite",
   "max_players": 16,
   "files": [
+    "icons/oath.svg",
+    "icons/heart.svg",
+    "icons/crown_coin.svg",
+    "icons/point.svg",
     "models/tussock.json",
     "models/wildflowers.json",
     "models/fir.json",
