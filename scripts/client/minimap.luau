@@ -12,7 +12,7 @@ hook.Add("Draw", "Town.minimap", function()
     local z = view.player.z
     if x == nil or z == nil then return end
 
-    -- Leave room for the voice and hunt panels on narrow screens.
+    -- Leave room for the location and hunt panels on narrow screens.
     local radius = math.clamp(math.floor((view.width - 198) / 2), 58, 116)
     local centerX = view.width - 16 - radius
     local centerY = 16 + radius

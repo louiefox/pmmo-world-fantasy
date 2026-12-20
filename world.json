@@ -111,6 +111,7 @@
     "scripts/entities/axe.luau",
     "scripts/systems/combat.luau",
     "scripts/server/hunts.luau",
+    "scripts/client/hud.luau",
     "scripts/client/camp.luau",
     "scripts/client/minimap.luau",
     "scripts/client/workshop.luau",
