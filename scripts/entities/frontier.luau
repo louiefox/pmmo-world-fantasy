@@ -42,7 +42,7 @@ end)
 
 ecs.prefab("raider", {
     Rig = {id = "human"},
-    Appearance = {outfit = "rowan", preset = "Vale", hair = "382930", color = "7b3033"},
+    Appearance = {outfit = "rowan", preset = "Vale", motion = "player", hair = "382930", color = "7b3033"},
     Nameplate = {text = "Ridge raider"},
     Inventory = {loadout = "raider", weapon = "main"},
     Health = {max = 74},
@@ -54,4 +54,4 @@ ecs.prefab("raider", {
     MeleeAttack = {damage = 20, reach = 1.85, height = 1.05, windup = 0.4, cooldown = 1.5, animation = "slash"},
     Lootable = {seconds = 60, drops = "raider"},
     ReturnDelay = {seconds = 35},
-})
+}, {replicate = {"MeleeAttack"}})
