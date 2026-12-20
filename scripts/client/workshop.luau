@@ -82,7 +82,8 @@ hook.Add("DrawMenu", "Workshop.menu", function(menu)
                 end
                 draw.rect(x+18, top, w-36, step-4, i % 2 == 0 and "272820" or "20231f")
                 draw.rect(x+18, top+7, 2, step-18, ready and mint or "665947")
-                draw.label(x+30, top+step*0.39, w-150, label, 16, pale, "left")
+                local info = view.itemCatalog and view.itemCatalog[row.id]
+                draw.label(x+30, top+step*0.39, w-150, label, 16, info and info.rarityColor or pale, "left")
                 draw.label(x+30, top+step*0.77, w-150, detail, 13, ready and mint or "e2ae90", "left")
                 draw.button(id, x+w-118, top+5, 94, step-14, verb, salvage and gold or mint, ink, ready)
             end

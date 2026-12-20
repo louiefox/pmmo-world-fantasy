@@ -132,7 +132,8 @@ hook.Add("DrawMenu", "Town.search", function(menu)
     elseif first > count then first = math.max(1, first - rows) end
     for i = first, math.min(first + rows - 1, count) do
         local item = loot.items[i]
-        draw.button(item.id, x + 16, y + 54 + (i - first) * 40, w - 32, 35, item.name, tile, ivory, true)
+        local info = view.itemCatalog and view.itemCatalog[item.kind]
+        draw.button(item.id, x + 16, y + 54 + (i - first) * 40, w - 32, 35, item.name, tile, info and info.rarityColor or ivory, true)
     end
     if count == 0 then draw.label(x, y + 82, w, "Empty", 15, ivory, "center") end
     local bottom = y + height
