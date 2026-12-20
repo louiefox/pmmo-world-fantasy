@@ -1,5 +1,4 @@
 ecs.prefab("sword", {
-    Item = {name = "Sword", width = 3, height = 1, slot = "main", tint = "62d8ff"},
     Model = {id = "sword", edge = 0.88, tip = 1.0193},
     Tool = {aim_reach = 2.2},
     Blade = {damage = 20, reach = 2.2, half_angle_degrees = 70, interval_ticks = 30, impact_ticks = 12},

@@ -53,7 +53,7 @@ hook.Add("DrawMenu", "Workshop.menu", function(menu)
     local total = 0
     for _, row in ipairs(rows) do
         local id = row.id
-        local count = view.items[id] or 0
+        local count = view.profile.counts[id] or 0
         if salvage and view.equipped[row.slot] == id then count -= 1 end
         if not salvage or count > 0 then
             total += 1
@@ -68,22 +68,22 @@ hook.Add("DrawMenu", "Workshop.menu", function(menu)
                     label ..= "   x" .. count
                     detail = "Yield   1 " .. row.yieldKind
                     id = "break_" .. id
-                    ready = id ~= "break_sword" or view.items.sword > 1
+                    ready = id ~= "break_sword" or view.profile.counts.sword > 1
                     verb = ready and (selected == id and "Confirm" or "Salvage") or "Protected"
                 else
-                    local have = view.items[row.material] or 0
+                    local have = view.profile.counts[row.material] or 0
                     detail = row.material .. "  " .. have .. "/" .. row.amount
                     ready = have >= row.amount
                     if row.secondary then
-                        local extra = view.items[row.secondary] or 0
+                        local extra = view.profile.counts[row.secondary] or 0
                         detail ..= "     " .. row.secondary .. "  " .. extra .. "/" .. row.extra
                         ready = ready and extra >= row.extra
                     end
                 end
                 draw.rect(x+18, top, w-36, step-4, i % 2 == 0 and "272820" or "20231f")
                 draw.rect(x+18, top+7, 2, step-18, ready and mint or "665947")
-                local info = view.itemCatalog and view.itemCatalog[row.id]
-                draw.label(x+30, top+step*0.39, w-150, label, 16, info and info.rarityColor or pale, "left")
+                local info = view.attachments and view.attachments[row.id]
+                draw.label(x+30, top+step*0.39, w-150, label, 16, info and info.tint or pale, "left")
                 draw.label(x+30, top+step*0.77, w-150, detail, 13, ready and mint or "e2ae90", "left")
                 draw.button(id, x+w-118, top+5, 94, step-14, verb, salvage and gold or mint, ink, ready)
             end
