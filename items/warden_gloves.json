@@ -1,0 +1,9 @@
+{
+  "name": "Warden gloves",
+  "size": [2, 1],
+  "slot": "gloves",
+  "model": "warden_gloves",
+  "tint": "a5bad4",
+  "rarity": "rare",
+  "armor": 1
+}

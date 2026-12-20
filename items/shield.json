@@ -1,0 +1,8 @@
+{
+  "name": "Shield",
+  "size": [2, 2],
+  "slot": "shield",
+  "model": "shield",
+  "tint": "87a9eb",
+  "armor": 2
+}

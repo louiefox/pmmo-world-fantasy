@@ -66,7 +66,7 @@ hook.Add("DrawMenu", "Workshop.menu", function(menu)
                     label ..= "   x" .. count
                     detail = "Yield   1 " .. row.yieldKind
                     id = "break_" .. id
-                    ready = id ~= "break_bow" or view.items.bow > 1
+                    ready = id ~= "break_sword" or view.items.sword > 1
                     verb = ready and (selected == id and "Confirm" or "Salvage") or "Protected"
                 else
                     local have = view.items[row.material] or 0

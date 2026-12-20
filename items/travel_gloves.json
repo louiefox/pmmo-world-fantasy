@@ -1,0 +1,7 @@
+{
+  "name": "Travel gloves",
+  "size": [2, 1],
+  "slot": "gloves",
+  "model": "travel_gloves",
+  "tint": "bb8a68"
+}

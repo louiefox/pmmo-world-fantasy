@@ -1,9 +1,0 @@
-{
-  "name": "Viking cuirass",
-  "size": [2, 2],
-  "slot": "chestplate",
-  "model": "viking_cuirass",
-  "tint": "a4c9df",
-  "armor": 1,
-  "arm_clearance": 0.18
-}

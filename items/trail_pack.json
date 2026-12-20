@@ -4,6 +4,7 @@
   "size": [2, 1],
   "slot": "backpack",
   "model": "large_pack",
+  "hide_when_equipped": true,
   "tint": "55ebbd",
   "pack_rows": 6
 }

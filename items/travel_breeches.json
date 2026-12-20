@@ -1,9 +1,0 @@
-{
-  "name": "Patched breeches",
-  "size": [2, 2],
-  "slot": "leggings",
-  "model": "travel_breeches",
-  "tint": "80583b",
-  "arm_clearance": 0.174,
-  "covers": ["legs"]
-}

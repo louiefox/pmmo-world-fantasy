@@ -1,9 +1,0 @@
-{
-  "name": "Ranger bracers",
-  "size": [2, 1],
-  "slot": "gloves",
-  "model": "ranger_gloves",
-  "tint": "ae7653",
-  "armor": 1,
-  "arm_clearance": 0.16
-}

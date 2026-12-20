@@ -1,0 +1,9 @@
+{
+  "name": "Warden boots",
+  "size": [2, 1],
+  "slot": "boots",
+  "model": "warden_boots",
+  "tint": "a5bad4",
+  "rarity": "rare",
+  "armor": 2
+}

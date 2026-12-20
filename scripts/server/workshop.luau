@@ -23,8 +23,8 @@ hook.Add("Request", "Workshop.exchange", function(player, name, data)
         player:notice("Move closer to the " .. action.station)
         return
     end
-    if id == "break_bow" and player:count("bow") <= 1 then
-        player:notice("Keep your last Sunwood bow")
+    if id == "break_sword" and player:count("sword") <= 1 then
+        player:notice("Keep your last sword")
         return
     end
     if player:exchange(action.cost, action.result) then

@@ -1,0 +1,9 @@
+{
+  "name": "Warden belt",
+  "size": [2, 1],
+  "slot": "leggings",
+  "model": "warden_belt",
+  "tint": "a5bad4",
+  "rarity": "rare",
+  "armor": 1
+}
