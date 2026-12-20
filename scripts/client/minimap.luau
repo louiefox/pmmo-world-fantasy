@@ -7,16 +7,34 @@ local grid = "c5d8a41c"
 local fence = "b19b6d"
 local offsets = {-3, -2, -1, 0, 1, 2, 3}
 
+local function trackedQuests(right, y)
+    local width = math.min(208, math.floor(view.width*0.48))
+    local left = right-width
+    local step = math.clamp(math.floor((view.height-y-100)/#shared.contracts), 23, 39)
+    for _, job in ipairs(shared.contracts) do
+        local count = view.saved[job.key] or 0
+        if view.saved["track_" .. job.key] == false or count >= job.goal then continue end
+        local progress = count .. " / " .. job.goal
+        draw.label(left+1, y+15, width-47, job.title, 14, "080c09", "left")
+        draw.label(right-44, y+15, 45, progress, 14, "080c09", "right")
+        draw.label(left, y+14, width-47, job.title, 14, "fff5dd", "left")
+        draw.label(right-45, y+14, 45, progress, 14, gold, "right")
+        draw.progress(left, y+19, width, 3, count/job.goal, "141512cf", gold)
+        y += step
+    end
+end
+
 hook.Add("Draw", "Town.minimap", function()
     if view.hudHidden then return end
     local x = view.player.x
     local z = view.player.z
     if x == nil or z == nil then return end
 
-    -- Leave room for the location and hunt panels on narrow screens.
+    -- Leave room for the location on narrow screens.
     local radius = math.clamp(math.floor((view.width - 240) / 2), 48, 100)
     local centerX = view.width - 16 - radius
     local centerY = 16 + radius
+    trackedQuests(centerX+radius, centerY+radius+14)
     draw.circle(centerX, centerY, radius * 0.93, "1d2924")
 
     -- North is negative Z. The grid and landmarks scroll under the player.

@@ -31,8 +31,22 @@ hook.Add("Kill", "Guild.bounties", function(p, kind)
             p:save(job.key, progress + 1)
             if progress + 1 == job.goal then
                 assert(savePurse(p, balance(p) + job.reward))
-                p:notice(job.title .. " complete  +" .. job.reward .. " copper")
+                net.start("questPaid")
+                net.writeString(job.key)
+                net.send(p)
             end
+        end
+    end
+end)
+
+net.receive("trackQuest", function(_, p)
+    if p.session_blocked then return end
+    local key = net.readString()
+    local tracked = net.readBool()
+    for _, job in ipairs(shared.contracts) do
+        if job.key == key then
+            if not p:save("track_" .. key, tracked) then p:notice("Could not save quest tracking") end
+            return
         end
     end
 end)

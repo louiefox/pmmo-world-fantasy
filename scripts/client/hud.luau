@@ -5,12 +5,25 @@ local ink = "111311f5"
 local edge = "82745a"
 local tile = "2c3530"
 
+local paid = nil
+local paidUntil = 0
+net.receive("questPaid", function()
+    local key = net.readString()
+    for _, job in ipairs(shared.contracts) do
+        if job.key == key then
+            paid = job
+            paidUntil = world.time() + 3
+            return
+        end
+    end
+end)
+
 hook.Add("Draw", "Town.hud", function()
     if view.hudHidden then return end
     local h = view.hud
     local cx = view.width / 2
     local y = view.height - 88
-    local width = math.min(386, view.width - 32)
+    local width = math.min(422, view.width - 32)
     local x = cx - width / 2
     local tint = h.hp <= h.maxHp * 0.3 and "f47663" or leaf
     draw.panel(x, y, width, 70, ink, edge)
@@ -20,11 +33,11 @@ hook.Add("Draw", "Town.hud", function()
     draw.circle(x + 37, y + 35, 24, "24251f")
     draw.label(x + 14, y + 34, 46, h.level, 23, ivory, "center")
     draw.label(x + 14, y + 48, 46, "LEVEL", 10, leaf, "center")
-    draw.icon(x + 89, y + 23, "heart", 24, tint)
-    draw.text(x + 107, y + 30, h.hp .. " / " .. h.maxHp, 19, ivory)
-    local purse = (view.saved.gold or 0) .. "g  " .. (view.saved.silver or 0) .. "s  " .. (view.saved.copper or 0) .. "c"
-    draw.icon(x + width - 28, y + 23, "crown_coin", 21, gold)
-    draw.label(x + 194, y + 29, width - 239, purse, 16, gold, "right")
+    local compact = width < 396
+    local narrow = width < 344
+    draw.icon(x + 89, y + (narrow and 14 or 23), "heart", narrow and 16 or 24, tint)
+    draw.label(x + 107, y + (narrow and 19 or 29), 86, h.hp .. " / " .. h.maxHp, compact and 15 or 19, ivory, "left")
+    hook.Run("DrawPurse", x + width - 18, y + (narrow and 34 or 29), compact and 12 or 16)
     draw.progress(x + 78, y + 39, width - 96, 9, h.hp / math.max(1, h.maxHp), "303e3a", tint)
     draw.progress(x + 78, y + 54, width - 96, 3, h.xp / math.max(1, h.goal), "504635", gold)
     if h.aiming then
@@ -38,7 +51,11 @@ hook.Add("Draw", "Town.hud", function()
         draw.label(x + 60, y - 23, width - 90, h.interaction, 18, ivory, "center")
     end
     local message = h.notice or h.reward or h.updated
-    if message then
+    if paid and world.time() < paidUntil then
+        draw.panel(x, y - 92, width, 34, ink, edge)
+        draw.label(x + 14, y - 70, width - 134, paid.title .. " complete", 14, leaf, "left")
+        hook.Run("DrawMoney", x + width - 14, y - 70, paid.reward, 15)
+    elseif message then
         draw.panel(x, y - 92, width, 34, ink, edge)
         draw.label(x + 8, y - 70, width - 16, message, 14, gold, "center")
     end
@@ -88,7 +105,8 @@ hook.Add("Click", "Town.answer", function(menu, id)
     end
 end)
 
-hook.Add("DrawCursor", "Town.pointer", function()
+hook.Add("DrawCursor", "Town.pointer", function(menu)
+    if menu == "satchel" then hook.Run("SatchelCursor") end
     draw.icon(view.mouseX + 10, view.mouseY + 10, "point", 24, ivory)
 end)
 

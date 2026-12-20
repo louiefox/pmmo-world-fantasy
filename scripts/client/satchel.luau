@@ -14,7 +14,16 @@ local records = nil
 local feedback = ""
 local review = ""
 local trading = false
-local hint = ""
+local rarities = {
+    common = {fill = "494c4f", accent = "dadbd8"},
+    uncommon = {fill = "275539", accent = "87df97"},
+    rare = {fill = "254f80", accent = "87c4ff"},
+    epic = {fill = "603780", accent = "d7a3ff"},
+}
+
+local function rarity(info)
+    return rarities[info.rarity or "common"] or rarities.common
+end
 
 local function exchange(request)
     net.start("exchange")
@@ -22,10 +31,89 @@ local function exchange(request)
     net.send()
 end
 
-local function money(n)
-    local g = math.floor(n / 10000)
-    local s = math.floor(n / 100) % 100
-    return (g > 0 and g .. "g  " or "") .. (s > 0 and s .. "s  " or "") .. n % 100 .. "c"
+local copper = "e38a57"
+local yellow = "ffda67"
+local silver = "d4e1f0"
+
+local function coin(right, y, amount, tint, size)
+    local w = draw.measure(amount, size).width
+    draw.icon(right-size/2, y-size*0.35, "crown_coin", size+2, tint)
+    draw.label(right-size-6-w, y, w, amount, size, ivory, "right")
+    return right-size-w-14
+end
+
+local function money(right, y, total, size)
+    local g = math.floor(total / 10000)
+    local s = math.floor(total / 100) % 100
+    local c = total % 100
+    if c > 0 or total == 0 then right = coin(right, y, c, copper, size) end
+    if s > 0 then right = coin(right, y, s, silver, size) end
+    if g > 0 then coin(right, y, g, yellow, size) end
+end
+
+local function purse(right, y, size)
+    right = coin(right, y, view.saved.copper or 0, copper, size)
+    right = coin(right, y, view.saved.silver or 0, silver, size)
+    coin(right, y, view.saved.gold or 0, yellow, size)
+end
+
+hook.Add("DrawPurse", "Guild.purse", purse)
+hook.Add("DrawMoney", "Guild.money", money)
+
+local gesture = nil
+local dragTurn = false
+local snapped = false
+
+local function findItem(id)
+    if not view.storage then return end
+    for _, item in ipairs(view.storage.entries) do
+        if "i" .. item.id == id then return item end
+    end
+end
+
+local function dragging()
+    if mode ~= "pack" or not view.drag then return end
+    local item = findItem(view.drag.id)
+    if item and gesture ~= view.drag then
+        gesture = view.drag
+        dragTurn = item.rotated
+        if selected and selected.id == item.id then dragTurn = rotated end
+    end
+    return item
+end
+
+local function dimensions(item, turn)
+    local size = view.attachments[item.kind].size
+    return size[turn and 2 or 1], size[turn and 1 or 2]
+end
+
+-- Keep the grabbed cell under the cursor through rotation and grid changes.
+local function origin(item, x, y)
+    local w, h = dimensions(item, item.rotated)
+    local dx = math.floor(view.drag.grabX*w)
+    local dy = math.floor(view.drag.grabY*h)
+    if dragTurn == item.rotated then return x-dx, y-dy end
+    if dragTurn then return x-(h-1-dy), y-dx end
+    return x-dy, y-(w-1-dx)
+end
+
+local function ghost(item, x, y, w, h, tint)
+    local info = view.attachments[item.kind]
+    draw.rect(x, y, w, h, tint .. "cf")
+    draw.rect(x+2, y+2, w-4, h-4, rarity(info).fill .. "ef")
+    draw.model(x+w/2, y+h/2, info.model, math.min(w,h)-6, dragTurn)
+end
+
+local function dragPreview()
+    if snapped then return end
+    local item = dragging()
+    if not item then return end
+    local w, h = dimensions(item, dragTurn)
+    local x = view.mouseX+12
+    local y = view.mouseY+12
+    if x+w*40 > view.width then x = view.mouseX-w*40-12 end
+    if y+h*40 > view.height then y = view.mouseY-h*40-12 end
+    ghost(item, x, y, w*40, h*40, gold)
 end
 
 local function open(tab)
@@ -49,6 +137,7 @@ hook.Add("MenuKey", "Guild.keys", function(menu, key)
         if key == "Tab" then open("pack") end
     elseif menu == "satchel" then
         if key == "Tab" then ui.close()
+        elseif key == "R" and dragging() then dragTurn = not dragTurn
         elseif key == "R" and selected then rotated = not rotated end
     end
 end)
@@ -86,6 +175,7 @@ hook.Add("Draw", "Guild.request", function()
 end)
 
 local function browse(number, own)
+    selected = nil
     page = number
     mine = own
     mode = "auction"
@@ -123,24 +213,37 @@ net.receive("exchangeResult", function()
     end
 end)
 
-local function journal()
-    draw.panel(778, 92, 302, 532, "20231f", edge)
-    draw.icon(813, 126, "oath", 34, gold)
-    draw.text(841, 135, "Quests", 27, ivory)
-    for i, job in ipairs(shared.contracts) do
-        local top = 187 + (i-1)*100 + (job.weekly and 30 or 0)
-        if i == 1 or i == 3 then
-            draw.label(800, top-10, 257, job.weekly and "Weekly   /   Monday 00:00 UTC" or "Daily   /   00:00 UTC", 13, mint, "left")
-        end
+local function contracts(x, weekly)
+    draw.panel(x, 122, 450, 493, "20231f", edge)
+    draw.icon(x+42, 165, weekly and "oath" or "paw", 32, gold)
+    draw.text(x+75, 173, weekly and "Weekly" or "Daily", 26, ivory)
+    draw.label(x+184, 170, 240, weekly and "Resets Monday at 00:00 UTC" or "Resets at 00:00 UTC", 14, mint, "right")
+    local top = 205
+    for _, job in ipairs(shared.contracts) do
+        if (job.weekly == true) ~= weekly then continue end
         local count = view.saved[job.key] or 0
         local done = count >= job.goal
-        draw.rect(797, top, 264, 86, done and "263b32" or "2d2c24")
-        draw.rect(797, top, 3, 86, done and mint or edge)
-        draw.label(812, top+27, 235, job.title, 18, ivory, "left")
-        draw.progress(812, top+39, 232, 5, count/job.goal, ink, done and mint or gold)
-        draw.label(812, top+69, 116, money(job.reward), 14, gold, "left")
-        draw.label(929, top+69, 116, done and "Paid" or count .. " / " .. job.goal, 14, mint, "right")
+        local tracked = view.saved["track_" .. job.key] ~= false
+        draw.rect(x+22, top, 406, 178, done and "263b32" or "2d2c24")
+        draw.rect(x+22, top, 3, 178, done and mint or edge)
+        draw.label(x+44, top+41, 280, job.title, 22, ivory, "left")
+        draw.label(x+322, top+41, 84, count .. " / " .. job.goal, 17, mint, "right")
+        draw.progress(x+44, top+65, 362, 6, count/job.goal, ink, done and mint or gold)
+        draw.text(x+44, top+134, done and "Paid" or "Reward", 16, mint)
+        money(x+235, top+134, job.reward, 18)
+        if done then
+            draw.label(x+230, top+134, 176, "Complete", 18, mint, "right")
+        else
+            draw.button("track_" .. job.key, x+270, top+106, 136, 42, tracked and "Untrack" or "Track", tracked and brown or tile, tracked and gold or mint, true)
+        end
+        top += 194
     end
+end
+
+local function journal()
+    contracts(36, false)
+    contracts(514, true)
+    draw.label(36, 651, 928, "Tracked quests appear on your HUD until complete. Rewards are paid automatically.", 16, mint, "center")
 end
 
 local function offered(id)
@@ -150,188 +253,273 @@ local function offered(id)
     return false
 end
 
-local function grid(slot, x, y, width, height)
-    local cell = height > 5 and 46 or 54
+local function fits(item, slot, x, y, w, h, width, height)
+    if x < 0 or y < 0 or x+w > width or y+h > height then return false end
+    for _, other in ipairs(view.storage.entries) do
+        if other.slot ~= slot or other.id == item.id then continue end
+        local a, b = dimensions(other, other.rotated)
+        if x < other.x+a and other.x < x+w and y < other.y+b and other.y < y+h then return false end
+    end
+    return true
+end
+
+local function itemSlot(item, x, y, w, h, held, match)
+    local info = view.attachments[item.kind]
+    local active = selected and selected.id == item.id
+    local tradingItem = mode == "trade" and offered(item.id)
+    if held == item then draw.opacity(0.32) end
+    if match or tradingItem or active then
+        draw.rect(x-1, y-1, w+2, h+2, active and gold or mint)
+    end
+    draw.button("i" .. item.id, x, y, w, h, "", rarity(info).fill, ivory, true)
+    draw.model(x+w/2, y+h/2, info.model, math.min(w,h)-6, item.rotated)
+    if held == item then draw.opacity(1) end
+end
+
+local function grid(slot, x, y, width, height, held)
+    local cell = height > 5 and 52 or 56
     for row = 0, height - 1 do
         for col = 0, width - 1 do
-            draw.button(slot .. ":" .. col .. ":" .. row, x+col*cell, y+row*cell, 51, 51, "", "20271f", ivory, true)
+            draw.button(slot .. ":" .. col .. ":" .. row, x+col*cell, y+row*cell, cell-3, cell-3, "", "20271f", ivory, true)
         end
     end
     for _, item in ipairs(view.storage.entries) do
         if item.slot ~= slot then continue end
-        local info = view.attachments[item.kind]
-        local w = info.size[item.rotated and 2 or 1] * cell - 3
-        local h = info.size[item.rotated and 1 or 2] * cell - 3
-        local left = x + item.x*cell
-        local top = y + item.y*cell
-        local active = selected and selected.id == item.id
-        if view.hovered == "i" .. item.id then
-            hint = info.name .. "    /    " .. (info.rarity or "common")
-        end
-        local tradingItem = mode == "trade" and offered(item.id)
-        draw.button("i" .. item.id, left, top, w, h, "", tradingItem and "386455" or active and "745335" or brown, ivory, true)
-        draw.model(left+w/2, top+h/2-4, info.model, math.min(w,h)-6, item.rotated)
-        draw.rect(left+5, top+h-5, w-10, 2, tradingItem and mint or info.tint)
-        if w > 80 then draw.label(left+6, top+h-9, w-12, info.name, 13, ivory, "center") end
+        local cols, rows = dimensions(item, item.rotated)
+        itemSlot(item, x+item.x*cell, y+item.y*cell, cols*cell-3, rows*cell-3, held, false)
+    end
+    if not held or not view.hovered then return end
+    local target = string.split(view.hovered, ":")
+    if target[1] ~= slot or #target ~= 3 then return end
+    local col, row = origin(held, tonumber(target[2]), tonumber(target[3]))
+    local w, h = dimensions(held, dragTurn)
+    local valid = fits(held, slot, col, row, w, h, width, height)
+    if col >= 0 and row >= 0 and col+w <= width and row+h <= height then
+        ghost(held, x+col*cell, y+row*cell, w*cell-3, h*cell-3, valid and mint or "ff8870")
+        snapped = true
     end
 end
 
-local function pack()
-    draw.text(38, 131, "Equipment", 23, gold)
+local equipment = {
+    {slot = "chestplate", label = "Jacket", icon = "travel_jacket", x = 36, y = 188},
+    {slot = "leggings", label = "Belt", icon = "travel_belt", x = 36, y = 342},
+    {slot = "gloves", label = "Gloves", icon = "travel_gloves", x = 388, y = 188},
+    {slot = "boots", label = "Boots", icon = "travel_boots", x = 388, y = 342},
+    {slot = "main", label = "Weapon", icon = "sword", x = 124, y = 480},
+    {slot = "backpack", label = "Backpack", icon = "small_pack", x = 212, y = 480},
+    {slot = "shield", label = "Shield", icon = "shield", x = 300, y = 480},
+}
+
+hook.Add("SatchelCursor", "Guild.cursor", function()
+    if mode ~= "pack" and mode ~= "trade" then return end
+    if view.drag then dragPreview() return end
+    local box = view.hoverBounds
+    if not box then return end
+    local item = findItem(view.hovered)
+    if not item then return end
+    local info = view.attachments[item.kind]
+    local accent = rarity(info).accent
+    local width = math.min(226, view.width-16)
+    local x = box.x+box.width+10
+    if x+width > view.width-8 then x = math.max(8, box.x-width-10) end
+    local category = string.upper(info.rarity or "common")
+    for _, slot in ipairs(equipment) do
+        if slot.slot == info.slot then category ..= "   /   " .. slot.label break end
+    end
+    local detail = ""
+    if (info.armor or 0) > 0 then detail = "Armor +" .. info.armor end
+    if (info.pack_rows or 0) > 0 then
+        if detail ~= "" then detail ..= "      " end
+        detail ..= info.pack_rows*view.profile.layout.pack_width .. " cells"
+    end
+    local height = detail == "" and 75 or 102
+    local y = math.clamp(box.y, 8, math.max(8, view.height-height-8))
+    draw.panel(x, y, width, height, "141512fa", accent)
+    draw.label(x+16, y+31, width-32, info.name, 20, ivory, "left")
+    draw.label(x+16, y+56, width-32, category, 13, accent, "left")
+    if detail ~= "" then draw.label(x+16, y+83, width-32, detail, 15, mint, "left") end
+end)
+
+local function outfit(held)
     local rows = 0
-    local found = false
-    for i, slot in ipairs(view.profile.layout.slots) do
-        local top = 148 + (i-1)*55
+    local armor = 0
+    draw.text(36, 129, "Equipment", 23, gold)
+    draw.rect(123, 143, 250, 326, edge)
+    draw.portrait(123, 143, 250, 326)
+    for _, box in ipairs(equipment) do
         local item = nil
         for _, entry in ipairs(view.storage.entries) do
-            if entry.slot == slot then item = entry break end
+            if entry.slot == box.slot then item = entry break end
         end
-        local active = item and selected and selected.id == item.id
-        draw.button(item and "i" .. item.id or slot, 38, top, 234, 50, "", active and brown or tile, ivory, true)
-        local label = view.profile.layout.labels[slot] or slot
-        draw.label(94, top+19, 157, string.upper(label), 11, mint, "left")
+        local match = held and view.attachments[held.kind].slot == box.slot
         if item then
             local info = view.attachments[item.kind]
-            if slot == view.profile.layout.pack_slot then rows = info.pack_rows end
-            draw.model(65, top+25, info.model, 42)
-            draw.label(94, top+39, 161, info.name, 17, ivory, "left")
-        else draw.label(94, top+39, 161, "Empty", 14, edge, "left") end
-    end
-    draw.line(291, 111, 291, 528, edge)
-    draw.text(312, 131, "Pockets", 23, gold)
-    grid("pockets", 312, 148, 4, 1)
-    draw.text(312, 240, "Backpack", 23, gold)
-    if rows == 0 then draw.text(312, 277, "Equip a pack to carry more.", 16, mint)
-    else grid("pack", 312, 256, 8, rows) end
-    if selected then
-        for _, item in ipairs(view.storage.entries) do
-            if item.id == selected.id and item.kind == selected.kind and item.slot == selected.slot then found = true break end
+            itemSlot(item, box.x, box.y, 72, 72, held, match)
+            armor += info.armor or 0
+            if box.slot == view.profile.layout.pack_slot then rows = info.pack_rows end
+        else
+            draw.button(box.slot, box.x, box.y, 72, 72, "", match and "386455" or tile, ivory, true)
+            draw.opacity(0.28)
+            draw.model(box.x+36, box.y+36, box.icon, 60)
+            draw.opacity(1)
         end
-        if not found then selected = nil end
     end
-    draw.line(38, 543, 743, 543, edge)
-    if not selected then
-        draw.label(38, 576, 700, mode == "trade" and "Choose a carried item to add or remove it from your offer." or "Drag an item or select it, then choose a slot.    [R] Rotate", 16, mint, "left")
-        return
+    draw.label(248, 128, 212, armor .. " armor", 17, mint, "right")
+    return rows
+end
+
+local function pack()
+    local held = dragging()
+    local rows = outfit(held)
+    draw.line(486, 112, 486, 552, edge)
+    draw.text(516, 129, "Pockets", 23, gold)
+    grid("pockets", 516, 143, 4, 1, held)
+    draw.text(516, 229, "Backpack", 23, gold)
+    if rows == 0 then draw.text(516, 276, "Equip a pack to carry more.", 16, mint)
+    else grid("pack", 516, 240, view.profile.layout.pack_width, rows, held) end
+    if selected then
+        local current = findItem("i" .. selected.id)
+        if not current or current.kind ~= selected.kind or current.slot ~= selected.slot then selected = nil end
     end
+    if held or not selected then return end
     local info = view.attachments[selected.kind]
-    local detail = info.name .. "    " .. info.size[rotated and 2 or 1] .. " x " .. info.size[rotated and 1 or 2]
-    if (info.armor or 0) > 0 then detail ..= "    Armor +" .. info.armor end
-    if (info.pack_rows or 0) > 0 then detail ..= "    " .. info.pack_rows*8 .. " cells" end
-    draw.label(38, 578, 318, detail, 16, ivory, "left")
     if mode == "trade" then
-        draw.button("offer", 414, 554, 328, 36, offered(selected.id) and "Remove from offer" or "Add to offer", tile, mint, view.data.active)
+        draw.button("offer", 636, 585, 328, 36, offered(selected.id) and "Remove from offer" or "Add to offer", tile, mint, view.data.active)
     elseif selected.slot == "pack" or selected.slot == "pockets" then
-        if info.slot then draw.button("equip", 365, 554, 87, 36, "Equip", tile, mint, true) end
-        draw.text(465, 578, "Copper", 14, gold)
-        draw.textInput("price", 524, 554, 102, 36, "")
-        draw.button("post", 632, 554, 110, 36, review == "post" and "Confirm" or "List item", brown, gold, true)
+        if info.slot then draw.button("equip", 516, 585, 112, 36, "Equip", tile, mint, true) end
+        draw.icon(683, 603, "crown_coin", 23, copper)
+        draw.textInput("price", 704, 585, 128, 36, "")
+        draw.button("post", 840, 585, 124, 36, review == "post" and "Confirm" or "List item", brown, gold, true)
     end
 end
 
 local function auction()
-    draw.button("public", 38, 112, 150, 37, "Browse", mine and tile or gold, mine and ivory or ink, true)
-    draw.button("mine", 195, 112, 150, 37, "My listings", mine and gold or tile, mine and ink or ivory, true)
-    draw.button("refresh", 615, 112, 124, 37, "Refresh", tile, mint, true)
+    draw.button("public", 36, 116, 150, 37, "Browse", mine and tile or gold, mine and ivory or ink, true)
+    draw.button("mine", 194, 116, 150, 37, "My listings", mine and gold or tile, mine and ink or ivory, true)
+    draw.button("refresh", 840, 116, 124, 37, "Refresh", tile, mint, true)
     if not records then return end
     for i = 1, math.min(6, #records) do
         local row = records[i]
-        local top = 167 + (i-1)*61
+        local top = 171 + (i-1)*65
         local info = view.attachments[row.kind]
         local caption = row.sold and "Collect" or row.mine and "Reclaim" or "Buy"
-        draw.rect(38, top, 701, 56, i % 2 == 0 and tile or "23251e")
-        if info then draw.model(68, top+28, info.model, 46) end
-        draw.label(108, top+34, 237, info and info.name or row.kind, 18, ivory, "left")
-        draw.label(350, top+34, 224, money(row.price), 16, gold, "right")
-        draw.button(row.id, 601, top+10, 125, 36, review == row.id and "Confirm" or caption, brown, gold, true)
+        draw.rect(36, top, 928, 60, i % 2 == 0 and tile or "23251e")
+        if info then draw.model(68, top+30, info.model, 50) end
+        draw.label(108, top+36, 406, info and info.name or row.kind, 18, ivory, "left")
+        money(790, top+36, row.price, 17)
+        draw.button(row.id, 824, top+12, 125, 36, review == row.id and "Confirm" or caption, brown, gold, true)
     end
-    if #records == 0 then draw.label(38, 332, 701, "No listings on this page", 22, mint, "center") end
-    draw.button("prev", 554, 552, 44, 35, "<", tile, ivory, page > 0)
-    draw.label(598, 576, 96, "Page " .. page+1, 15, mint, "center")
-    draw.button("next", 694, 552, 44, 35, ">", tile, ivory, #records > 6)
-    draw.label(38, 575, 485, "Select an item in your inventory to list it for sale.", 15, mint, "left")
+    if #records == 0 then draw.label(36, 342, 928, "No listings on this page", 22, mint, "center") end
+    draw.button("prev", 780, 582, 44, 35, "<", tile, ivory, page > 0)
+    draw.label(824, 606, 96, "Page " .. page+1, 15, mint, "center")
+    draw.button("next", 920, 582, 44, 35, ">", tile, ivory, #records > 6)
+    draw.label(36, 606, 600, "Select an item in your inventory to list it for sale.", 15, mint, "left")
 end
 
 local function trade()
     local d = view.data
-    draw.panel(778, 92, 302, 532, "20231f", edge)
-    draw.label(801, 137, 255, d.partner or "Trade", 24, gold, "center")
+    local x = 1010
+    draw.panel(x-22, 110, 302, 535, "20231f", edge)
+    draw.label(x, 153, 258, d.partner or "Trade", 24, gold, "center")
     if not d.peer then
-        draw.label(796, 215, 267, feedback ~= "" and feedback or "Sending invitation...", 15, ivory, "center")
+        draw.label(x, 215, 258, feedback ~= "" and feedback or "Sending invitation...", 15, ivory, "center")
         return
     end
     if not d.active then
-        draw.label(796, 221, 267, d.incoming and "Trade with this player?" or "Waiting for acceptance", 19, ivory, "center")
-        if d.incoming then draw.button("accept", 800, 260, 258, 38, "Accept", mint, ink, true) end
+        draw.label(x, 221, 258, d.incoming and "Trade with this player?" or "Waiting for acceptance", 19, ivory, "center")
+        if d.incoming then draw.button("accept", x, 260, 258, 38, "Accept", mint, ink, true) end
     else
-        draw.label(800, 177, 255, d.accepted and "Their offer   /   Confirmed" or "Their offer", 17, mint, "left")
-        draw.label(800, 205, 255, money(d.asking), 17, gold, "left")
+        draw.label(x, 192, 258, d.accepted and "Their offer   /   Confirmed" or "Their offer", 17, mint, "left")
+        money(x+258, 220, d.asking, 17)
         for i = 1, 6 do
             local kind = d["kind" .. i]
             if kind then
                 local info = view.attachments[kind]
-                draw.label(802, 208+23*i, 250, info and info.name or kind, 15, ivory, "left")
+                draw.label(x, 225+23*i, 258, info and info.name or kind, 15, ivory, "left")
             end
         end
-        draw.line(800, 360, 1058, 360, edge)
-        draw.label(800, 390, 255, "Yours   /   " .. money(d.payment), 17, gold, "left")
-        draw.label(800, 414, 255, "Highlighted items and copper", 14, mint, "left")
-        draw.textInput("payment", 800, 427, 139, 36, "0")
-        draw.button("amount", 947, 427, 111, 36, "Set copper", tile, gold, true)
-        draw.button("confirm", 800, 493, 258, 41, d.confirmed and "Confirmed" or "Confirm trade", mint, ink, not d.confirmed)
+        draw.line(x, 380, x+258, 380, edge)
+        draw.text(x, 409, "Your offer", 17, mint)
+        money(x+258, 435, d.payment, 17)
+        draw.icon(x+12, 468, "crown_coin", 22, copper)
+        draw.textInput("payment", x+30, 450, 130, 36, "0")
+        draw.button("amount", x+168, 450, 90, 36, "Set", tile, gold, true)
+        draw.button("confirm", x, 512, 258, 41, d.confirmed and "Confirmed" or "Confirm trade", mint, ink, not d.confirmed)
     end
-    draw.button("cancel", 800, 552, 258, 38, d.incoming and not d.active and "Decline" or "Cancel", brown, gold, true)
+    draw.button("cancel", x, 574, 258, 38, d.incoming and not d.active and "Decline" or "Cancel", brown, gold, true)
+end
+
+local function tab(id, label, x, width)
+    local active = mode == id
+    local enabled = mode ~= "trade" or (id == "pack" and not view.data.peer)
+    draw.button(id, x, 32, width, 42, label, active and gold or tile, active and ink or ivory, enabled)
 end
 
 hook.Add("DrawMenu", "Guild.satchel", function(menu)
     if menu ~= "satchel" then return end
+    local width = mode == "trade" and 1326 or 1000
+    local message = feedback ~= "" and feedback or view.hud.notice
+    local actions = selected and (selected.slot == "pack" or selected.slot == "pockets")
+    local height = 670
+    if mode == "pack" then height = (actions or message) and 634 or 572 end
     draw.rect(0, 0, view.width, view.height, "080b09bd")
-    draw.fit(1100, 650)
-    draw.panel(8, 8, 1084, 634, "141512fa", edge)
-    draw.icon(51, 53, "crown_coin", 36, gold)
-    draw.button("pack", 88, 32, 146, 42, "Inventory", mode == "pack" and gold or tile, mode == "pack" and ink or ivory, mode ~= "trade" or not view.data.peer)
-    draw.button("auction", 241, 32, 171, 42, "Auction house", mode == "auction" and gold or tile, mode == "auction" and ink or ivory, mode ~= "trade")
-    draw.label(438, 60, 478, (view.saved.gold or 0) .. " gold     " .. (view.saved.silver or 0) .. " silver     " .. (view.saved.copper or 0) .. " copper", 19, gold, "right")
-    draw.button("exit", 950, 33, 115, 40, "Close   Tab", brown, gold, true)
-    draw.line(36, 92, 742, 92, edge)
-    hint = ""
-    if mode == "trade" then trade() else journal() end
+    draw.fit(width, 686)
+    draw.panel(8, 8, width-16, height, "141512fa", edge)
+    tab("pack", "Inventory", 36, 144)
+    tab("quests", "Quests", 188, 122)
+    tab("auction", "Auction house", 318, 171)
+    purse(width-184, 60, 19)
+    draw.button("exit", width-151, 33, 115, 40, "Close   Tab", brown, gold, true)
+    draw.line(36, 92, width-36, 92, edge)
+    snapped = false
+    if mode == "quests" then journal() return end
+    if mode == "trade" then trade() end
     if mode == "auction" then auction()
     elseif view.storage then pack()
     else draw.text(38, 145, "Opening your pack...", 18, mint) end
-    draw.label(38, 617, 706, feedback ~= "" and feedback or view.hud.notice or hint, 15, gold, "left")
-end)
-
-local function findItem(id)
-    if not view.storage then return end
-    for _, item in ipairs(view.storage.entries) do
-        if "i" .. item.id == id then return item end
+    if review == "post" and selected and not view.drag then
+        draw.label(36, 609, 237, "Confirm listing price", 15, gold, "left")
+        money(460, 609, tonumber(view.values.price) or 0, 16)
+    elseif message then
+        draw.label(36, mode == "pack" and 609 or 650, mode == "pack" and 450 or 928, message, 15, gold, "left")
     end
-end
+end)
 
 local function move(target)
     if not selected or mode ~= "pack" then return end
     local parts = string.split(target, ":")
     local slot = parts[1]
     if slot == "equip" then slot = view.attachments[selected.kind].slot end
-    if #parts == 3 or table.find(view.profile.layout.slots, slot) then
-        net.start("move")
-        net.writeDouble(selected.id)
-        net.writeString(slot)
-        net.writeUInt(tonumber(parts[2]) or 0, 8)
-        net.writeUInt(tonumber(parts[3]) or 0, 8)
-        net.writeBool(rotated)
-        net.send()
-        selected = nil
-    end
+    local x, y = 0, 0
+    if #parts == 3 then
+        x = tonumber(parts[2])
+        y = tonumber(parts[3])
+        if view.drag and view.drag.id == "i" .. selected.id then
+            local col, row = origin(selected, x, y)
+            x = col
+            y = row
+        end
+        if x < 0 or y < 0 then feedback = "Not enough space here." return end
+    elseif not table.find(view.profile.layout.slots, slot) then return end
+    net.start("move")
+    net.writeDouble(selected.id)
+    net.writeString(slot)
+    net.writeUInt(x, 8)
+    net.writeUInt(y, 8)
+    net.writeBool(rotated)
+    net.send()
+    selected = nil
 end
 
 hook.Add("Drop", "Guild.drop", function(menu, source, target)
     if menu ~= "satchel" or mode ~= "pack" then return end
-    selected = findItem(source)
+    local held = dragging() or findItem(source)
+    if not held then return end
+    selected = held
+    rotated = held.rotated
+    if view.drag then rotated = dragTurn end
     review = ""
-    if not selected then return end
-    rotated = selected.rotated
+    feedback = ""
     local other = findItem(target)
     move(other and other.slot or target)
 end)
@@ -371,9 +559,18 @@ hook.Add("Click", "Guild.choose", function(menu, id)
             exchange({op = id, version = version})
             if id == "cancel" then ui.close() end
         end
-    elseif id == "pack" then
+    elseif id == "pack" or id == "quests" then
         selected = nil
-        mode = "pack"
+        mode = id
+    elseif mode == "quests" and id ~= "auction" then
+        for _, job in ipairs(shared.contracts) do
+            if id ~= "track_" .. job.key then continue end
+            net.start("trackQuest")
+            net.writeString(job.key)
+            net.writeBool(view.saved[id] == false)
+            net.send()
+            return
+        end
     elseif id == "auction" or id == "public" then browse(0, false)
     elseif id == "mine" then browse(0, true)
     elseif id == "refresh" then browse(page, mine)
@@ -393,7 +590,6 @@ hook.Add("Click", "Guild.choose", function(menu, id)
         if price <= 0 or price > 4294967295 or price % 1 ~= 0 then feedback = "Enter a whole number of copper." return end
         if review ~= id then
             review = id
-            feedback = "List " .. view.attachments[selected.kind].name .. " for " .. money(price) .. "?"
         else
             exchange({op = "post", id = selected.id, kind = selected.kind, price = price})
             review = ""
