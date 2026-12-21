@@ -50,11 +50,15 @@ local function open()
     if view.menu == "inventory" then ui.storage() end
 end
 menus = ui.inventory({
-    title="SATCHEL", background="#201811fa", accent="#ffce85",
+    title="", background="#111511eb", accent="#e7c38a", edge="#82745a", tile="#2c3530", paper="#fff5dd",
+    equipment={chestplate={0,0},leggings={0,2},boots={4,2},gloves={4,0},main={1,3},backpack={2,3},shield={3,3}},
     request=request, feedback=feedback, open=open,
+    trading=function() return view.data.peer~=nil end,
 })
 hook.Add("Input", "Gear.open", function(key, down)
     if key == "Tab" and down then open() end
+    if key == "F" and down and view.menu == "loot" then request("loot",{id="all"}) end
+    if key == "R" and down and view.menu == "inventory" then menus.rotate() end
 end)
 hook.Add("Loot", "Gear.loot", function() ui.openMenu(menus.loot.root) end)
 hook.Add("MenuChanged", "Gear.reset", function()
@@ -155,7 +159,7 @@ hook.Add("Interact", "Guild.invite", function(id)
     if not view.data.peer then exchange({op = "invite", player = peer.Player.id, requestId = 0}) end
 end)
 
-local records, pageNumber, mineOnly = {}, 0, false
+local records, pageNumber, mineOnly = nil, 0, false
 net.receive("exchangeResult", function()
     local id = net.readUInt(32)
     if id == 0 then
@@ -181,7 +185,7 @@ net.receive("exchangeResult", function()
     else
         local ok = net.readBool()
         local reason = net.readString()
-        if ok then records = {} end
+        if ok then records = nil end
         finish(id, ok, reason)
     end
     snapshot()
@@ -212,13 +216,14 @@ function handlers.exchange(r)
             return
         end
     elseif op == "browse" and type(r.mine) == "boolean" and integer(r.page, 1000000) then
+        records, pageNumber, mineOnly = nil, r.page, r.mine
         exchange({requestId = id, op = op, page = r.page, mine = r.mine})
         return
     elseif op == "post" and item and integer(r.price, 4294967295) and r.price > 0 then
         exchange({requestId = id, op = op, id = item.id, kind = item.kind, price = r.price})
         return
     else
-        for _, row in ipairs(records) do
+        for _, row in ipairs(records or {}) do
             local action = row.sold and "collect" or row.mine and "reclaim" or "buy"
             if row.id == r.record and op == action and row.price == r.price and row.kind == r.kind then
                 exchange({requestId = id, op = op, record = row.id, price = row.price, kind = row.kind})
@@ -260,4 +265,4 @@ function handlers.make(r)
     finish(r.requestId, false, "Recipe unavailable")
 end
 
-shared.buildMarket(menus,request,function() return records,pageNumber,mineOnly end)
+shared.buildMarket(menus,request,function() return records,pageNumber,mineOnly,pending~=nil end)

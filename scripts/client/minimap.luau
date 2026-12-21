@@ -1,38 +1,78 @@
-local px=ui.px
-local box=ui.node(ui.hud(),{positionType="absolute",left=px(16),top=px(20),width=px(164),height=px(164),
-    backgroundColor="#191811e6",borderRadius=px(82),overflow="hidden"})
-ui.image(box,{image="compass",width=px(164),height=px(164)})
-local player=ui.image(box,{image="player_arrow",positionType="absolute",width=px(18),height=px(18),top=px(73),left=px(73)})
+local px,pct=ui.px,ui.percent
+local box=ui.node(ui.hud(),{positionType="absolute",right=px(16),top=px(16),backgroundColor="#1d2924",
+    borderRadius=pct(50),overflow="hidden"})
+local grid={}
+for i=1,6 do
+    local function line()
+        return ui.node(box,{positionType="absolute",backgroundColor="#c5d8a421"})
+    end
+    grid[i]={line(),line()}
+end
+local field=ui.node(box,{positionType="absolute",borderWidth=px(1),borderColor="#b19b6d"})
+local townArea=ui.node(box,{positionType="absolute",backgroundColor="#efcd93",borderRadius=pct(50)})
+local layer=ui.node(box,{positionType="absolute",width=pct(100),height=pct(100)})
 local icons={}
+local colors={inn="#efcd93",forge="#efcd93",portal="#ceaaff",npc="#cbeade",paw="#eb926d"}
+local player=ui.image(box,{image="player_arrow",positionType="absolute",width=pct(12),height=pct(12),top=pct(44),left=pct(44)})
+ui.image(box,{image="compass",positionType="absolute",width=pct(100),height=pct(100)})
 local function map()
     box.visible=not view.menu and not view.hudHidden
-    if view.menu then return end
-    local markers = {}
-    for _, station in ipairs(ecs.query({"Position", "Station"})) do
-        table.insert(markers, {x = station.Position.x, z = station.Position.z, icon = station.Station.icon})
-    end
-    for _, gate in ipairs(ecs.query({"Position", "Portal"})) do
-        table.insert(markers, {x = gate.Position.x, z = gate.Position.z, icon = "portal"})
-    end
-    for _, actor in ipairs(ecs.nearby(view.player, 30, {"Actor"})) do
-        if actor.NPC or actor.Health then
-            table.insert(markers, {x = actor.Position.x, z = actor.Position.z, icon = actor.NPC and "npc" or "paw"})
+    if not box.visible then return end
+    local size=math.clamp(math.min(view.width*0.24,view.height*0.32),104,210)
+    box.width,box.height=px(size),px(size)
+    local x,z=view.player.x,view.player.z
+    local limit=view.map.field_limit
+    local scale=size/60
+    field.left,field.top=px((30-limit-x)*scale),px((30-limit-z)*scale)
+    field.width,field.height=px(2*limit*scale),px(2*limit*scale)
+    for i,pair in ipairs(grid) do
+        for axis,line in ipairs(pair) do
+            local offset=(i-3)*10-((axis==1 and x or z)+limit)%10
+            local length=math.sqrt(math.max(0,29*29-offset*offset))
+            local a,b=px((30+offset)*scale),px((30-length)*scale)
+            if axis==1 then
+                line.left,line.top,line.width,line.height=a,b,px(1),px(2*length*scale)
+            else
+                line.left,line.top,line.width,line.height=b,a,px(2*length*scale),px(1)
+            end
         end
     end
-    player.rotate=-view.yaw
-    local allowed={forge=true,inn=true,portal=true,npc=true,paw=true}
-    for i,m in ipairs(markers) do
-        local icon=icons[i]
+    local count=0
+    local function marker(pos,kind,radius)
+        if not colors[kind] then return end
+        local dx,dz=pos.x-x,pos.z-z
+        local distance=math.sqrt(dx*dx+dz*dz)
+        if radius then
+            if distance<=26 and radius>0 then
+                townArea.visible=true
+                townArea.left,townArea.top=px((30+dx-radius)*scale),px((30+dz-radius)*scale)
+                townArea.width,townArea.height=px(2*radius*scale),px(2*radius*scale)
+                return
+            end
+            local k=math.min(1,26/math.max(1,distance))
+            dx,dz=dx*k,dz*k
+        elseif distance>29 then return end
+        count+=1
+        local icon=icons[count]
         if not icon then
-            icon=ui.image(box,{positionType="absolute",width=px(13),height=px(13)})
-            icons[i]=icon
+            icon=ui.image(layer,{positionType="absolute",width=pct(9),height=pct(9)})
+            icons[count]=icon
         end
-        local x,z=m.x-view.player.x,m.z-view.player.z
-        local scale=math.min(2.2,69/math.max(1,math.sqrt(x*x+z*z)))
-        icon.image=allowed[m.icon] and m.icon or "npc"
-        icon.left,icon.top=px(76+x*scale),px(76+z*scale)
-        icon.visible=true
+        icon.visible,icon.image,icon.color=true,kind,colors[kind]
+        icon.left,icon.top=px(size*0.455+dx*scale),px(size*0.455+dz*scale)
     end
-    for i=#markers+1,#icons do icons[i].visible=false end
+    local town=ecs.find("town")
+    townArea.visible=false
+    if town and town.Position then
+        local trigger=town.Trigger or {}
+        marker(town.Position,"inn",math.min(trigger.width or 0,trigger.depth or 0)/2)
+    end
+    for _,station in ipairs(ecs.query({"Position","Station"})) do marker(station.Position,station.Station.icon) end
+    for _,gate in ipairs(ecs.query({"Position","Portal"})) do marker(gate.Position,"portal") end
+    for _,actor in ipairs(ecs.nearby(view.player,30,{"Actor"})) do
+        if actor.NPC or actor.Health then marker(actor.Position,actor.NPC and "npc" or "paw") end
+    end
+    for i=count+1,#icons do icons[i].visible=false end
+    player.rotate=-view.yaw
 end
-hook.Add("Present", "Town.map", map)
+hook.Add("Present","Town.map",map)
