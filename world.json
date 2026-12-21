@@ -157,23 +157,7 @@
     "models/treeline.json",
     "models/wagon.json",
     "models/windmill.json",
-    "ui/manifest.json",
-    "ui/index.html",
-    "ui/style.css",
-    "ui/main.js",
-    "ui/screen.js",
-    "ui/assets/display.ttf",
-    "ui/inventory.js",
-    "ui/inventory.css",
-    "ui/assets/oath.svg",
-    "ui/assets/heart.svg",
-    "ui/assets/crown_coin.svg",
-    "ui/assets/compass.svg",
-    "ui/assets/player_arrow.svg",
-    "ui/assets/paw.svg",
-    "ui/assets/npc.svg",
-    "ui/assets/inn.svg",
-    "ui/assets/portal.svg",
-    "ui/assets/forge.svg"
+    "fonts/display.ttf",
+    "scripts/client/market.luau"
   ]
 }

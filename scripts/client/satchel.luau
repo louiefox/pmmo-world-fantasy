@@ -1,6 +1,16 @@
 local pending = nil
 local latest = 0
-local resultEvent = "action.result"
+local handlers, menus = {}, nil
+local function feedback(message)
+    menus.pack.feedback.text = message
+    menus.loot.feedback.text = message
+    if menus.workshop then menus.workshop.feedback.text = message end
+end
+local function request(action, data)
+    if pending then return end
+    data.requestId = latest + 1
+    handlers[action](data)
+end
 
 local function integer(n, max)
     return type(n) == "number" and n >= 0 and n <= max and n % 1 == 0
@@ -9,65 +19,49 @@ end
 local function finish(id, ok, reason)
     if pending ~= id then return end
     pending = nil
-    ui.send(resultEvent, {requestId = id, ok = ok, reason = reason})
+    world.cancel("Gear.timeout")
+    feedback(reason ~= "" and reason or ok and "Confirmed" or "Rejected")
+    if ok then menus.reset() end
 end
 
-local function begin(request, event)
+local function begin(request)
     if type(request) ~= "table" then return false end
     local id = request.requestId
     if not integer(id, 4294967295) or id <= latest or pending then return false end
     pending = id
     latest = id
-    resultEvent = event
+    feedback("Waiting for confirmation...")
+    world.every("Gear.timeout", 5, function()
+        if pending == id then
+            feedback("Refreshing result...")
+            handlers.refresh({requestId=id})
+        end
+    end)
     return true
 end
 
-local revision = 0
 local function snapshot()
-    if not view.menu then return end
-    revision += 1
-    ui.send("inventory", {revision = revision, storage = view.storage, loot = view.loot, profile = view.profile,
-        equipped = view.equipped, pending = pending, data = {station = view.data.station,
-            partner = view.data.partner, peer = view.data.peer, version = view.data.version, incoming = view.data.incoming,
-            active = view.data.active, confirmed = view.data.confirmed, accepted = view.data.accepted,
-            asking = view.data.asking, payment = view.data.payment,
-            item1 = view.data.item1, item2 = view.data.item2, item3 = view.data.item3, item4 = view.data.item4,
-            item5 = view.data.item5, item6 = view.data.item6,
-            kind1 = view.data.kind1, kind2 = view.data.kind2, kind3 = view.data.kind3, kind4 = view.data.kind4,
-            kind5 = view.data.kind5, kind6 = view.data.kind6}})
+    menus.update()
 end
 
 local function open()
     if view.player.hp <= 0 then return end
-    ui.send("menu", {name = "inventory"})
-    ui.storage()
-    snapshot()
+    ui.openMenu(menus.pack.root)
+    if view.menu == "inventory" then ui.storage() end
 end
-
+menus = ui.inventory({
+    title="SATCHEL", background="#201811fa", accent="#ffce85",
+    request=request, feedback=feedback, open=open,
+})
 hook.Add("Input", "Gear.open", function(key, down)
     if key == "Tab" and down then open() end
 end)
-hook.Add("Loot", "Gear.loot", function()
-    ui.send("menu", {name = "loot"})
-    snapshot()
+hook.Add("Loot", "Gear.loot", function() ui.openMenu(menus.loot.root) end)
+hook.Add("MenuChanged", "Gear.reset", function()
+    menus.reset()
+    if not pending then feedback("") end
 end)
-ui.receive("inventory.open", function()
-    if view.menu == "loot" then open() end
-end)
-ui.receive("menu.close", function()
-    ui.send("menu", {name = ""})
-end)
-hook.Add("Snapshot", "Gear.state", snapshot)
-ui.receive("screen.ready", function()
-    local catalog = {}
-    for kind, item in pairs(view.attachments) do
-        table.insert(catalog, {kind = kind, name = item.name or kind, model = item.model or kind,
-            rarity = item.rarity or "common", width = item.size[1] or 1, height = item.size[2] or 1,
-            slot = item.slot or "", armor = item.armor or 0, rows = item.pack_rows or 0})
-    end
-    ui.send("catalog", catalog)
-    snapshot()
-end)
+hook.Add("Present", "Gear.state", snapshot)
 
 local function findItem(id)
     if view.storage and view.storage.id == 0 then
@@ -77,8 +71,8 @@ local function findItem(id)
     end
 end
 
-ui.receive("inventory.move", function(m)
-    if not begin(m, "inventory.result") then return end
+function handlers.move(m)
+    if not begin(m) then return end
     local item = findItem(m.itemId)
     local slot = m.slot
     local grid = slot == "pack" or slot == "pockets" or (slot == "stash" and view.storage and view.storage.panel)
@@ -97,10 +91,10 @@ ui.receive("inventory.move", function(m)
     net.writeUInt(m.y, 8)
     net.writeBool(m.rotated)
     net.send()
-end)
+end
 
-ui.receive("loot.take", function(r)
-    if not begin(r, "action.result") then return end
+function handlers.loot(r)
+    if not begin(r) then return end
     if view.menu ~= "loot" or not view.loot or not view.storage or view.storage.id <= 0 or type(r.id) ~= "string" then
         finish(r.requestId, false, "Container unavailable")
         return
@@ -118,7 +112,7 @@ ui.receive("loot.take", function(r)
     net.writeDouble(view.storage.id)
     net.writeString(r.id)
     net.send()
-end)
+end
 
 net.receive("actionResult", function()
     local id = net.readUInt(32)
@@ -128,7 +122,7 @@ net.receive("actionResult", function()
     snapshot()
 end)
 
-ui.receive("action.refresh", function(r)
+function handlers.refresh(r)
     if not pending or pending ~= r.requestId then
         snapshot()
         return
@@ -136,7 +130,7 @@ ui.receive("action.refresh", function(r)
     net.start("refreshUI")
     net.writeUInt(pending, 32)
     net.send()
-end)
+end
 
 hook.Add("Update", "Guild.greet", function()
     if view.menu then return end
@@ -161,12 +155,12 @@ hook.Add("Interact", "Guild.invite", function(id)
     if not view.data.peer then exchange({op = "invite", player = peer.Player.id, requestId = 0}) end
 end)
 
-local records = {}
+local records, pageNumber, mineOnly = {}, 0, false
 net.receive("exchangeResult", function()
     local id = net.readUInt(32)
     if id == 0 then
         local reason = net.readString()
-        if reason ~= "" and view.menu == "inventory" then ui.send("invite", {reason = reason}) end
+        if reason ~= "" and view.menu == "inventory" then feedback(reason) end
         return
     end
     if id ~= pending then return end
@@ -182,7 +176,7 @@ net.receive("exchangeResult", function()
             local sold = net.readBool()
             table.insert(records, {id = key, kind = kind, price = price, mine = own, sold = sold})
         end
-        ui.send("ledger", {page = page, mine = mine, rows = records})
+        pageNumber, mineOnly = page, mine
         finish(id, true, "")
     else
         local ok = net.readBool()
@@ -193,8 +187,8 @@ net.receive("exchangeResult", function()
     snapshot()
 end)
 
-ui.receive("exchange", function(r)
-    if not begin(r, "action.result") then return end
+function handlers.exchange(r)
+    if not begin(r) then return end
     local op = r.op
     local id = r.requestId
     local item = findItem(r.itemId)
@@ -233,10 +227,10 @@ ui.receive("exchange", function(r)
         end
     end
     finish(id, false, "Check the amount or refresh the listing")
-end)
+end
 
-ui.receive("quest.track", function(r)
-    if not begin(r, "action.result") then return end
+function handlers.track(r)
+    if not begin(r) then return end
     for _, job in ipairs(shared.contracts) do
         if view.menu == "inventory" and r.key == job.key then
             net.start("trackQuest")
@@ -248,10 +242,10 @@ ui.receive("quest.track", function(r)
         end
     end
     finish(r.requestId, false, "Invalid quest")
-end)
+end
 
-ui.receive("workshop.make", function(r)
-    if not begin(r, "action.result") then return end
+function handlers.make(r)
+    if not begin(r) then return end
     local station = view.data.station
     local recipes = station == "inn" and shared.kitchen or r.salvage and shared.salvage or shared.forge
     for _, row in ipairs(recipes) do
@@ -264,4 +258,6 @@ ui.receive("workshop.make", function(r)
         end
     end
     finish(r.requestId, false, "Recipe unavailable")
-end)
+end
+
+shared.buildMarket(menus,request,function() return records,pageNumber,mineOnly end)

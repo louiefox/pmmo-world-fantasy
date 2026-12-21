@@ -1,6 +1,6 @@
 hook.Add("Update", "Workshop.offer", function()
     if view.menu == "workshop" and (not view.data.station or view.player.hp <= 0) then
-        ui.send("menu", {name = ""})
+        ui.closeMenu(shared.workshop)
     end
     if not view.data.station then return end
     for _, station in ipairs(ecs.query({"Position", "Object", "Station"})) do
@@ -13,10 +13,6 @@ end)
 hook.Add("Interact", "Workshop.open", function(id)
     local station = ecs.find(id)
     if station.Station and station.Object.prefab == view.data.station then
-        ui.send("menu", {name = "workshop"})
+        ui.openMenu(shared.workshop)
     end
-end)
-
-ui.receive("screen.ready", function()
-    ui.send("recipes", {forge = shared.forge, inn = shared.kitchen, salvage = shared.salvage})
 end)
