@@ -1,55 +1,46 @@
 -- Workshop, quests, trade and auction share the satchel's request sequence.
 local px = ui.px
 local function build(menus,request,ledger)
-    local accent="#e7c38a"
+    local design=shared.design
+    local kit,c,money=design.kit,design.colors,design.wallet
     local button, text, row = menus.button, menus.text, menus.row
-    local workshop = menus.section("workshop","WORKSHOP")
+    local workshop = menus.section("workshop","Workshop")
     menus.workshop = workshop
     shared.workshop = workshop.root
     local salvage, review = false,nil
-    button(workshop.tabs,"Craft",function() salvage=false review=nil end)
+    local craft=button(workshop.tabs,"Craft",function() salvage=false review=nil end)
     local breaking = button(workshop.tabs,"Salvage",function() salvage=true review=nil end)
-    local function money(parent)
-        local box=row(parent)
-        box.gap=px(5)
-        local coins={}
-        for _,color in ipairs({"#ffda67","#d4e1f0","#e38a57"}) do
-            local coin=row(box)
-            coin.gap=px(3)
-            table.insert(coins,{box=coin,count=text(coin,"",color)})
-            ui.image(coin,{image="crown_coin",width=px(17),height=px(17),color=color})
-        end
-        return function(total)
-            box.visible=total~=nil
-            if not total then return end
-            for i,n in ipairs({math.floor(total/10000),math.floor(total/100)%100,total%100}) do
-                coins[i].box.visible=n>0 or (total==0 and i==3)
-                coins[i].count.text=tostring(n)
-            end
-        end
-    end
+    local noSalvage=text(workshop.content,"No stowed equipment to salvage.",c.muted)
     local function entries(parent,items,rows,describe,press)
         for i,it in ipairs(items) do
             local r=rows[i]
             if not r then
-                local b=ui.button(parent,{padding=px(6),gap=px(12),alignItems="center",borderWidth=px(1),
-                    borderColor="#82745a",backgroundColor="#2c3530",hoverColor="#405449"})
-                local icon=ui.image(b,{width=px(36),height=px(36)})
-                local c=text(b,"")
-                c.flexGrow=1
-                r={b=b,c=c,icon=icon,price=it.price and money(b),action=text(b,"",accent)}
+                local b=kit.button(parent,{padding=px(10),gap=px(12),transition=0.12})
+                local icon=ui.image(b,{width=px(40),height=px(40)})
+                local info=ui.node(b,{flexGrow=1,flexShrink=1,minWidth=px(0),gap=px(4),flexDirection="column"})
+                r={b=b,info=info,title=text(info,"",c.paper,15),detail=text(info,"",c.muted,13),
+                    icon=icon,price=it.price and money(info),action=text(b,"",c.mint)}
+                r.action.flexShrink=0
                 rows[i]=r
             end
-            local title,key,action,disabled=describe(it)
-            if r.price then r.price(it.price) end
+            local title,key,action,disabled,detail=describe(it)
+            if r.price then
+                local narrow=view.width<520
+                r.info.flexDirection=narrow and "column" or "row"
+                r.info.alignItems=narrow and "start" or "center"
+                r.info.justifyContent="spaceBetween"
+                r.price(it.price)
+            end
             r.b.enabled=not disabled
-            r.action.color=disabled and "#928a77" or accent
+            r.action.color=disabled and c.dim or c.mint
+            r.b.selected=review==it.id
+            r.detail.text,r.detail.visible=detail or "",detail~=nil
             local item=view.attachments[it.kind or it.id]
             r.icon.visible=item~=nil and item.model~=nil
             if r.icon.visible then r.icon.image="model_"..item.model end
             r.action.text=action
             r.b.visible=true
-            r.c.text,r.b.label=title,title
+            r.title.text,r.b.label=title,action.."  "..title
             if r.key~=key then
                 r.key=key
                 r.b.onPress=function() press(it) end
@@ -64,10 +55,10 @@ local function build(menus,request,ledger)
     local tabs=menus.pack.tabs
     local pack=menus.pack.content
     local function page()
-        return ui.node(menus.pack.root,{gap=px(10),flexDirection="column",visible=false})
+        return ui.node(menus.pack.body,{gap=px(10),flexDirection="column",visible=false})
     end
     local contracts,auction=page(),page()
-    local trade=ui.node(menus.pack.columns,{width=px(242),maxWidth=ui.percent(100),gap=px(8),flexDirection="column"})
+    local trade=kit.node(menus.pack.columns,{width=px(242),maxWidth=ui.percent(100)},"card")
     local pages={pack,contracts,auction}
     local switches={}
     local function show(target)
@@ -75,7 +66,7 @@ local function build(menus,request,ledger)
         menus.reset()
         for i,p in ipairs(pages) do
             p.visible=p==target
-            switches[i].borderColor=p==target and accent or "#82745a"
+            switches[i].selected=p==target
         end
     end
     local function browse(page,mine)
@@ -92,16 +83,16 @@ local function build(menus,request,ledger)
     contracts.flexDirection,contracts.flexWrap,contracts.justifyContent="row","wrap","center"
     local daily,weekly
     for i,title in ipairs({"Daily","Weekly"}) do
-        local col=ui.node(contracts,{flexDirection="column",width=px(290),maxWidth=ui.percent(100),gap=px(10)})
+        local col=ui.node(contracts,{flexDirection="column",width=px(326),maxWidth=ui.percent(100),gap=px(10)})
         menus.heading(col,title,24)
         if i==1 then daily=col else weekly=col end
     end
     for i,q in ipairs(shared.contracts) do
-        local box=ui.node(q.weekly and weekly or daily,{flexDirection="column",padding=px(14),gap=px(8),backgroundColor="#2c3530"})
+        local box=kit.node(q.weekly and weekly or daily,{},"card")
         local line=row(box)
-        text(line,q.title).flexGrow=1
-        local count=text(line,"",accent)
-        local meter=ui.meter(box,{height=px(8),maximum=q.goal,color=accent,backgroundColor="#111511"})
+        text(line,q.title,c.paper,16).flexGrow=1
+        local count=text(line,"",c.mint)
+        local meter=design.progress(box,q.goal,6)
         local actions=row(box)
         money(actions)(q.reward)
         actions.justifyContent="spaceBetween"
@@ -109,8 +100,8 @@ local function build(menus,request,ledger)
         quests[i]={count=count,meter=meter,button=b,caption=t}
     end
     local function numeric(parent,label)
-        local field=ui.field(parent,{text="",inputMode="numeric",placeholder="Copper",maxLength=10,width=px(120),height=px(30),label=label,padding=px(5),fontSize=16,
-            borderColor="#82745a",borderWidth=px(1),backgroundColor="#2c3530",overflow="hidden"})
+        local field=kit.field(parent,{text="",inputMode="numeric",placeholder="Copper",maxLength=10,
+            width=px(112),label=label,overflow="hidden"})
         field.onChange=function(value)
             review=nil
             local n=tonumber(value)
@@ -119,7 +110,7 @@ local function build(menus,request,ledger)
         return field
     end
     local listing=row(menus.pack.actions)
-    listing.flexWrap="nowrap"
+    listing.maxWidth=ui.percent(100)
     local price=numeric(listing,"Copper")
     local post,postText=button(listing,"List item",function()
         local it=menus.selected()
@@ -127,6 +118,7 @@ local function build(menus,request,ledger)
         local amount=tonumber(price.text) or 0
         if amount<1 then
             menus.pack.feedback.text="Enter a whole price in copper."
+            menus.pack.feedback.visible=true
         elseif review~=it.id then
             review=it.id
         else
@@ -136,26 +128,26 @@ local function build(menus,request,ledger)
     end)
     local total=money(menus.pack.actions)
     local nav=row(auction)
-    button(nav,"Public",function() browse(0,false) end)
-    button(nav,"My listings",function() browse(0,true) end)
+    local public=button(nav,"Public",function() browse(0,false) end)
+    local own=button(nav,"My listings",function() browse(0,true) end)
     local function go(delta)
         local _,page,mine=ledger()
         browse(page+delta,mine)
     end
     button(nav,"Refresh",function() go(0) end)
-    local prev=button(nav,"‹",function() go(-1) end)
+    local prev=button(nav,"Prev",function() go(-1) end)
     local current=text(nav,"")
-    local nextPage=button(nav,"›",function() go(1) end)
-    local empty=text(auction,"")
+    local nextPage=button(nav,"Next",function() go(1) end)
+    local empty=text(auction,"",c.muted)
     local partner=menus.heading(trade,"",22)
-    local invitation=text(trade,"Waiting for a reply…")
+    local invitation=text(trade,"Waiting for a reply…",c.muted)
     local deal=ui.node(trade,{flexDirection="column",gap=px(7)})
     menus.heading(deal,"Their offer")
     local asking=money(deal)
-    local theirs=text(deal,"")
+    local theirs=text(deal,"",c.muted)
     menus.heading(deal,"Your offer")
     local paid=money(deal)
-    local ours=text(deal,"")
+    local ours=text(deal,"",c.muted)
     local amounts=row(deal)
     local payment=numeric(amounts,"Copper")
     local function act(op)
@@ -164,7 +156,7 @@ local function build(menus,request,ledger)
     end
     button(amounts,"Set",function() act("amount") end)
     local offer=button(deal,"Add / remove selection",function() act("item") end)
-    local status=text(deal,"")
+    local status=text(deal,"",c.mint)
     local confirm,confirmText=button(deal,"Confirm trade",function() act("confirm") end)
     local accept=button(trade,"Accept trade",function() act("accept") end)
     button(trade,"Cancel trade",function() act("cancel") end)
@@ -181,6 +173,7 @@ local function build(menus,request,ledger)
             workshop.tabs.visible=not inn
             breaking.visible=not inn
             if inn then salvage=false end
+            craft.selected,breaking.selected=not salvage,salvage
             local counts,gear=view.profile.counts or {},view.equipped or {}
             local function available(recipe)
                 return (counts[recipe.id] or 0)-(gear[recipe.slot]==recipe.id and 1 or 0)
@@ -193,20 +186,22 @@ local function build(menus,request,ledger)
                 end
             end
             local _,_,_,pending=ledger()
+            noSalvage.visible=salvage and #list==0
             entries(workshop.content,list,recipes,function(r)
                 local key=tostring(salvage)..r.id
                 if salvage then
                     local protected=r.id=="sword" and (counts.sword or 0)<=1
-                    return r.label.." ×"..available(r).."     Yield   1 "..r.yieldKind,key,
-                        protected and "Protected" or review==r.id and "Confirm" or "Salvage",protected or pending
+                    return r.label.." ×"..available(r),key,
+                        protected and "Protected" or review==r.id and "Confirm" or "Salvage",protected or pending,
+                        "Yields 1 "..r.yieldKind
                 end
                 local function cost(id,n)
-                    return id.." "..(counts[id] or 0).."/"..n
+                    return ((view.attachments[id] or {}).name or id).."  "..(counts[id] or 0).."/"..n
                 end
                 local detail=cost(r.material,r.amount)
                 if r.secondary then detail=detail.."   ·   "..cost(r.secondary,r.extra) end
                 local ready=(counts[r.material] or 0)>=r.amount and (not r.secondary or (counts[r.secondary] or 0)>=r.extra)
-                return r.label.."     "..detail,key,inn and "Cook" or "Craft",not ready or pending
+                return r.label,key,inn and "Cook" or "Craft",not ready or pending,detail
             end,function(r)
                 if salvage and review~=r.id then review=r.id return end
                 review=nil
@@ -214,7 +209,7 @@ local function build(menus,request,ledger)
             end)
         elseif view.menu=="inventory" then
             local s=view.saved
-            purse((s.gold or 0)*10000+(s.silver or 0)*100+(s.copper or 0))
+            purse(design.balance(s))
             local records,p,mine,pending=ledger()
             local item=menus.selected()
             local selected=item and item.id
@@ -228,12 +223,14 @@ local function build(menus,request,ledger)
                 tab.visible,tab.enabled=not trading,not pending
             end
             trade.visible=trading
+            menus.pack.title.visible=trading or view.width>=800
+            menus.pack.title.text=trading and "Trade" or "Satchel"
             menus.pack.root.width=px(trading and 1182 or 922)
             listing.visible=not trading and item~=nil and (item.slot=="pack" or item.slot=="pockets")
             if not listing.visible then total(nil) else
                 post.enabled=not pending
                 postText.text=review==item.id and "Confirm listing" or "List item"
-                post.label=postText.text
+                post.label,post.selected=postText.text,review==item.id
                 total(review==item.id and tonumber(price.text) or nil)
             end
             if contracts.visible then
@@ -244,8 +241,10 @@ local function build(menus,request,ledger)
                     job.button.enabled=not pending and count<q.goal
                     job.caption.text=count>=q.goal and "Complete" or s["track_"..q.key]==false and "Track" or "Untrack"
                     job.button.label=job.caption.text
+                    job.button.selected=count<q.goal and s["track_"..q.key]~=false
                 end
             elseif auction.visible then
+                public.selected,own.selected=not mine,mine
                 nav.enabled=not pending
                 prev.enabled,nextPage.enabled=p>0,records~=nil and #records>0
                 current.text="Page "..(p+1)
@@ -254,7 +253,8 @@ local function build(menus,request,ledger)
                 entries(auction,records or {},offers,function(r)
                     local op=r.sold and "collect" or r.mine and "reclaim" or "buy"
                     local data=view.attachments[r.kind]
-                    return data and data.name or r.kind,op..":"..r.id..":"..r.price,review==r.id and "Confirm" or op,pending
+                    local action=string.upper(string.sub(op,1,1))..string.sub(op,2)
+                    return data and data.name or r.kind,op..":"..r.id..":"..r.price,review==r.id and "Confirm" or action,pending
                 end,function(r)
                     if review~=r.id then review=r.id return end
                     review=nil
@@ -279,11 +279,13 @@ local function build(menus,request,ledger)
                             if d["item"..i]==it.id then table.insert(outgoing,name(it.kind)) end
                         end
                     end
-                    theirs.text,ours.text=table.concat(incoming,"\n"),table.concat(outgoing,"\n")
+                    theirs.text=#incoming>0 and table.concat(incoming,"\n") or "No items offered"
+                    ours.text=#outgoing>0 and table.concat(outgoing,"\n") or "No items offered"
                     offer.enabled=item~=nil
                     status.text=d.accepted and "Partner confirmed" or "Awaiting partner"
                     confirm.enabled=not d.confirmed
                     confirmText.text=d.confirmed and "Confirmed" or "Confirm trade"
+                    confirm.label,confirm.selected=confirmText.text,d.confirmed==true
                 end
             end
         end

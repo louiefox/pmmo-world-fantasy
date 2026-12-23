@@ -2,9 +2,10 @@ local pending = nil
 local latest = 0
 local handlers, menus = {}, nil
 local function feedback(message)
-    menus.pack.feedback.text = message
-    menus.loot.feedback.text = message
-    if menus.workshop then menus.workshop.feedback.text = message end
+    for _,section in ipairs({menus.pack,menus.loot,menus.workshop}) do
+        section.feedback.text = message
+        section.feedback.visible = message ~= ""
+    end
 end
 local function request(action, data)
     if pending then return end
@@ -20,7 +21,8 @@ local function finish(id, ok, reason)
     if pending ~= id then return end
     pending = nil
     world.cancel("Gear.timeout")
-    feedback(reason ~= "" and reason or ok and "Confirmed" or "Rejected")
+    if reason == "" then reason = ok and "Confirmed" or "Rejected" end
+    feedback(reason or "")
     if ok then menus.reset() end
 end
 
@@ -49,8 +51,10 @@ local function open()
     ui.openMenu(menus.pack.root)
     if view.menu == "inventory" then ui.storage() end
 end
+local c = shared.design.colors
 menus = ui.inventory({
-    title="", background="#111511eb", accent="#e7c38a", edge="#82745a", tile="#2c3530", paper="#fff5dd",
+    title="Satchel", theme=shared.design.kit, scroll=true, tooltips=true,
+    accent=c.gold, edge=c.edge, tile=c.tile, paper=c.paper,
     equipment={chestplate={0,0},leggings={0,2},boots={4,2},gloves={4,0},main={1,3},backpack={2,3},shield={3,3}},
     request=request, feedback=feedback, open=open,
     trading=function() return view.data.peer~=nil end,
@@ -181,7 +185,7 @@ net.receive("exchangeResult", function()
             table.insert(records, {id = key, kind = kind, price = price, mine = own, sold = sold})
         end
         pageNumber, mineOnly = page, mine
-        finish(id, true, "")
+        finish(id, true)
     else
         local ok = net.readBool()
         local reason = net.readString()
@@ -266,3 +270,9 @@ function handlers.make(r)
 end
 
 shared.buildMarket(menus,request,function() return records,pageNumber,mineOnly,pending~=nil end)
+for _,section in ipairs({menus.pack,menus.loot,menus.workshop}) do
+    section.header.flexWrap="nowrap"
+    section.tabs.minWidth=ui.px(0)
+    shared.design.divider(section.divider)
+end
+feedback("")

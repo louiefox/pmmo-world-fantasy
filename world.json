@@ -93,6 +93,7 @@
     "scripts/server/hunts.luau",
     "scripts/shared/contracts.luau",
     "scripts/server/commerce.luau",
+    "scripts/client/design.luau",
     "scripts/client/satchel.luau",
     "scripts/client/hud.luau",
     "scripts/client/minimap.luau",

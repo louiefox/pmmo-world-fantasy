@@ -1,24 +1,29 @@
 local px,pct=ui.px,ui.percent
-local box=ui.node(ui.hud(),{positionType="absolute",right=px(16),top=px(16),backgroundColor="#1d2924",
-    borderRadius=pct(50),overflow="hidden"})
+local design=shared.design
+local c=design.colors
+local box=ui.node(ui.hud(),{positionType="absolute",right=px(16),top=px(16),
+    backgroundGradient={kind="radial",stops={{color="#253f48"},{color=c.ink}}},
+    borderRadius=pct(50),overflow="hidden",mask="circle",boxShadow=true,boxShadowBlur=px(16),
+    boxShadowY=px(4),boxShadowColor="#030a1280"})
 local grid={}
 for i=1,6 do
     local function line()
-        return ui.node(box,{positionType="absolute",backgroundColor="#c5d8a421"})
+        return ui.node(box,{positionType="absolute",backgroundColor="#a3d4d51b"})
     end
     grid[i]={line(),line()}
 end
 local field=ui.node(box,{positionType="absolute",borderWidth=px(1),borderColor="#b19b6d"})
-local townArea=ui.node(box,{positionType="absolute",backgroundColor="#efcd93",borderRadius=pct(50)})
+local townArea=ui.node(box,{positionType="absolute",backgroundColor="#83dfcb22",borderWidth=px(1),
+    borderColor="#83dfcb66",borderRadius=pct(50)})
 local layer=ui.node(box,{positionType="absolute",width=pct(100),height=pct(100)})
 local icons={}
-local colors={inn="#efcd93",forge="#efcd93",portal="#ceaaff",npc="#cbeade",paw="#eb926d"}
+local colors={inn=c.gold,forge=c.gold,portal="#d5b6ff",npc=c.mint,paw="#ff9781"}
 local player=ui.image(box,{image="player_arrow",positionType="absolute",width=pct(12),height=pct(12),top=pct(44),left=pct(44)})
 ui.image(box,{image="compass",positionType="absolute",width=pct(100),height=pct(100)})
 local function map()
     box.visible=not view.menu and not view.hudHidden
     if not box.visible then return end
-    local size=math.clamp(math.min(view.width*0.24,view.height*0.32),104,210)
+    local size=design.mapSize()
     box.width,box.height=px(size),px(size)
     local x,z=view.player.x,view.player.z
     local limit=view.map.field_limit
