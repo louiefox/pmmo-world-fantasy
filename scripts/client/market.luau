@@ -61,8 +61,10 @@ local function build(menus,request,ledger)
     local trade=kit.node(menus.pack.columns,{width=px(242),maxWidth=ui.percent(100)},"card")
     local pages={pack,contracts,auction}
     local switches={}
+    local selling,saleId=false,nil
     local function show(target)
         review=nil
+        selling,saleId=false,nil
         menus.reset()
         for i,p in ipairs(pages) do
             p.visible=p==target
@@ -71,6 +73,7 @@ local function build(menus,request,ledger)
     end
     local function browse(page,mine)
         review=nil
+        selling,saleId=false,nil
         request("exchange",{op="browse",page=math.max(0,page),mine=mine})
     end
     for i,title in ipairs({"Inventory","Quests","Auction house"}) do
@@ -109,36 +112,65 @@ local function build(menus,request,ledger)
         end
         return field
     end
-    local listing=row(menus.pack.actions)
-    listing.maxWidth=ui.percent(100)
+    local nav=row(auction)
+    local public=button(nav,"Public",function() browse(0,false) end)
+    local own=button(nav,"My listings",function() browse(0,true) end)
+    local sell=button(nav,"Sell",function() selling,saleId,review=true,nil,nil end)
+    local paging=row(nav)
+    local sales=ui.node(auction,{flexDirection="column",gap=px(10)})
+    local stock={}
+    local listing=row(sales)
+    local saleName=text(listing,"",c.gold)
     local price=numeric(listing,"Copper")
     local post,postText=button(listing,"List item",function()
-        local it=menus.selected()
-        if not it then return end
+        if not saleId then return end
         local amount=tonumber(price.text) or 0
         if amount<1 then
             menus.pack.feedback.text="Enter a whole price in copper."
             menus.pack.feedback.visible=true
-        elseif review~=it.id then
-            review=it.id
+        elseif review~=saleId then
+            review=saleId
         else
             review=nil
-            request("exchange",{op="post",itemId=it.id,price=amount})
+            request("exchange",{op="post",itemId=saleId,price=amount})
         end
     end)
-    local total=money(menus.pack.actions)
-    local nav=row(auction)
-    local public=button(nav,"Public",function() browse(0,false) end)
-    local own=button(nav,"My listings",function() browse(0,true) end)
+    local total=money(listing)
     local function go(delta)
         local _,page,mine=ledger()
         browse(page+delta,mine)
     end
-    button(nav,"Refresh",function() go(0) end)
-    local prev=button(nav,"Prev",function() go(-1) end)
-    local current=text(nav,"")
-    local nextPage=button(nav,"Next",function() go(1) end)
+    button(paging,"Refresh",function() go(0) end)
+    local prev=button(paging,"Prev",function() go(-1) end)
+    local current=text(paging,"")
+    local nextPage=button(paging,"Next",function() go(1) end)
     local empty=text(auction,"",c.muted)
+    local results=ui.node(auction,{flexDirection="column",gap=px(10)})
+    local function updateSales(pending)
+        local items,selected={},nil
+        for _,it in ipairs(view.storage and view.storage.entries or {}) do
+            if it.slot=="pack" or it.slot=="pockets" then
+                table.insert(items,it)
+                if saleId==it.id then selected=it end
+            end
+        end
+        sales.enabled=not pending
+        empty.visible=#items==0
+        empty.text="No stowed items to list."
+        listing.visible=selected~=nil
+        if selected then
+            saleName.text=view.attachments[selected.kind].name
+            postText.text=review==saleId and "Confirm listing" or "List item"
+            post.label,post.selected=postText.text,review==saleId
+            total(review==saleId and tonumber(price.text) or nil)
+        end
+        entries(sales,items,stock,function(it)
+            return view.attachments[it.kind].name,it.id,saleId==it.id and "Selected" or "Select",pending
+        end,function(it)
+            saleId,review=it.id,nil
+            price.text=""
+        end)
+    end
     local partner=menus.heading(trade,"",22)
     local invitation=text(trade,"Waiting for a reply…",c.muted)
     local deal=ui.node(trade,{flexDirection="column",gap=px(7)})
@@ -164,7 +196,6 @@ local function build(menus,request,ledger)
         if name=="inventory" then show(pack) price.text,payment.text="","" end
         review,salvage=nil,false
     end)
-    local previousItem
     hook.Add("Present","Market.sync",function()
         local d=view.data
         if view.menu=="workshop" then
@@ -211,14 +242,9 @@ local function build(menus,request,ledger)
             local s=view.saved
             purse(design.balance(s))
             local records,p,mine,pending=ledger()
-            local item=menus.selected()
-            local selected=item and item.id
-            if previousItem~=selected then
-                previousItem,review=selected,nil
-                price.text=""
-            end
             local trading=d.peer~=nil
-            if trading and not pack.visible then show(pack) end
+            if trading and not pack.visible then show(pack)
+            elseif trading~=trade.visible then menus.reset() end
             for _,tab in ipairs(switches) do
                 tab.visible,tab.enabled=not trading,not pending
             end
@@ -226,13 +252,6 @@ local function build(menus,request,ledger)
             menus.pack.title.visible=trading or view.width>=800
             menus.pack.title.text=trading and "Trade" or "Satchel"
             menus.pack.root.width=px(trading and 1182 or 922)
-            listing.visible=not trading and item~=nil and (item.slot=="pack" or item.slot=="pockets")
-            if not listing.visible then total(nil) else
-                post.enabled=not pending
-                postText.text=review==item.id and "Confirm listing" or "List item"
-                post.label,post.selected=postText.text,review==item.id
-                total(review==item.id and tonumber(price.text) or nil)
-            end
             if contracts.visible then
                 for i,q in ipairs(shared.contracts) do
                     local job,count=quests[i],s[q.key] or 0
@@ -244,13 +263,15 @@ local function build(menus,request,ledger)
                     job.button.selected=count<q.goal and s["track_"..q.key]~=false
                 end
             elseif auction.visible then
-                public.selected,own.selected=not mine,mine
+                public.selected,own.selected,sell.selected=not selling and not mine,not selling and mine,selling
+                sales.visible,paging.visible,results.visible=selling,not selling,not selling
                 nav.enabled=not pending
+                if selling then updateSales(pending) return end
                 prev.enabled,nextPage.enabled=p>0,records~=nil and #records>0
                 current.text="Page "..(p+1)
                 empty.visible=not records or #records==0
                 empty.text=records and "No listings here." or pending and "Reading the ledger…" or "Refresh to see the latest listings."
-                entries(auction,records or {},offers,function(r)
+                entries(results,records or {},offers,function(r)
                     local op=r.sold and "collect" or r.mine and "reclaim" or "buy"
                     local data=view.attachments[r.kind]
                     local action=string.upper(string.sub(op,1,1))..string.sub(op,2)
@@ -281,7 +302,7 @@ local function build(menus,request,ledger)
                     end
                     theirs.text=#incoming>0 and table.concat(incoming,"\n") or "No items offered"
                     ours.text=#outgoing>0 and table.concat(outgoing,"\n") or "No items offered"
-                    offer.enabled=item~=nil
+                    offer.enabled=menus.selected()~=nil
                     status.text=d.accepted and "Partner confirmed" or "Awaiting partner"
                     confirm.enabled=not d.confirmed
                     confirmText.text=d.confirmed and "Confirmed" or "Confirm trade"

@@ -21,7 +21,7 @@ local function finish(id, ok, reason)
     if pending ~= id then return end
     pending = nil
     world.cancel("Gear.timeout")
-    if reason == "" then reason = ok and "Confirmed" or "Rejected" end
+    if reason == "" and not ok then reason = "Rejected" end
     feedback(reason or "")
     if ok then menus.reset() end
 end
@@ -32,7 +32,7 @@ local function begin(request)
     if not integer(id, 4294967295) or id <= latest or pending then return false end
     pending = id
     latest = id
-    feedback("Waiting for confirmation...")
+    feedback("")
     world.every("Gear.timeout", 5, function()
         if pending == id then
             feedback("Refreshing result...")
@@ -53,7 +53,8 @@ local function open()
 end
 local c = shared.design.colors
 menus = ui.inventory({
-    title="Satchel", theme=shared.design.kit, scroll=true, tooltips=true,
+    title="Satchel", theme=shared.design.kit, scroll=true, tooltips=true, dragOnly=true,
+    defaultRarity="common",
     accent=c.gold, edge=c.edge, tile=c.tile, paper=c.paper,
     equipment={chestplate={0,0},leggings={0,2},boots={4,2},gloves={4,0},main={1,3},backpack={2,3},shield={3,3}},
     request=request, feedback=feedback, open=open,
