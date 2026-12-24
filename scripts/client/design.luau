@@ -36,7 +36,7 @@ local kit = ui.theme({
     meter={transition=0.24, color=c.gold, trackColor=c.track},
 },{
     action={paddingX=px(10), paddingY=px(8), transition=0.12},
-    slot={borderRadius=px(5), dropColor="#286553", dragCursor="grabbing"},
+    slot={borderRadius=px(5), dropColor="#286553", dragCursor="grabbing", tooltipSide="right"},
     loot={transition=0.12},
     title={font="display", fontSize=24, color=c.gold},
     caption={fontSize=11, fontWeight=700, letterSpacing=px(1.5), color=c.muted},

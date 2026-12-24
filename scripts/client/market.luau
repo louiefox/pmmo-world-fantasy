@@ -54,13 +54,15 @@ local function build(menus,request,ledger)
     local recipes,offers,quests={},{},{}
     local tabs=menus.pack.tabs
     local pack=menus.pack.content
+    menus.pack.root.height=px(560)
+    menus.pack.body.flexGrow=1
     local function page()
         return ui.node(menus.pack.body,{gap=px(10),flexDirection="column",visible=false})
     end
     local contracts,auction=page(),page()
     local trade=kit.node(menus.pack.columns,{width=px(242),maxWidth=ui.percent(100)},"card")
     local pages={pack,contracts,auction}
-    local switches={}
+    local switches,tabIcons={},{}
     local selling,saleId=false,nil
     local function show(target)
         review=nil
@@ -69,6 +71,7 @@ local function build(menus,request,ledger)
         for i,p in ipairs(pages) do
             p.visible=p==target
             switches[i].selected=p==target
+            tabIcons[i].color=p==target and c.mint or c.gold
         end
     end
     local function browse(page,mine)
@@ -76,11 +79,15 @@ local function build(menus,request,ledger)
         selling,saleId=false,nil
         request("exchange",{op="browse",page=math.max(0,page),mine=mine})
     end
-    for i,title in ipairs({"Inventory","Quests","Auction house"}) do
-        switches[i]=button(tabs,title,function()
+    for i,tab in ipairs({{"Inventory","slot_pack"},{"Quests","quest_scroll"},{"Auction house","gavel"}}) do
+        local b=kit.button(tabs,{label=tab[1],gap=px(6),justifyContent="center"},"action")
+        switches[i]=b
+        tabIcons[i]=ui.image(b,{image=tab[2],width=px(18),height=px(18),color=c.gold})
+        text(b,tab[1])
+        b.onPress=function()
             show(pages[i])
             if pages[i]==auction then browse(0,false) end
-        end)
+        end
     end
     local purse=money(tabs)
     contracts.flexDirection,contracts.flexWrap,contracts.justifyContent="row","wrap","center"

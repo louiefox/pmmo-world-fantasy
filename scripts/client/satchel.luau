@@ -56,7 +56,19 @@ menus = ui.inventory({
     title="Satchel", theme=shared.design.kit, scroll=true, tooltips=true, dragOnly=true,
     defaultRarity="common",
     accent=c.gold, edge=c.edge, tile=c.tile, paper=c.paper,
-    equipment={chestplate={0,0},leggings={0,2},boots={4,2},gloves={4,0},main={1,3},backpack={2,3},shield={3,3}},
+    equipment={chestplate={0,0},gloves={0,1},leggings={0,2},boots={0,3},
+        main={4,0},shield={4,1.5},backpack={4,3}},
+    slotIcons={chestplate="slot_jacket",gloves="slot_gloves",leggings="slot_legs",boots="slot_boots",
+        main="slot_sword",shield="slot_shield",backpack="slot_pack"},
+    previewFooter=function(parent)
+        local px=ui.px
+        local bar=ui.node(parent,{alignItems="center",justifyContent="center",height=px(36),gap=px(7),
+            backgroundColor=c.ink,borderColor=c.edge,borderWidth=px(1),borderRadius=px(7)})
+        ui.image(bar,{image="slot_shield",width=px(17),height=px(17),color=c.gold})
+        shared.design.kit.text(bar,{text="Armor",color=c.muted})
+        local value=shared.design.kit.text(bar,{fontSize=17,fontWeight=700,color=c.gold})
+        return function(armor) value.text=tostring(armor) end
+    end,
     request=request, feedback=feedback, open=open,
     trading=function() return view.data.peer~=nil end,
 })
