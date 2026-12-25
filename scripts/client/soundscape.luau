@@ -37,7 +37,7 @@ local phrase=64
 local function note(clip,score,degree,volume,octave)
     local n=#score.scale
     local semitones=score.root+12*(math.floor(degree/n)+(octave or 0))+score.scale[degree%n+1]
-    audio.playAt(clip,nil,{volume=volume,pitch=2^(semitones/12)})
+    audio.playAt(clip,nil,{volume=volume,pitch=2^(semitones/12),channel="music"})
 end
 local function play(score)
     local beat=step%8
@@ -51,7 +51,7 @@ local function play(score)
         end
     end
     if score.drum and table.find(score.drum,beat+1) then
-        audio.playAt("inst_drum",nil,{volume=beat==0 and 0.24 or 0.14,pitch=beat==0 and 1 or 1.2})
+        audio.playAt("inst_drum",nil,{volume=beat==0 and 0.24 or 0.14,pitch=beat==0 and 1 or 1.2,channel="music"})
     end
     if score.harp and (beat==0 or math.random()<score.harp) then
         local shape={0,2,4,7,4,2,4,2}
@@ -70,7 +70,7 @@ end
 local function music(changed)
     local now=world.time()
     if changed then step,due=0,now+1.5 end
-    if view.saved.mute_music or now<due then return end
+    if now<due then return end
     local score=scores[area]
     if step>=phrase then
         step,due=0,now+math.random(8,18)
@@ -84,17 +84,16 @@ end
 local levels={}
 local fires
 local function ambience(dt)
-    local quiet=view.saved.mute_ambience
     for clip in pairs(beds[area]) do levels[clip]=levels[clip] or 0 end
     for clip,level in pairs(levels) do
-        local goal=not quiet and beds[area][clip] or 0
+        local goal=beds[area][clip] or 0
         level+=math.clamp(goal-level,-0.12*dt,0.12*dt)
         if goal==0 and level<0.002 then
             levels[clip]=nil
             audio.stop(clip,0.2)
         else
             levels[clip]=level
-            audio.playAt(clip,nil,{id=clip,loop=true,volume=level})
+            audio.playAt(clip,nil,{id=clip,loop=true,volume=level,channel="ambience"})
         end
     end
     if not fires then
@@ -106,9 +105,9 @@ local function ambience(dt)
         end
     end
     for i,fire in ipairs(fires) do
-        local near=not quiet and vec2.distanceXZ(fire.at,view.player)<16
+        local near=vec2.distanceXZ(fire.at,view.player)<16
         if near then
-            audio.playAt("amb_fire",fire.at,{id="fire"..i,loop=true,volume=0.5,reach=16})
+            audio.playAt("amb_fire",fire.at,{id="fire"..i,loop=true,volume=0.5,reach=16,channel="ambience"})
         elseif fire.on then
             audio.stop("fire"..i,0.3)
         end
@@ -122,8 +121,8 @@ local function around(low,high)
 end
 local function wildlife()
     world.after("Sound.wildlife",4+math.random()*8,wildlife)
-    if view.saved.mute_ambience or #calls[area]==0 then return end
-    audio.playAt(pick(calls[area]),around(8,18),{volume=0.3,reach=34,pitch=0.92+math.random()*0.16})
+    if #calls[area]==0 then return end
+    audio.playAt(pick(calls[area]),around(8,18),{volume=0.3,reach=34,channel="ambience",pitch=0.92+math.random()*0.16})
 end
 local function creatures()
     world.after("Sound.creatures",3+math.random()*5,creatures)

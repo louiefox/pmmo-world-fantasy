@@ -67,10 +67,3 @@ net.receive("mapOpened", function(_, player) finish(player, "map") end)
 net.receive("skipTutorial", function(_, player)
     if not player.session_blocked and current(player) then player:save("tutorial", 0) end
 end)
-
-local settings = {mute_music = true, mute_ambience = true}
-net.receive("setting", function(_, player)
-    local key = net.readString()
-    local value = net.readBool()
-    if settings[key] and not player.session_blocked then player:save(key, value) end
-end)

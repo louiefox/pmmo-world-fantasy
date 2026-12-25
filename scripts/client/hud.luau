@@ -55,7 +55,7 @@ end
 local jerky=shortcut("H","model_jerky","#ffffff")
 local portions=label(jerky,16)
 portions.positionType,portions.right,portions.bottom="absolute",px(5),px(2)
-shortcut("N","map",c.title)
+shortcut("M","map",c.title)
 shortcut("Tab","slot_pack",c.title)
 
 local tracked=ui.node(root,{positionType="absolute",right=px(20),gap=px(10),flexDirection="column"})

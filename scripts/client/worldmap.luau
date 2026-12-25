@@ -55,28 +55,13 @@ for i,job in ipairs(shared.contracts) do
     kit.text(lines,{text=job.title,fontSize=16})
     jobs[i]={row=row,status=kit.text(lines,{fontSize=13,color=c.muted})}
 end
-heading("Sound").marginTop=px(8)
-local switches={}
-local function switch(key,caption)
-    local b=kit.button(list,{label=caption,height=px(38),flexShrink=0},"action")
-    local label=kit.text(b,{text=caption})
-    b.onPress=function()
-        net.start("setting")
-        net.writeString(key)
-        net.writeBool(not view.saved[key])
-        net.send()
-    end
-    switches[key]={caption=caption,label=label}
-end
-switch("mute_music","Music")
-switch("mute_ambience","Ambience")
 
 hook.Add("Input","Map.toggle",function(key,down)
-    if key~="N" or not down then return end
+    if key~="M" or not down then return end
     if view.menu=="map" then
         close()
     elseif not view.menu and view.player.hp>0 then
-        ui.openMenu(root,{"N"})
+        ui.openMenu(root,{"M"})
         if view.menu=="map" then
             net.start("mapOpened")
             net.send()
@@ -149,5 +134,4 @@ hook.Add("Present","Map.contents",function()
             or n.."/"..job.goal.."   "..titleOf(job.kind)
         jobs[i].row.opacity=done and 0.5 or 1
     end
-    for key,s in pairs(switches) do s.label.text=s.caption..(view.saved[key] and ": off" or ": on") end
 end)
