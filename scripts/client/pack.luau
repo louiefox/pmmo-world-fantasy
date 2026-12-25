@@ -74,10 +74,12 @@ function shared.buildPack(request,open)
     end
     local function reset()
         picked,rotated,hover=nil,false,nil
+        input.touch("R")
     end
     local function select(item,x,y)
         picked,rotated=item.id,item.rotated==true
         grabX,grabY=x and x-item.x or 0,y and y-item.y or 0
+        if not trading() then input.touch("R","Rotate") end
     end
     local function dimensions(item,r)
         local size=info(item).size or {1,1}
