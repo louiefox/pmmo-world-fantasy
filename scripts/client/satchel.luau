@@ -48,36 +48,16 @@ end
 
 local function open()
     if view.player.hp <= 0 then return end
-    ui.openMenu(menus.pack.root)
+    ui.openMenu(menus.pack.root,{"R"})
     if view.menu == "inventory" then ui.storage() end
 end
-local c = shared.design.colors
-menus = ui.inventory({
-    title="Satchel", theme=shared.design.kit, scroll=true, tooltips=true, dragOnly=true,
-    defaultRarity="common",
-    accent=c.gold, edge=c.edge, tile=c.tile, paper=c.paper,
-    equipment={chestplate={0,0},gloves={0,1},leggings={0,2},boots={0,3},
-        main={4,0},shield={4,1.5},backpack={4,3}},
-    slotIcons={chestplate="slot_jacket",gloves="slot_gloves",leggings="slot_legs",boots="slot_boots",
-        main="slot_sword",shield="slot_shield",backpack="slot_pack"},
-    previewFooter=function(parent)
-        local px=ui.px
-        local bar=ui.node(parent,{alignItems="center",justifyContent="center",height=px(36),gap=px(7),
-            backgroundColor=c.ink,borderColor=c.edge,borderWidth=px(1),borderRadius=px(7)})
-        ui.image(bar,{image="slot_shield",width=px(17),height=px(17),color=c.gold})
-        shared.design.kit.text(bar,{text="Armor",color=c.muted})
-        local value=shared.design.kit.text(bar,{fontSize=17,fontWeight=700,color=c.gold})
-        return function(armor) value.text=tostring(armor) end
-    end,
-    request=request, feedback=feedback, open=open,
-    trading=function() return view.data.peer~=nil end,
-})
+menus = shared.buildPack(request,open)
 hook.Add("Input", "Gear.open", function(key, down)
     if key == "Tab" and down then open() end
     if key == "F" and down and view.menu == "loot" then request("loot",{id="all"}) end
     if key == "R" and down and view.menu == "inventory" then menus.rotate() end
 end)
-hook.Add("Loot", "Gear.loot", function() ui.openMenu(menus.loot.root) end)
+hook.Add("Loot", "Gear.loot", function(container) menus.openLoot(container) end)
 hook.Add("MenuChanged", "Gear.reset", function()
     menus.reset()
     if not pending then feedback("") end
@@ -116,13 +96,14 @@ end
 
 function handlers.loot(r)
     if not begin(r) then return end
-    if view.menu ~= "loot" or not view.loot or not view.storage or view.storage.id <= 0 or type(r.id) ~= "string" then
+    local items = view.storage and view.storage.external
+    if view.menu ~= "loot" or not items or type(r.id) ~= "string" then
         finish(r.requestId, false, "Container unavailable")
         return
     end
     local found = r.id == "all"
-    for _, item in ipairs(view.loot.entries) do
-        if item.id == r.id then found = true end
+    for _, item in ipairs(items) do
+        if tostring(item.id) == r.id then found = true end
     end
     if not found then
         finish(r.requestId, false, "Container unavailable")
