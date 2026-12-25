@@ -1,54 +1,67 @@
 -- Satchel and loot menus. The satchel script owns requests and their receipts.
 local px,pct=ui.px,ui.percent
-local positions={chestplate={0,0},gloves={0,1},leggings={0,2},boots={0,3},
-    main={4,0},shield={4,1.5},backpack={4,3}}
+-- Slot positions as fractions of a gear slot.
+local positions={chestplate={0,0},leggings={0,1.33},gloves={3.57,0},boots={3.57,1.33},
+    main={0.6,4.29},backpack={1.79,4.29},shield={2.98,4.29}}
 local icons={chestplate="slot_jacket",gloves="slot_gloves",leggings="slot_legs",boots="slot_boots",
     main="slot_sword",shield="slot_shield",backpack="slot_pack"}
-local packWidth=966
-local rarity={common={"#233442","#9aaebb"},uncommon={"#254736","#78bf88"},
-    rare={"#24496f","#6ca2f2"},epic={"#563679","#be92e7"}}
-for tier,colors in pairs(rarity) do
-    colors.title=tier:gsub("^%l",string.upper)
-    colors.glow={kind="radial",stops={{color=colors[2].."70"},{color=colors[2].."08"}}}
-end
+local packWidth,packHeight=1080,600
 
 function shared.buildPack(request,open)
-    local kit,c=shared.design.kit,shared.design.colors
-    local accent,edge,tile,paper=c.gold,c.edge,c.tile,c.paper
+    local design=shared.design
+    local kit,c,rarity=design.kit,design.colors,design.rarity
+    local accent,paper=c.bronze,c.paper
     local function row(parent)
         return ui.node(parent,{gap=px(9),alignItems="center",flexWrap="wrap"})
     end
     local function text(parent,caption,color,size)
-        return ui.text(parent,{text=caption or "",fontSize=size or 14,color=color or paper,flexShrink=1})
+        return kit.text(parent,{text=caption or "",fontSize=size,color=color})
     end
     local function heading(parent,title,size)
-        local t=text(parent,title,accent,size or 19)
+        local t=text(parent,title,c.title,size or 20)
         t.font="display"
         return t
     end
     local function button(parent,title,press)
-        local b=kit.button(parent,{alignItems="center",justifyContent="center",label=title},"action")
+        local b=kit.button(parent,{label=title},"action")
         local caption=text(b,title)
         b.onPress=press
         return b,caption
     end
     local function section(name,title,width)
-        local root=kit.menu(name,{width=px(width or 640),maxWidth=pct(97),maxHeight=pct(96),padding=px(20),gap=px(12),
+        local root=kit.menu(name,{width=px(width or 640),maxWidth=pct(97),maxHeight=pct(96),padding=px(24),
             flexDirection="column"})
+        design.slab(root)
         local header=row(root)
-        local label=heading(header,title,24)
+        header.flexWrap,header.minHeight,header.flexShrink,header.gap="nowrap",px(48),0,px(18)
+        local label=heading(header,title,26)
         local tabs=row(header)
-        tabs.flexGrow,tabs.flexShrink=1,1
+        tabs.flexGrow,tabs.flexShrink,tabs.minWidth=1,1,px(0)
         root.onBack=function() ui.closeMenu(root) end
-        button(header,"Close",root.onBack)
-        local divider=ui.node(root,{height=px(1),backgroundColor=edge})
-        local body=kit.scroll(root,{flexShrink=1,minHeight=px(0),flexDirection="column"})
-        local content=ui.node(body,{width=pct(100),gap=px(6),flexDirection="column"})
-        return {root=root,header=header,title=label,tabs=tabs,divider=divider,
-            body=body,content=content,feedback=text(root,"",accent)}
+        design.iconButton(header,"close","Close",root.onBack,17)
+        ui.node(root,{height=px(1),flexShrink=0,backgroundColor=c.line})
+        local body=kit.scroll(root,{flexShrink=1,minHeight=px(0),marginTop=px(20),flexDirection="column"})
+        local content=ui.node(body,{width=pct(100),gap=px(8),flexDirection="column"})
+        local feedback=text(root,"",c.title)
+        feedback.marginTop,feedback.flexShrink=px(10),0
+        return {root=root,header=header,title=label,tabs=tabs,body=body,content=content,feedback=feedback}
+    end
+    -- An item's picture on its rarity background. Call the result with a kind to change it.
+    local function picture(parent,size)
+        local box=ui.node(parent,{width=px(size),height=px(size),flexShrink=0,alignItems="center",
+            justifyContent="center",borderWidth=px(1)})
+        local icon=ui.image(box,{width=pct(86),height=pct(86)})
+        return function(kind)
+            local data=view.attachments[kind] or {}
+            local colors=rarity[data.rarity or "common"]
+            box.borderColor,box.backgroundGradient=colors.edge,colors.glow
+            icon.visible=data.model~=nil
+            icon.image="model_"..(data.model or kind)
+            return data.name or kind,colors
+        end,box
     end
     local pack=section("inventory","Satchel",packWidth)
-    local loot=section("loot","Loot",440)
+    local loot=section("loot","Loot",500)
     local picked,rotated,hover
     local grabX,grabY=0,0
     local function trading() return view.data.peer~=nil end
@@ -87,26 +100,24 @@ function shared.buildPack(request,open)
     end
     local waiting=text(pack.content,"Opening pack…")
     local columns=row(pack.content)
-    columns.justifyContent,columns.alignItems,columns.gap="center","start",px(18)
+    columns.justifyContent,columns.alignItems,columns.gap="center","start",px(48)
     pack.columns=columns
-    local equipment=ui.node(columns,{flexDirection="column",gap=px(5)})
-    local preview=ui.node(equipment,{positionType="absolute",flexDirection="column",gap=px(5)})
-    kit.portrait(preview,{width=pct(100),height=px(0),flexGrow=1,label="Drag to rotate character"})
-    local footer=ui.node(preview,{alignItems="center",justifyContent="center",height=px(36),gap=px(7),
-        backgroundColor=c.ink,borderColor=edge,borderWidth=px(1),borderRadius=px(7)})
-    ui.image(footer,{image="slot_shield",width=px(17),height=px(17),color=accent})
-    kit.text(footer,{text="Armor",color=c.muted})
-    local armour=kit.text(footer,{fontSize=17,fontWeight=700,color=accent})
-    local bags=ui.node(columns,{flexDirection="column",gap=px(9)})
-    local function storagePanel(title,slot)
-        local box=ui.node(bags,{flexDirection="column",gap=px(5)})
-        heading(box,title)
+    local equipment=ui.node(columns,{flexShrink=0})
+    local portrait=kit.portrait(equipment,{positionType="absolute",label="Drag to rotate character"})
+    local protection=ui.node(equipment,{positionType="absolute",alignItems="center",justifyContent="center",gap=px(6)})
+    ui.image(protection,{image="slot_shield",width=px(24),height=px(24),color=accent})
+    local armour=kit.text(protection,{},"title")
+    local bags=ui.node(columns,{flexDirection="column",gap=px(18),flexShrink=0})
+    local function storagePanel(slot)
+        local box=ui.node(bags,{flexDirection="column"})
         local grid=ui.node(box,{overflow="hidden"})
         local art=ui.node(box,{positionType="absolute",left=px(0),bottom=px(0)})
-        return {slot=slot,grid=grid,art=art,tiles={},items={},empty=text(box,"",paper,13)}
+        local items=ui.node(art,{positionType="absolute",width=pct(100),height=pct(100)})
+        local ghost=ui.node(art,{positionType="absolute",borderWidth=px(1),visible=false})
+        return {slot=slot,grid=grid,art=art,layer=items,ghost=ghost,tiles={},items={},empty=text(box,"",c.muted)}
     end
-    local pockets=storagePanel("Pockets","pockets")
-    local backpack=storagePanel("Backpack","pack")
+    local backpack=storagePanel("pack")
+    local pockets=storagePanel("pockets")
     backpack.empty.text="Equip a backpack to add space."
 
     local function artwork(parent)
@@ -125,37 +136,37 @@ function shared.buildPack(request,open)
         t.icon.image="model_"..(data.model or item.kind)
         t.icon.rotate=item.rotated and math.pi/2 or 0
     end
-    local function paint(b,item,equipped)
+    local function offered(item)
+        for i=1,6 do if view.data["item"..i]==item.id then return true end end
+        return false
+    end
+    -- Fill a tile with the item's rarity and mark a picked or offered item.
+    local function dressTile(node,item)
+        local colors=rarity[info(item).rarity or "common"]
+        local marked=trading() and (item.id==picked or offered(item))
+        node.borderColor=marked and accent or colors.edge
+        node.borderWidth=px(marked and 2 or 1)
+        return colors
+    end
+    local function describe(b,item,equipped)
         local data=item and info(item)
         local colors=data and rarity[data.rarity or "common"]
-        local active=item and item.id==picked
-        b.backgroundColor=colors and colors[1] or tile
-        b.borderColor=active and accent or colors and colors[2] or edge
-        local border=(active or colors) and 2 or 1
         b.dragId=item and not trading() and not view.storage.locked and tostring(item.id) or ""
         b.retainFocus=not trading()
         b.dragType=data and data.slot or "item"
         b.dragImage=data and data.model and "model_"..data.model or ""
-        b.hoverBorderColor=equipped and item and accent or b.borderColor
         local armor=data and data.armor or 0
         b.tooltip=data and (data.name or item.kind) or equipped and b.label or ""
-        b.tooltipSubtitle=colors and colors.title or ""
-        b.tooltipAccent=colors and colors[2] or paper
+        b.tooltipSubtitle=colors and colors~=rarity.common and colors.name or ""
+        b.tooltipAccent=colors and colors.text or paper
         b.tooltipDetail=armor>0 and ("+"..armor.." Armor") or ""
         b.cursor=b.dragId~="" and "grab" or "pointer"
-        if item and trading() then
-            for i=1,6 do
-                if view.data["item"..i]==item.id then b.borderColor="#92c5b7" border=2 break end
-            end
-        end
-        b.borderWidth=px(border)
-        return border,colors
     end
     local gears={}
     local function gear(key)
         local box=ui.node(equipment,{positionType="absolute",alignItems="center",flexDirection="column"})
         local b=kit.button(box,{alignItems="center",justifyContent="center",accepts=key},"slot")
-        local empty=ui.image(b,{image=icons[key],color=paper,opacity=0.45,width=pct(64),height=pct(64)})
+        local empty=ui.image(b,{image=icons[key],color=paper,opacity=0.22,width=pct(52),height=pct(52)})
         local art=artwork(b)
         bindSource(b,function()
             for _,it in ipairs(view.storage.entries) do if it.slot==key then select(it) return end end
@@ -167,9 +178,11 @@ function shared.buildPack(request,open)
         return {box=box,b=b,empty=empty,art=art}
     end
     local function dress(layout,bySlot,width)
-        local protection=0
-        equipment.width,equipment.height=px(width*5),px(width*5)
-        preview.left,preview.top,preview.width,preview.height=px(width+9),px(0),px(width*3-18),px(width*5)
+        local total=0
+        equipment.width,equipment.height=px(width*4.57),px(width*5.29)
+        portrait.left,portrait.width,portrait.height=px(width+10),px(width*2.57-20),px(width*4.29-14)
+        protection.left,protection.top=px(width*3.57),px(width*2.75)
+        protection.width,protection.height=px(width),px(width)
         for _,key in ipairs(layout.slots) do
             if not gears[key] then gears[key]=gear(key) end
             local g,worn=gears[key],bySlot[key]
@@ -177,20 +190,22 @@ function shared.buildPack(request,open)
             label=string.upper(string.sub(label,1,1))..string.sub(label,2)
             g.empty.visible,g.art.box.visible=not worn,worn~=nil
             g.b.label=label..(worn and "   "..(info(worn).name or worn.kind) or "")
-            local border,colors=paint(g.b,worn,true)
+            describe(g.b,worn,true)
+            local colors=worn and dressTile(g.b,worn)
+            if not worn then g.b.borderColor,g.b.borderWidth=c.edge,px(1) end
             if g.colors~=colors then
                 g.b.backgroundGradient=colors and colors.glow or false
                 g.colors=colors
             end
             local pos=positions[key]
-            g.box.left,g.box.top=px(pos[1]*width),px(math.round(pos[2]*width*4/3))
+            g.box.left,g.box.top=px(math.round(pos[1]*width)),px(math.round(pos[2]*width))
             g.box.width,g.b.width,g.b.height=px(width),px(width),px(width)
             if worn then
-                draw(g.art,worn,0,0,width-2*border,width-2*border)
-                protection+=info(worn).armor or 0
+                draw(g.art,worn,0,0,width-2,width-2)
+                total+=info(worn).armor or 0
             end
         end
-        armour.text=tostring(protection)
+        armour.text=tostring(total)
     end
     -- Rotate the grabbed cell with the item so the preview and drop share an origin.
     local function placement(p,item,x,y)
@@ -235,9 +250,10 @@ function shared.buildPack(request,open)
     end
     local function grid(p,cols,rows,cell,entries)
         local size=cols*rows
+        local gap=3
         p.grid.visible,p.art.visible,p.empty.visible=size>0,size>0,size==0
-        p.art.width,p.art.height=px(cols*cell),px(rows*cell)
-        p.grid.width,p.grid.height=px(cols*cell),px(rows*cell)
+        p.art.width,p.art.height=px(cols*cell-gap),px(rows*cell-gap)
+        p.grid.width,p.grid.height=px(cols*cell-gap),px(rows*cell-gap)
         local occupants={}
         p.cols,p.rows,p.occupants=cols,rows,occupants
         local count=0
@@ -249,16 +265,17 @@ function shared.buildPack(request,open)
                 end
                 count+=1
                 if not p.items[count] then
-                    p.items[count]=artwork(p.art)
-                    local box=p.items[count].box
-                    box.outlineColor,box.borderRadius=accent,px(4)
+                    p.items[count]=artwork(p.layer)
                 end
                 local art=p.items[count]
-                draw(art,item,item.x*cell+1,item.y*cell+1,w*cell-2,h*cell-2)
+                draw(art,item,item.x*cell,item.y*cell,w*cell-gap,h*cell-gap)
+                local colors=dressTile(art.box,item)
+                if art.colors~=colors then art.box.backgroundGradient,art.colors=colors.glow,colors end
+                art.box.opacity=item.id==picked and not trading() and 0.45 or 1
                 -- One highlight over the artwork's footprint. Cells still own drag and drop.
-                local over=hover and hover.panel==p and hover.id==item.id and (not picked or trading())
-                art.box.backgroundColor=over and "#ffffff24" or "#00000000"
-                art.box.outlineWidth=px(over and 2 or 0)
+                if hover and hover.panel==p and hover.id==item.id and (not picked or trading()) then
+                    art.box.borderColor=accent
+                end
             end
         end
         for i=count+1,#p.items do p.items[i].box.visible=false end
@@ -267,11 +284,21 @@ function shared.buildPack(request,open)
         if item and not trading() and hover and hover.panel==p then
             left,top,dw,dh,valid=placement(p,item,hover.x,hover.y)
         end
+        local ghost=p.ghost
+        ghost.visible=dw~=nil
+        if dw then
+            local x,y=math.max(0,left),math.max(0,top)
+            local w,h=math.min(cols,left+dw)-x,math.min(rows,top+dh)-y
+            ghost.left,ghost.top=px(x*cell),px(y*cell)
+            ghost.width,ghost.height=px(math.max(0,w*cell-gap)),px(math.max(0,h*cell-gap))
+            ghost.backgroundColor=valid and "#5f8a6470" or "#9a3b3270"
+            ghost.borderColor=valid and "#9bd6aa" or "#e07a6c"
+        end
         for i=1,size do
             local t=p.tiles[i]
             if not t then
                 local b=kit.button(p.grid,{positionType="absolute"},"slot")
-                t={b=b,hoverColor=b.hoverColor or tile}
+                t={b=b}
                 p.tiles[i]=t
             end
             local x,y=(i-1)%cols,math.floor((i-1)/cols)
@@ -281,15 +308,11 @@ function shared.buildPack(request,open)
             local b=t.b
             b.visible=true
             b.label=owner and (info(owner).name or owner.kind) or (p.slot.." "..(x+1)..", "..(y+1))
-            local extent=owner and cell or cell-1
+            -- Cells under one item touch, so its tooltip and highlight never flicker between them.
+            local extent=owner and cell or cell-gap
             b.left,b.top,b.width,b.height=px(x*cell),px(y*cell),px(extent),px(extent)
-            paint(b,owner)
-            if dw and x>=left and y>=top and x<left+dw and y<top+dh then
-                b.backgroundColor=valid and "#276b54" or "#7d3935"
-            end
+            describe(b,owner)
             b.tooltipGroup=id and tostring(id) or ""
-            b.dropColor=b.backgroundColor
-            b.hoverColor=owner and b.backgroundColor or t.hoverColor
         end
         for i=size+1,#p.tiles do
             local t=p.tiles[i]
@@ -309,24 +332,34 @@ function shared.buildPack(request,open)
         local entries=store.entries or {}
         local bySlot={}
         for _,item in ipairs(entries) do bySlot[item.slot]=item end
-        local available=math.min(view.width*0.97,packWidth)-46
+        local padding=view.width<760 and 14 or 32
+        pack.root.padding=px(padding)
+        local available=math.min(view.width*0.97,packWidth+(trading() and 300 or 0))-2*padding-4
+        local room=math.min(view.height*0.96,packHeight)-2*padding-74
         local bag=bySlot[layout.pack_slot]
         local width=layout.pack_width or 0
+        local rows=bag and info(bag).pack_rows or 0
         local cols=math.max(width,layout.pockets[1],1)
-        local cell=math.min(52,math.floor(available/cols))
-        -- Match the portrait panel to eight grid rows. Wrap columns before cells get too small.
-        local both=math.floor((available-18)/(8+cols))
-        if both>=40 then cell=math.min(cell,both) end
-        dress(layout,bySlot,math.min(83,math.floor(available/5),math.floor(cell*8/5)))
+        -- Gear, bags and a trade share one line until the cells get too small.
+        local gear=5.9
+        local cell=math.min(65,math.floor((room-18)/(rows+layout.pockets[2])))
+        local both=math.floor((available-48)/(gear+cols))
+        local three=trading() and math.floor((available-48*2-270)/(gear+cols)) or both
+        if three>=40 then cell=math.max(40,math.min(cell,three))
+        elseif both>=40 then cell=math.max(40,math.min(cell,both))
+        else cell=math.min(56,math.floor(available/cols)) end
+        dress(layout,bySlot,math.min(84,math.floor(available/4.57),math.floor(cell*gear/4.57)))
+        grid(backpack,width,rows,cell,entries)
         grid(pockets,layout.pockets[1],layout.pockets[2],cell,entries)
-        grid(backpack,width,bag and info(bag).pack_rows or 0,cell,entries)
         if picked and not find(picked) then reset() end
     end
 
-    local lootTitle=text(loot.tabs,"",accent)
+    loot.title.visible=false
+    local lootTitle=heading(loot.tabs,"",24)
+    lootTitle.flexGrow=1
     local lootName=""
     local lootRows={}
-    button(loot.tabs,"Take all",function() request("loot",{id="all"}) end)
+    button(loot.tabs,"Take all",function() request("loot",{id="all"}) end).autofocus=true
     button(loot.tabs,"Pack",open)
     local function openLoot(container)
         lootName=container.title or "Container"
@@ -339,20 +372,17 @@ function shared.buildPack(request,open)
         for i,it in ipairs(entries) do
             local t=lootRows[i]
             if not t then
-                local b=kit.button(loot.content,{height=px(48),padding=px(5),alignItems="center",gap=px(10)},"loot")
-                t={b=b,icon=ui.image(b,{width=px(36),height=px(36)}),name=text(b,"")}
-                t.name.flexGrow=1
-                text(b,"Take",accent)
+                local b=kit.button(loot.content,{height=px(60),padding=px(6),gap=px(12),transition=0.12})
+                t={b=b,show=picture(b,46),name=text(b,"",paper,16)}
                 lootRows[i]=t
             end
             t.b.visible=true
             local id=tostring(it.id)
             if id~=t.id then
                 t.id=id
-                t.name.text=it.name or info(it).name or it.kind or id
+                local name,colors=t.show(it.kind)
+                t.name.text,t.name.color=it.name or name or id,colors.text
                 t.b.label="Take "..t.name.text
-                t.icon.visible=info(it).model~=nil
-                t.icon.image="model_"..(info(it).model or "")
                 t.b.onPress=function() request("loot",{id=id}) end
             end
         end
@@ -365,6 +395,6 @@ function shared.buildPack(request,open)
         if view.menu=="inventory" and pack.content.visible then updatePack()
         elseif view.menu=="loot" then updateLoot() end
     end
-    return {pack=pack,loot=loot,section=section,row=row,button=button,text=text,heading=heading,update=update,
+    return {pack=pack,loot=loot,section=section,row=row,button=button,text=text,heading=heading,picture=picture,update=update,
         openLoot=openLoot,selected=function() return find(picked) end,reset=reset,rotate=rotate}
 end

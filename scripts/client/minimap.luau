@@ -1,30 +1,31 @@
 local px,pct=ui.px,ui.percent
 local design=shared.design
 local c=design.colors
-local box=ui.node(ui.hud(),{positionType="absolute",right=px(16),top=px(16),
-    backgroundGradient={kind="radial",stops={{color="#253f48"},{color=c.ink}}},
+local frame=ui.node(ui.hud(),{positionType="absolute",right=px(20),top=px(24)})
+local box=ui.node(frame,{width=pct(100),height=pct(100),
+    backgroundGradient={kind="radial",stops={{color="#3a4038"},{color="#1a201f"}}},
     borderRadius=pct(50),overflow="hidden",mask="circle",boxShadow=true,boxShadowBlur=px(16),
-    boxShadowY=px(4),boxShadowColor="#030a1280"})
+    boxShadowY=px(4),boxShadowColor="#00000080"})
 local grid={}
 for i=1,6 do
     local function line()
-        return ui.node(box,{positionType="absolute",backgroundColor="#a3d4d51b"})
+        return ui.node(box,{positionType="absolute",backgroundColor="#f3dcbd12"})
     end
     grid[i]={line(),line()}
 end
-local field=ui.node(box,{positionType="absolute",borderWidth=px(1),borderColor="#b19b6d"})
-local townArea=ui.node(box,{positionType="absolute",backgroundColor="#83dfcb22",borderWidth=px(1),
-    borderColor="#83dfcb66",borderRadius=pct(50)})
+local field=ui.node(box,{positionType="absolute",borderWidth=px(1),borderColor="#c9935a80"})
+local townArea=ui.node(box,{positionType="absolute",backgroundColor="#e8c27a26",borderWidth=px(1),
+    borderColor="#e8c27a55",borderRadius=pct(50)})
 local layer=ui.node(box,{positionType="absolute",width=pct(100),height=pct(100)})
 local icons={}
-local colors={inn=c.gold,forge=c.gold,portal="#d5b6ff",npc=c.mint,paw="#ff9781"}
+local colors={inn=c.title,forge=c.title,portal="#cfc2ff",npc="#ffd9a0",paw="#ff9c86"}
 local player=ui.image(box,{image="player_arrow",positionType="absolute",width=pct(12),height=pct(12),top=pct(44),left=pct(44)})
-ui.image(box,{image="compass",positionType="absolute",width=pct(100),height=pct(100)})
+ui.image(frame,{image="compass",positionType="absolute",left=pct(-5),top=pct(-5),width=pct(110),height=pct(110)})
 local function map()
-    box.visible=not view.menu and not view.hudHidden
-    if not box.visible then return end
+    frame.visible=not view.menu and not view.hudHidden
+    if not frame.visible then return end
     local size=design.mapSize()
-    box.width,box.height=px(size),px(size)
+    frame.width,frame.height=px(size),px(size)
     local x,z=view.player.x,view.player.z
     local limit=view.map.field_limit
     local scale=size/60

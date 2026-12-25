@@ -3,46 +3,45 @@ local px = ui.px
 local function build(menus,request,ledger)
     local design=shared.design
     local kit,c,money=design.kit,design.colors,design.wallet
-    local button, text, row = menus.button, menus.text, menus.row
+    local button,text,row,picture=menus.button,menus.text,menus.row,menus.picture
     local workshop = menus.section("workshop","Workshop")
     menus.workshop = workshop
     shared.workshop = workshop.root
-    local salvage, review = false,nil
-    local craft=button(workshop.tabs,"Craft",function() salvage=false review=nil end)
-    local breaking = button(workshop.tabs,"Salvage",function() salvage=true review=nil end)
+    local function choice(parent,title,press)
+        local b=kit.button(parent,{label=title},"view")
+        text(b,title,c.muted,17)
+        b.onPress=press
+        return b
+    end
+    local salvage,review=false,nil
+    local craft=choice(workshop.tabs,"Craft",function() salvage=false review=nil end)
+    craft.autofocus=true
+    local breaking=choice(workshop.tabs,"Salvage",function() salvage=true review=nil end)
     local noSalvage=text(workshop.content,"No stowed equipment to salvage.",c.muted)
     local function entries(parent,items,rows,describe,press)
         for i,it in ipairs(items) do
             local r=rows[i]
             if not r then
-                local b=kit.button(parent,{padding=px(10),gap=px(12),transition=0.12})
-                local icon=ui.image(b,{width=px(40),height=px(40)})
-                local info=ui.node(b,{flexGrow=1,flexShrink=1,minWidth=px(0),gap=px(4),flexDirection="column"})
-                r={b=b,info=info,title=text(info,"",c.paper,15),detail=text(info,"",c.muted,13),
-                    icon=icon,price=it.price and money(info),action=text(b,"",c.mint)}
+                local b=kit.button(parent,{padding=px(10),gap=px(14),transition=0.12})
+                local show=picture(b,48)
+                local info=ui.node(b,{flexGrow=1,flexShrink=1,minWidth=px(0),gap=px(3),flexDirection="column"})
+                r={b=b,show=show,title=text(info,"",c.paper,17),detail=text(info,"",c.muted,15),
+                    action=text(b,"",c.title)}
                 r.action.flexShrink=0
                 rows[i]=r
             end
             local title,key,action,disabled,detail=describe(it)
-            if r.price then
-                local narrow=view.width<520
-                r.info.flexDirection=narrow and "column" or "row"
-                r.info.alignItems=narrow and "start" or "center"
-                r.info.justifyContent="spaceBetween"
-                r.price(it.price)
-            end
             r.b.enabled=not disabled
-            r.action.color=disabled and c.dim or c.mint
+            r.action.color=disabled and c.dim or c.title
             r.b.selected=review==it.id
-            r.detail.text,r.detail.visible=detail or "",detail~=nil
-            local item=view.attachments[it.kind or it.id]
-            r.icon.visible=item~=nil and item.model~=nil
-            if r.icon.visible then r.icon.image="model_"..item.model end
+            r.detail.text=detail
             r.action.text=action
             r.b.visible=true
             r.title.text,r.b.label=title,action.."  "..title
             if r.key~=key then
                 r.key=key
+                local _,colors=r.show(it.id)
+                r.title.color=colors.text
                 r.b.onPress=function() press(it) end
             end
         end
@@ -54,15 +53,16 @@ local function build(menus,request,ledger)
     local recipes,offers,quests={},{},{}
     local tabs=menus.pack.tabs
     local pack=menus.pack.content
-    menus.pack.root.height=px(560)
+    menus.pack.root.height=px(600)
     menus.pack.body.flexGrow=1
     local function page()
-        return ui.node(menus.pack.body,{gap=px(10),flexDirection="column",visible=false})
+        return ui.node(menus.pack.body,{gap=px(16),flexDirection="column",visible=false})
     end
     local contracts,auction=page(),page()
-    local trade=kit.node(menus.pack.columns,{width=px(242),maxWidth=ui.percent(100)},"card")
+    local trade=kit.node(menus.pack.columns,{width=px(270),maxWidth=ui.percent(100),flexDirection="column",
+        padding=px(16),gap=px(10)},"card")
     local pages={pack,contracts,auction}
-    local switches,tabIcons={},{}
+    local switches={}
     local selling,saleId=false,nil
     local function show(target)
         review=nil
@@ -70,8 +70,10 @@ local function build(menus,request,ledger)
         menus.reset()
         for i,p in ipairs(pages) do
             p.visible=p==target
-            switches[i].selected=p==target
-            tabIcons[i].color=p==target and c.mint or c.gold
+            local tab,active=switches[i],p==target
+            tab.button.selected,tab.name.visible,tab.line.visible=active,active,active
+            tab.icon.color=active and c.bronze or c.muted
+            tab.button.tooltip=active and "" or tab.button.label
         end
     end
     local function browse(page,mine)
@@ -80,80 +82,134 @@ local function build(menus,request,ledger)
         request("exchange",{op="browse",page=math.max(0,page),mine=mine})
     end
     for i,tab in ipairs({{"Inventory","slot_pack"},{"Quests","quest_scroll"},{"Auction house","gavel"}}) do
-        local b=kit.button(tabs,{label=tab[1],gap=px(6),justifyContent="center"},"action")
-        switches[i]=b
-        tabIcons[i]=ui.image(b,{image=tab[2],width=px(18),height=px(18),color=c.gold})
-        text(b,tab[1])
+        local b=kit.button(tabs,{label=tab[1],height=px(48),paddingX=px(8),gap=px(13),tooltipSide="bottom",
+            autofocus=i==1},"quiet")
+        local icon=ui.image(b,{image=tab[2],width=px(26),height=px(26),flexShrink=0})
+        local name=menus.heading(b,tab[1],26)
+        local line=ui.node(b,{positionType="absolute",left=px(0),bottom=px(-1),width=ui.percent(100),height=px(2),
+            backgroundColor=c.bronze})
+        switches[i]={button=b,icon=icon,name=name,line=line}
         b.onPress=function()
             show(pages[i])
             if pages[i]==auction then browse(0,false) end
         end
     end
-    local purse=money(tabs)
-    contracts.flexDirection,contracts.flexWrap,contracts.justifyContent="row","wrap","center"
-    local daily,weekly
+    tabs.flexWrap,tabs.gap="nowrap",px(10)
+    ui.node(tabs,{flexGrow=1})
+    local purse,purseBox=money(tabs)
+    contracts.flexDirection,contracts.flexWrap,contracts.gap="row","wrap",px(32)
+    local columns={}
     for i,title in ipairs({"Daily","Weekly"}) do
-        local col=ui.node(contracts,{flexDirection="column",width=px(326),maxWidth=ui.percent(100),gap=px(10)})
-        menus.heading(col,title,24)
-        if i==1 then daily=col else weekly=col end
+        columns[i]=ui.node(contracts,{flexDirection="column",gap=px(14)})
+        menus.heading(columns[i],title,26)
     end
     for i,q in ipairs(shared.contracts) do
-        local box=kit.node(q.weekly and weekly or daily,{},"card")
-        local line=row(box)
-        text(line,q.title,c.paper,16).flexGrow=1
-        local count=text(line,"",c.mint)
-        local meter=design.progress(box,q.goal,6)
-        local actions=row(box)
-        money(actions)(q.reward)
-        actions.justifyContent="spaceBetween"
-        local b,t=button(actions,"Track",function() request("track",{key=q.key}) end)
-        quests[i]={count=count,meter=meter,button=b,caption=t}
-    end
-    local function numeric(parent,label)
-        local field=kit.field(parent,{text="",inputMode="numeric",placeholder="Copper",maxLength=10,
-            width=px(112),label=label,overflow="hidden"})
-        field.onChange=function(value)
-            review=nil
-            local n=tonumber(value)
-            if value~="" and (not n or n<0 or n>4294967295 or n%1~=0) then field.text="" end
-        end
-        return field
+        local box=kit.node(columns[q.weekly and 2 or 1],{alignItems="center",gap=px(16),paddingX=px(20),
+            height=px(100)},"card")
+        local icon=ui.image(box,{image="quest_"..q.kind,width=px(44),height=px(44),color=c.title,flexShrink=0})
+        local details=ui.node(box,{flexDirection="column",flexGrow=1,flexShrink=1,minWidth=px(0),gap=px(10)})
+        local top=ui.node(details,{alignItems="center",justifyContent="spaceBetween",gap=px(10)})
+        text(top,q.title,c.paper,18)
+        money(top)(q.reward)
+        local bottom=ui.node(details,{alignItems="center",gap=px(12)})
+        local meter=design.progress(bottom,q.goal,7)
+        local count=text(bottom,"",c.paper)
+        count.flexShrink=0
+        local b=kit.button(box,{width=px(44),height=px(44),justifyContent="center",flexShrink=0,transition=0.12})
+        local pin=ui.image(b,{image="pin",width=px(26),height=px(26)})
+        b.onPress=function() request("track",{key=q.key}) end
+        quests[i]={count=count,meter=meter,button=b,pin=pin,box=box,icon=icon}
     end
     local nav=row(auction)
-    local public=button(nav,"Public",function() browse(0,false) end)
-    local own=button(nav,"My listings",function() browse(0,true) end)
-    local sell=button(nav,"Sell",function() selling,saleId,review=true,nil,nil end)
-    local paging=row(nav)
-    local sales=ui.node(auction,{flexDirection="column",gap=px(10)})
+    nav.gap=px(4)
+    local public=choice(nav,"Browse",function() browse(0,false) end)
+    local own=choice(nav,"My listings",function() browse(0,true) end)
+    local sell=choice(nav,"Sell",function() selling,saleId,review=true,nil,nil end)
+    ui.node(nav,{flexGrow=1})
+    local paging=ui.node(nav,{alignItems="center",gap=px(6)})
+    local function go(delta)
+        local _,page,mine=ledger()
+        browse(page+delta,mine)
+    end
+    design.iconButton(paging,"refresh","Refresh",function() go(0) end,22).marginRight=px(16)
+    local prev,prevIcon=design.iconButton(paging,"chevron_left","Previous page",function() go(-1) end,22)
+    local current=text(paging,"",c.paper,17)
+    local nextPage,nextIcon=design.iconButton(paging,"chevron_right","Next page",function() go(1) end,22)
+    local empty=text(auction,"",c.muted,17)
+
+    -- The price is the buy button. A second press confirms it.
+    local results=ui.node(auction,{flexWrap="wrap",columnGap=px(16),rowGap=px(12)})
+    local function listings(records,pending,width,tight)
+        for i,record in ipairs(records) do
+            local r=offers[i]
+            if not r then
+                local box=kit.node(results,{alignItems="center",gap=px(14),padding=px(10),paddingRight=px(12),
+                    height=px(80)},"card")
+                local show,tile=picture(box,58)
+                r={box=box,show=show,tile=tile,name=text(box,"",c.paper,18)}
+                r.name.flexGrow,r.name.minWidth=1,px(0)
+                r.price,r.priceBox=money(box)
+                r.b=kit.button(box,{height=px(44),minWidth=px(96),flexShrink=0},"action")
+                r.cost=money(r.b)
+                r.action=text(r.b,"",c.paper,17)
+                offers[i]=r
+            end
+            local op=record.sold and "collect" or record.mine and "reclaim" or "buy"
+            local key,confirming=op..":"..record.id..":"..record.price,review==record.id
+            local plain=op=="buy" and not confirming
+            r.box.visible,r.box.width=true,width
+            r.box.borderColor=confirming and c.bronze or c.edge
+            r.b.selected,r.b.enabled=confirming,not pending
+            r.tile.visible=plain or not tight
+            r.price(not plain and record.price or nil)
+            r.cost(plain and record.price or nil)
+            r.action.visible=not plain
+            r.action.text=confirming and "Confirm" or op=="collect" and "Collect" or "Reclaim"
+            if r.key~=key then
+                r.key=key
+                local name,colors=r.show(record.kind)
+                r.name.text,r.name.color=name,colors.text
+                r.b.label=string.upper(string.sub(op,1,1))..string.sub(op,2).."  "..name
+                r.b.onPress=function()
+                    if review~=record.id then review=record.id return end
+                    review=nil
+                    request("exchange",{op=op,record=record.id,kind=record.kind,price=record.price})
+                end
+            end
+        end
+        for i=#records+1,#offers do
+            local r=offers[i]
+            if r.key then r.b.onPress=nil r.box.visible=false r.key=nil end
+        end
+    end
+
+    local sales=ui.node(auction,{flexWrap="wrap",gap=px(24),alignItems="start"})
+    local shelf=ui.node(sales,{flexWrap="wrap",gap=px(12)})
     local stock={}
-    local listing=row(sales)
-    local saleName=text(listing,"",c.gold)
-    local price=numeric(listing,"Copper")
-    local post,postText=button(listing,"List item",function()
+    local listing=kit.node(sales,{flexDirection="column",alignItems="center",justifyContent="center",
+        gap=px(18),padding=px(20)},"card")
+    local showSale=picture(listing,136)
+    local saleName=menus.heading(listing,"",28)
+    local price=design.amount(listing,"Price",72,function() review=nil end)
+    local post=kit.button(listing,{width=px(220),maxWidth=ui.percent(100),height=px(48),gap=px(12),
+        backgroundColor=c.bronze,borderColor=c.bronze,hoverColor="#dba56c",pressedColor="#a97844",
+        selectedColor=c.title,selectedBorderColor=c.title},"action")
+    ui.image(post,{image="gavel",width=px(20),height=px(20),color="#15181a"})
+    local postText=text(post,"","#15181a",18)
+    post.onPress=function()
         if not saleId then return end
-        local amount=tonumber(price.text) or 0
-        if amount<1 then
-            menus.pack.feedback.text="Enter a whole price in copper."
+        local total=price.read()
+        if total<1 or total>4294967295 then
+            menus.pack.feedback.text="Enter a price first."
             menus.pack.feedback.visible=true
         elseif review~=saleId then
             review=saleId
         else
             review=nil
-            request("exchange",{op="post",itemId=saleId,price=amount})
+            request("exchange",{op="post",itemId=saleId,price=total})
         end
-    end)
-    local total=money(listing)
-    local function go(delta)
-        local _,page,mine=ledger()
-        browse(page+delta,mine)
     end
-    button(paging,"Refresh",function() go(0) end)
-    local prev=button(paging,"Prev",function() go(-1) end)
-    local current=text(paging,"")
-    local nextPage=button(paging,"Next",function() go(1) end)
-    local empty=text(auction,"",c.muted)
-    local results=ui.node(auction,{flexDirection="column",gap=px(10)})
-    local function updateSales(pending)
+    local function updateSales(pending,inner)
         local items,selected={},nil
         for _,it in ipairs(view.storage and view.storage.entries or {}) do
             if it.slot=="pack" or it.slot=="pockets" then
@@ -163,22 +219,42 @@ local function build(menus,request,ledger)
         end
         sales.enabled=not pending
         empty.visible=#items==0
-        empty.text="No stowed items to list."
+        empty.text="Nothing in your bags to sell."
         listing.visible=selected~=nil
+        local wide=inner>=700
+        shelf.width=px(wide and math.floor(inner*0.45) or inner)
+        listing.width=px(wide and inner-24-math.floor(inner*0.45) or inner)
         if selected then
-            saleName.text=view.attachments[selected.kind].name
-            postText.text=review==saleId and "Confirm listing" or "List item"
+            local name,colors=showSale(selected.kind)
+            saleName.text,saleName.color=name,colors.text
+            postText.text=review==saleId and "Confirm" or "List item"
             post.label,post.selected=postText.text,review==saleId
-            total(review==saleId and tonumber(price.text) or nil)
         end
-        entries(sales,items,stock,function(it)
-            return view.attachments[it.kind].name,it.id,saleId==it.id and "Selected" or "Select",pending
-        end,function(it)
-            saleId,review=it.id,nil
-            price.text=""
-        end)
+        for i,it in ipairs(items) do
+            local t=stock[i]
+            if not t then
+                local b=kit.button(shelf,{width=px(92),height=px(92),justifyContent="center",tooltipSide="right",
+                    backgroundColor=c.clear,borderColor=c.clear,selectedColor=c.clear},nil)
+                t={b=b,show=picture(b,84)}
+                stock[i]=t
+            end
+            t.b.visible,t.b.selected=true,saleId==it.id
+            if t.id~=it.id then
+                t.id=it.id
+                local name,colors=t.show(it.kind)
+                t.b.label,t.b.tooltip,t.b.tooltipAccent=name,name,colors.text
+                t.b.onPress=function()
+                    saleId,review=it.id,nil
+                    price.clear()
+                end
+            end
+        end
+        for i=#items+1,#stock do
+            local t=stock[i]
+            if t.id then t.b.onPress=nil t.b.visible=false t.id=nil end
+        end
     end
-    local partner=menus.heading(trade,"",22)
+    local partner=menus.heading(trade,"",24)
     local invitation=text(trade,"Waiting for a reply…",c.muted)
     local deal=ui.node(trade,{flexDirection="column",gap=px(7)})
     menus.heading(deal,"Their offer")
@@ -187,20 +263,21 @@ local function build(menus,request,ledger)
     menus.heading(deal,"Your offer")
     local paid=money(deal)
     local ours=text(deal,"",c.muted)
-    local amounts=row(deal)
-    local payment=numeric(amounts,"Copper")
+    local payment=design.amount(deal,"Offer",46)
     local function act(op)
         local it=menus.selected()
-        request("exchange",{op=op,amount=tonumber(payment.text) or 0,itemId=it and it.id,version=view.data.version})
+        request("exchange",{op=op,amount=payment.read(),itemId=it and it.id,version=view.data.version})
     end
-    button(amounts,"Set",function() act("amount") end)
+    button(deal,"Set coins",function() act("amount") end)
     local offer=button(deal,"Add / remove selection",function() act("item") end)
-    local status=text(deal,"",c.mint)
-    local confirm,confirmText=button(deal,"Confirm trade",function() act("confirm") end)
-    local accept=button(trade,"Accept trade",function() act("accept") end)
-    button(trade,"Cancel trade",function() act("cancel") end)
+    local status=text(deal,"",c.title)
+    local decide=ui.node(trade,{gap=px(8)})
+    local confirm,confirmText=button(decide,"Confirm",function() act("confirm") end)
+    local accept=button(decide,"Accept",function() act("accept") end)
+    local cancel=button(decide,"Cancel",function() act("cancel") end)
+    for _,b in ipairs({confirm,accept,cancel}) do b.flexGrow=1 end
     hook.Add("MenuChanged","Market.open",function(name)
-        if name=="inventory" then show(pack) price.text,payment.text="","" end
+        if name=="inventory" then show(pack) price.clear() payment.clear() end
         review,salvage=nil,false
     end)
     hook.Add("Present","Market.sync",function()
@@ -253,47 +330,56 @@ local function build(menus,request,ledger)
             if trading and not pack.visible then show(pack)
             elseif trading~=trade.visible then menus.reset() end
             for _,tab in ipairs(switches) do
-                tab.visible,tab.enabled=not trading,not pending
+                tab.button.visible,tab.button.enabled=not trading,not pending
+                tab.name.fontSize=view.width<760 and 19 or 26
+                tab.name.visible=tab.button.selected and view.width>=400
             end
+            purseBox.visible=view.width>=480
+            local wide=trading and 1380 or 1080
+            -- The spare pixels keep columns side by side when the UI scale rounds them up.
+            local inner=math.floor(math.min(view.width*0.97,wide))-(view.width<760 and 28 or 64)-5
             trade.visible=trading
-            menus.pack.title.visible=trading or view.width>=800
-            menus.pack.title.text=trading and "Trade" or "Satchel"
-            menus.pack.root.width=px(trading and 1182 or 922)
+            menus.pack.title.visible,menus.pack.title.text=trading,"Trade"
+            menus.pack.root.width=px(wide)
+            -- Messages sit in the bottom padding when there is room, so they never push the gear slots.
+            local roomy=view.width>=760
+            menus.pack.feedback.positionType=roomy and "absolute" or "relative"
+            menus.pack.feedback.left,menus.pack.feedback.bottom=px(roomy and 32 or 0),px(roomy and 7 or 0)
             if contracts.visible then
+                for _,column in ipairs(columns) do
+                    column.width=px(inner>=700 and math.floor((inner-32)/2) or inner)
+                end
                 for i,q in ipairs(shared.contracts) do
                     local job,count=quests[i],s[q.key] or 0
+                    local tight=inner<340
+                    job.box.paddingX,job.box.gap=px(tight and 8 or 20),px(tight and 8 or 16)
+                    job.icon.width,job.icon.height=px(tight and 28 or 44),px(tight and 28 or 44)
+                    local tracked=count<q.goal and s["track_"..q.key]~=false
                     job.meter.value=count
-                    job.count.text=count.." / "..q.goal
-                    job.button.enabled=not pending and count<q.goal
-                    job.caption.text=count>=q.goal and "Complete" or s["track_"..q.key]==false and "Track" or "Untrack"
-                    job.button.label=job.caption.text
-                    job.button.selected=count<q.goal and s["track_"..q.key]~=false
+                    job.count.text=count>=q.goal and "Complete" or count.."/"..q.goal
+                    job.button.visible=count<q.goal
+                    job.button.label=(tracked and "Untrack  " or "Track  ")..q.title
+                    job.button.selected=tracked
+                    job.pin.color=tracked and "#15181a" or c.muted
                 end
             elseif auction.visible then
                 public.selected,own.selected,sell.selected=not selling and not mine,not selling and mine,selling
                 sales.visible,paging.visible,results.visible=selling,not selling,not selling
                 nav.enabled=not pending
-                if selling then updateSales(pending) return end
+                if selling then updateSales(pending,inner) return end
                 prev.enabled,nextPage.enabled=p>0,records~=nil and #records>0
-                current.text="Page "..(p+1)
+                prevIcon.color=prev.enabled and c.title or c.dim
+                nextIcon.color=nextPage.enabled and c.title or c.dim
+                current.text=tostring(p+1)
                 empty.visible=not records or #records==0
                 empty.text=records and "No listings here." or pending and "Reading the ledger…" or "Refresh to see the latest listings."
-                entries(results,records or {},offers,function(r)
-                    local op=r.sold and "collect" or r.mine and "reclaim" or "buy"
-                    local data=view.attachments[r.kind]
-                    local action=string.upper(string.sub(op,1,1))..string.sub(op,2)
-                    return data and data.name or r.kind,op..":"..r.id..":"..r.price,review==r.id and "Confirm" or action,pending
-                end,function(r)
-                    if review~=r.id then review=r.id return end
-                    review=nil
-                    request("exchange",{op=r.sold and "collect" or r.mine and "reclaim" or "buy",record=r.id,kind=r.kind,price=r.price})
-                end)
+                listings(records or {},pending,px(inner>=700 and math.floor((inner-16)/2) or inner),inner<340)
             elseif trading then
                 partner.text=d.partner or "Trade"
                 invitation.visible=not d.active and not d.incoming
                 trade.enabled=not pending
                 accept.visible=d.incoming==true and not d.active
-                deal.visible=d.active==true
+                deal.visible,confirm.visible=d.active==true,d.active==true
                 if d.active then
                     asking(d.asking or 0)
                     paid(d.payment or 0)
@@ -312,7 +398,7 @@ local function build(menus,request,ledger)
                     offer.enabled=menus.selected()~=nil
                     status.text=d.accepted and "Partner confirmed" or "Awaiting partner"
                     confirm.enabled=not d.confirmed
-                    confirmText.text=d.confirmed and "Confirmed" or "Confirm trade"
+                    confirmText.text=d.confirmed and "Confirmed" or "Confirm"
                     confirm.label,confirm.selected=confirmText.text,d.confirmed==true
                 end
             end

@@ -264,9 +264,4 @@ function handlers.make(r)
 end
 
 shared.buildMarket(menus,request,function() return records,pageNumber,mineOnly,pending~=nil end)
-for _,section in ipairs({menus.pack,menus.loot,menus.workshop}) do
-    section.header.flexWrap="nowrap"
-    section.tabs.minWidth=ui.px(0)
-    shared.design.divider(section.divider)
-end
 feedback("")

@@ -21,6 +21,16 @@
     "audio/boar.wav",
     "audio/swing.wav",
     "icons/compass.svg",
+    "icons/stone.png",
+    "icons/refresh.svg",
+    "icons/quest_wolf.svg",
+    "icons/quest_skeleton.svg",
+    "icons/quest_crystalback.svg",
+    "icons/quest_boar.svg",
+    "icons/pin.svg",
+    "icons/close.svg",
+    "icons/chevron_right.svg",
+    "icons/chevron_left.svg",
     "icons/npc.svg",
     "icons/paw.svg",
     "icons/player_arrow.svg",
@@ -169,6 +179,7 @@
     "models/wagon.json",
     "models/windmill.json",
     "fonts/display.ttf",
+    "fonts/body.ttf",
     "scripts/client/market.luau"
   ]
 }
