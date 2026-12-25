@@ -1,4 +1,5 @@
 local pending = nil
+local forging = nil
 local latest = 0
 local handlers, menus = {}, nil
 local function feedback(message)
@@ -20,6 +21,7 @@ end
 local function finish(id, ok, reason)
     if pending ~= id then return end
     pending = nil
+    if ok and forging == id then audio.play("craft") end
     world.cancel("Gear.timeout")
     if reason == "" and not ok then reason = "Rejected" end
     feedback(reason or "")
@@ -253,6 +255,7 @@ function handlers.make(r)
     local recipes = station == "inn" and shared.kitchen or r.salvage and shared.salvage or shared.forge
     for _, row in ipairs(recipes) do
         if view.menu == "workshop" and station and r.id == row.id then
+            forging = station == "forge" and r.requestId or nil
             net.start("workshop")
             net.writeUInt(r.requestId, 32)
             net.writeString(r.salvage and "break_" .. row.id or row.id)

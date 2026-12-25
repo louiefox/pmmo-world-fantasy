@@ -55,6 +55,7 @@ end
 local jerky=shortcut("H","model_jerky","#ffffff")
 local portions=label(jerky,16)
 portions.positionType,portions.right,portions.bottom="absolute",px(5),px(2)
+shortcut("N","map",c.title)
 shortcut("Tab","slot_pack",c.title)
 
 local tracked=ui.node(root,{positionType="absolute",right=px(20),gap=px(10),flexDirection="column"})
@@ -79,6 +80,7 @@ end
 local aim=ui.node(root,{positionType="absolute",left=pct(50),top=pct(50),translateX=pct(-50),translateY=pct(-50),
     width=px(7),height=px(7),borderRadius=px(4),backgroundColor=c.title,borderColor="#000000aa",borderWidth=px(1)})
 local news=""
+local supply
 local function announce(text,seconds)
     news=text
     ui.animate({target=notice,frames={
@@ -90,8 +92,15 @@ end
 net.receive("questPaid",function()
     local key=net.readString()
     for _,q in ipairs(shared.contracts) do
-        if q.key==key then announce(q.title.." complete   +"..q.reward.." copper",4) end
+        if q.key==key then
+            announce(q.title.." complete   +"..q.reward.." copper",4)
+            audio.play("quest_done")
+        end
     end
+end)
+net.receive("tutorialDone",function()
+    announce("You are ready for the road   +"..shared.lessonReward.." copper",5)
+    audio.play("quest_done")
 end)
 hook.Add("Present","Town.hud",function()
     root.visible=not view.menu and not view.hudHidden
@@ -104,6 +113,8 @@ hook.Add("Present","Town.hud",function()
     hp.fillGradient=h.hp<=h.maxHp*0.3 and critical or normal
     xp.value,xp.maximum=h.xp or 0,math.max(1,h.goal or 1)
     local count=(view.profile.counts or {}).jerky or 0
+    if supply and count<supply and not view.menu then audio.play("eat") end
+    supply=count
     jerky.visible=count>0
     portions.text=tostring(count)
 
@@ -120,7 +131,10 @@ hook.Add("Present","Town.hud",function()
         job.meter.value=n
         if job.row.visible then active=true end
         -- The tracker shows icons, so name a quest when it moves forward.
-        if job.seen and n>job.seen and n<q.goal then announce(q.title.."   "..n.."/"..q.goal,3) end
+        if job.seen and n>job.seen and n<q.goal then
+            announce(q.title.."   "..n.."/"..q.goal,3)
+            audio.play("quest_step")
+        end
         job.seen=n
     end
     tracked.visible=active

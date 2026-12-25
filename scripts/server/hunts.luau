@@ -54,19 +54,15 @@ hook.Add("Kill", "Town.boars", function(player, kind)
     end
 end)
 
-local places = {
-    ridge = "Ridge Outpost", town = "Emberwell Square", meadow = "Briar Meadow", ruins = "The Old Barrows",
-    pines = "Greyfang Pines", quarry = "Starfall Quarry",
-}
 hook.Add("Step", "Town.visitors", function(tick, players, world)
     for _, player in ipairs(players) do
         local view = {}
         player.view = view
         if player.hp > 0 then
-            for zone, title in pairs(places) do
-                if player:inside(zone) then
-                    view.area = title
-                    if zone == "town" then
+            for _, place in ipairs(shared.places) do
+                if player:inside(place.id) then
+                    view.place, view.area = place.id, place.title
+                    if place.id == "town" then
                         view.hunts = world.hunted or 0
                         if player:inside("forge") then view.station = "forge" end
                         if player:inside("inn") then view.station = "inn" end

@@ -210,13 +210,7 @@
   ],
   "sky_color": "397db4",
   "horizon_color": "ffdfbc",
-  "sound_sets": {
-    "boar": ["boar"],
-    "sword": ["swing"],
-    "skeleton": ["swing"],
-    "wolf": ["swing"],
-    "crystalback": ["crystalback"]
-  },
+  "sound_sets":{"boar":["boar"],"sword":["swing"],"crystalback":["crystalback"],"skeleton":["skeleton_attack_1","skeleton_attack_2"],"wolf":["wolf_bite_1","wolf_bite_2"],"raider":["raider_attack_1","raider_attack_2"]},
   "ground_color": "495d34",
   "environment": {
     "pbr": true,

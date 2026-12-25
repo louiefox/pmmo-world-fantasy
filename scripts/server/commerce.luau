@@ -13,6 +13,10 @@ local function savePurse(p, total)
     return true
 end
 
+function shared.pay(p, copper)
+    return savePurse(p, balance(p) + copper)
+end
+
 local function reset(p, day)
     local week = math.floor((day + 3) / 7)
     if p.saved.huntDay == day then return end
@@ -30,7 +34,7 @@ hook.Add("Kill", "Guild.bounties", function(p, kind)
         if kind == job.kind and progress < job.goal then
             p:save(job.key, progress + 1)
             if progress + 1 == job.goal then
-                assert(savePurse(p, balance(p) + job.reward))
+                assert(shared.pay(p, job.reward))
                 net.start("questPaid")
                 net.writeString(job.key)
                 net.send(p)

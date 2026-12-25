@@ -18,7 +18,7 @@ local townArea=ui.node(box,{positionType="absolute",backgroundColor="#e8c27a26",
     borderColor="#e8c27a55",borderRadius=pct(50)})
 local layer=ui.node(box,{positionType="absolute",width=pct(100),height=pct(100)})
 local icons={}
-local colors={inn=c.title,forge=c.title,portal="#cfc2ff",npc="#ffd9a0",paw="#ff9c86"}
+local colors={quest="#ffd479",inn=c.title,forge=c.title,portal="#cfc2ff",npc="#ffd9a0",paw="#ff9c86"}
 local player=ui.image(box,{image="player_arrow",positionType="absolute",width=pct(12),height=pct(12),top=pct(44),left=pct(44)})
 ui.image(frame,{image="compass",positionType="absolute",left=pct(-5),top=pct(-5),width=pct(110),height=pct(110)})
 local function map()
@@ -44,7 +44,7 @@ local function map()
         end
     end
     local count=0
-    local function marker(pos,kind,radius)
+    local function marker(pos,kind,radius,image)
         if not colors[kind] then return end
         local dx,dz=pos.x-x,pos.z-z
         local distance=math.sqrt(dx*dx+dz*dz)
@@ -64,7 +64,7 @@ local function map()
             icon=ui.image(layer,{positionType="absolute",width=pct(9),height=pct(9)})
             icons[count]=icon
         end
-        icon.visible,icon.image,icon.color=true,kind,colors[kind]
+        icon.visible,icon.image,icon.color=true,image or kind,colors[kind]
         icon.left,icon.top=px(size*0.455+dx*scale),px(size*0.455+dz*scale)
     end
     local town=ecs.find("town")
@@ -75,6 +75,7 @@ local function map()
     end
     for _,station in ipairs(ecs.query({"Position","Station"})) do marker(station.Position,station.Station.icon) end
     for _,gate in ipairs(ecs.query({"Position","Portal"})) do marker(gate.Position,"portal") end
+    for _,goal in ipairs(shared.goals()) do marker(goal,"quest",0,goal.image) end
     for _,actor in ipairs(ecs.nearby(view.player,30,{"Actor"})) do
         if actor.NPC or actor.Health then marker(actor.Position,actor.NPC and "npc" or "paw") end
     end

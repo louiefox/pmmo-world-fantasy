@@ -1,0 +1,12 @@
+-- The saved "tutorial" value is an index into this list, or 0 once finished.
+-- A lesson points at a trigger with place, or at an entity with target.
+shared.lessons = {
+    {key = "walk", title = "Find your feet", text = "Walk with W A S D and look around with the mouse. Space jumps."},
+    {key = "talk", title = "Meet the innkeeper", text = "Mira stands outside the inn. Face her and press F to talk.", target = "mira"},
+    {key = "map", title = "Read the map", text = "Press N to open the world map. Quests are marked on it."},
+    {key = "travel", title = "Head west", text = "Follow the west road from the square to Briar Meadow.", place = "meadow"},
+    {key = "hunt", title = "Hunt a boar", text = "Left click swings your sword and right click thrusts. Aim for the head.", place = "meadow"},
+    {key = "loot", title = "Take the meat", text = "Face the fallen boar and press F. Take its meat.", place = "meadow"},
+    {key = "cook", title = "Cook your catch", text = "Return to the inn, face the kettle and press F to make jerky.", place = "inn"},
+}
+shared.lessonReward = 50
